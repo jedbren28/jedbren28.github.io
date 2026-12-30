@@ -3,70 +3,93 @@
 <head>
 <title>JB Arriola - Portfolio</title>
 <style>
-body { font-family: Arial; background: #f0f4ff; margin: 0; padding: 0; text-align: center; }
-.header { background: #081e4e; color: white; padding: 50px 20px; }
-.header h1 { font-size: 48px; margin: 0; }
-.header p { font-size: 20px; }
-.card { background: white; max-width: 600px; margin: -20px auto 20px; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
-h2 { color: #0b245b; }
-.skill { background: #8cabef; padding: 10px; margin: 10px; border-radius: 10px; font-weight: bold; }
-.btn { background: #2963df; color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; display: inline-block; margin-top: 10px; }
+    * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #050810; color: white; margin: 0; }
+  .header { text-align: center; padding: 60px 20px 40px; background: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #050810 70%); }
+  .avatar { width: 110px; height: 110px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899); padding: 4px; margin: 0 auto 15px; }
+  .avatar div { width: 100%; height: 100%; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 45px; }
+  .header h1 { font-size: 42px; margin: 0; line-height: 1.1; }
+  .header h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header p { color: #cbd5e1; }
+  .badge { background: #052e16; border: 1px solid #22c55e; color: #86efac; padding: 7px 14px; border-radius: 20px; font-size: 13px; display: inline-block; margin-top: 10px; }
+  .stats { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+  .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 12px 20px; border-radius: 12px; }
+  .stat b { font-size: 20px; display: block; }
+  .stat small { color: #94a3b8; }
+  .wrap { max-width: 850px; margin: 0 auto; padding: 0 15px 40px; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 25px; margin-top: 20px; }
+  .card h2 { margin: 0 0 5px; font-size: 24px; }
+  .card p { color: #94a3b8; margin: 0 0 15px; }
+  h3 { color: #60a5fa; font-size: 13px; letter-spacing: 1px; margin: 22px 0 10px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 12px; flex: 1; min-width: 150px; transition: 0.3s; cursor: pointer; }
+  .skill:hover { transform: translateY(-5px); border-color: #3b82f6; background: #1d4ed8; box-shadow: 0 12px 30px rgba(59,130,246,0.4); }
+  .skill b { font-size: 15px; display: block; }
+  .skill small { color: #cbd5e1; font-size: 12px; }
+  .bar { height: 6px; background: #334155; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #a855f7); border-radius: 10px; }
+  .service { background: #111c33; border-left: 4px solid #3b82f6; padding: 13px; border-radius: 10px; margin: 10px 0; font-weight: 600; }
+  .btn { background: linear-gradient(90deg, #2563eb, #7c3aed); color: white; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; box-shadow: 0 8px 25px rgba(124,58,237,0.4); }
+  .btn2 { background: white; color: black; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; margin-left: 10px; }
+  .center { text-align: center; }
+  .contact { color: #94a3b8; line-height: 1.7; font-size: 14px; }
 </style>
 </head>
 <body>
+
 <div class="header">
-<h1>Hi, I'm Jed Bren Arriola 👋</h1>
-<p>BS Architecture / Future App Developer</p>
-<p>From Antipolo City, Rizal | TUF Gaming 3050</p>
-</div>
-
-<div class="card">
-<h2>My Skills</h2>
-  <!-- MY SKILLS -->
-<div style="max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: left;">
-  <h2 style="font-size: 32px; margin-bottom: 5px;">My Skills</h2>
-  <p style="color: #9ca3af; margin-bottom: 30px;">Can do Basic Code, Also Design and Build.</p>
-
-  <!-- ARCHITECTURE -->
-  <h3 style="color: #60a5fa; font-size: 16px; margin-bottom: 15px;">🏛️ ARCHITECTURE & DESIGN</h3>
-  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px;">
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">📐 AutoCAD <br><small style="color:#e5e7eb;">Drawing / Floor Plan</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">🏠 SketchUp <br><small style="color:#e5e7eb;">3D Modeling</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">✨ Lumion <br><small style="color:#e5e7eb;>Rendering / Visualization</small></span>
-  </div>
-
-  <!-- VIDEO & PHOTO -->
-  <h3 style="color: #a78bfa; font-size: 16px; margin-bottom: 15px;">🎬 VIDEO & PHOTO EDIT</h3>
-  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px;">
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">📱 CapCut <br><small style="color:#e5e7eb;>Reels / TikTok Edit</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">🎞️ Filmora <br><small style="color:#e5e7eb;>Video Edit</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">🎨 Canva <br><small style="color:#e5e7eb;>Photo Edit / Poster</small></span>
-  </div>
-
-  <!-- OFFICE & DEV -->
-  <h3 style="color: #f472b6; font-size: 16px; margin-bottom: 15px;">💻 APP DEV & OFFICE</h3>
-  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">💻 HTML / CSS / JS <br><small style="color:#e5e7eb;ca3af;">App Dev</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">📊 PowerPoint <br><small style="color:#e5e7eb;>Presentation</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">📝 Word <br><small style="color:#e5e7eb;>Documents</small></span>
-    <span style="background: #1f2937; color: white; padding: 12px 18px; border-radius: 10px; border: 1px solid #374151;">📈 Excel <br><small style="color:#e5e7eb;>Computation</small></span>
+  <div class="avatar"><div>👨‍💻</div></div>
+  <h1>JB ARRIOLA<br><span>App Developer & Architecture</span></h1>
+  <p>BS Architecture • From Antipolo City, Rizal • TUF Gaming 3050</p>
+  <div class="badge">● AVAILABLE FOR WORK</div>
+  <div class="stats">
+    <div class="stat"><b>10+</b><small>Skills</small></div>
+    <div class="stat"><b>3</b><small>Categories</small></div>
+    <div class="stat"><b>100%</b><small>Committed</small></div>
   </div>
 </div>
-<div class="skill">✅ House Design Drawings to Reality & Cost Estimate</div>
-<div class="skill">✅ Building Websites</div>
-<div class="skill">✅ App Development - Learning</div>
-<div class="skill">🏠 Future Goal: Build House Cost Calculator Apps for Construction Companies</div>
-<p>Contact: Message me on Messenger : Jed28</p>
-<p>GitHub: github.com/jedbren28</p>
-<p>Email: brenjed28@gmail.com</p>
-<a class="btn" href="https://github.com/jedbren28">Visit My GitHub</a>
+
+<div class="wrap">
+  <div class="card">
+    <h2>⚡ My Skills</h2>
+    <p>Hindi lang code. Design, Build, Edit - kaya lahat.</p>
+
+    <h3>🏛️ ARCHITECTURE & DESIGN</h3>
+    <div class="grid">
+      <div class="skill"><b>📐 AutoCAD</b><small>Drawing / Floor Plan</small><div class="bar"><i style="width:90%"></i></div></div>
+      <div class="skill"><b>🏠 SketchUp</b><small>3D Modeling</small><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><b>✨ Lumion</b><small>Rendering</small><div class="bar"><i style="width:80%"></i></div></div>
+    </div>
+
+    <h3>🎬 VIDEO & PHOTO EDIT</h3>
+    <div class="grid">
+      <div class="skill"><b>📱 CapCut</b><small>Reels / TikTok Edit</small><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="skill"><b>🎞️ Filmora</b><small>Video Edit</small><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><b>🎨 Canva</b><small>Photo Edit / Poster</small><div class="bar"><i style="width:90%"></i></div></div>
+    </div>
+
+    <h3>💻 APP DEV & OFFICE</h3>
+    <div class="grid">
+      <div class="skill"><b>💻 HTML / CSS / JS</b><small>App Dev</small><div class="bar"><i style="width:70%"></i></div></div>
+      <div class="skill"><b>📊 PowerPoint</b><small>Presentation</small><div class="bar"><i style="width:90%"></i></div></div>
+      <div class="skill"><b>📝 Word</b><small>Documents</small><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="skill"><b>📈 Excel</b><small>Computation</small><div class="bar"><i style="width:88%"></i></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔥 What I Can Do For You</h2>
+    <div class="service">🏠 House Design Drawings to Reality & Cost Estimate</div>
+    <div class="service">🌐 Building Websites</div>
+    <div class="service">📱 App Development - Learning & Building</div>
+    <div class="service">🎯 Future Goal: Build House Cost Calculator Apps</div>
+    <div class="center" style="margin-top:25px;">
+      <p class="contact">Messenger: Jed28<br>GitHub: github.com/jedbren28<br>Email: brenjed28@gmail.com</p>
+      <a class="btn" href="https://github.com/jedbren28">Visit My GitHub</a>
+      <a class="btn2" href="https://facebook.com/jed28">Message Me</a>
+    </div>
+  </div>
 </div>
 
-<p>Made with ❤️ using VS Code + TUF Gaming 3050</p>
-</body><div class="card">
-<h2>My Works / Portfolio</h2>
-<p>Would you like to view my architectural drawings and designs?</p>
-<a class="btn" href="Portfolio.pdf" target="_blank">📄 View My Portfolio PDF</a>
-<p><i>Just Click, Portfolio will open</i></p>
-</div>
+</body>
 </html>
