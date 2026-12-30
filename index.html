@@ -5,40 +5,38 @@
 <style>
     * { box-sizing: border-box; }
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #050810; color: white; margin: 0; }
-  .header { text-align: center; padding: 60px 20px 40px; background: radial-gradient(circle at 50% 0%, #1e3a8a 0%, #050810 70%); }
-  .avatar { width: 110px; height: 110px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899); padding: 4px; margin: 0 auto 15px; }
-  .avatar div { width: 100%; height: 100%; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 45px; }
-  .header h1 { font-size: 42px; margin: 0; line-height: 1.1; }
+  .header { text-align: center; padding: 50px 20px 40px; background: linear-gradient(rgba(5,8,16,0.55), rgba(5,8,16,0.85)), url('cover.jpg.png'); background-size: cover; background-position: center; }
+  .avatar { width: 140px; height: 140px; border-radius: 50%; border: 4px solid #60a5fa; overflow: hidden; margin: 0 auto 15px; box-shadow: 0 0 35px rgba(59,130,246,0.9); background: #0f172a; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .header h1 { font-size: 42px; margin: 0; line-height: 1.1; text-shadow: 0 2px 10px black; }
   .header h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .header p { color: #cbd5e1; }
+  .header p { color: #e2e8f0; text-shadow: 0 1px 5px black; }
   .badge { background: #052e16; border: 1px solid #22c55e; color: #86efac; padding: 7px 14px; border-radius: 20px; font-size: 13px; display: inline-block; margin-top: 10px; }
   .stats { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
-  .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 12px 20px; border-radius: 12px; }
+  .stat { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.25); padding: 12px 20px; border-radius: 12px; }
   .stat b { font-size: 20px; display: block; }
-  .stat small { color: #94a3b8; }
+  .stat small { color: #cbd5e1; }
   .wrap { max-width: 850px; margin: 0 auto; padding: 0 15px 40px; }
   .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 25px; margin-top: 20px; }
   .card h2 { margin: 0 0 5px; font-size: 24px; }
   .card p { color: #94a3b8; margin: 0 0 15px; }
   h3 { color: #60a5fa; font-size: 13px; letter-spacing: 1px; margin: 22px 0 10px; }
   .grid { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skill { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 12px; flex: 1; min-width: 150px; transition: 0.3s; cursor: pointer; }
-  .skill:hover { transform: translateY(-5px); border-color: #3b82f6; background: #1d4ed8; box-shadow: 0 12px 30px rgba(59,130,246,0.4); }
-  .skill b { font-size: 15px; display: block; }
+  .skill { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 12px; flex: 1; min-width: 150px; }
+  .skill b { display: block; }
   .skill small { color: #cbd5e1; font-size: 12px; }
-  .bar { height: 6px; background: #334155; border-radius: 10px; margin-top: 8px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #a855f7); border-radius: 10px; }
+  .bar { height: 6px; background: #334155; border-radius: 10px; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg,#3b82f6,#a855f7); border-radius: 10px; }
   .service { background: #111c33; border-left: 4px solid #3b82f6; padding: 13px; border-radius: 10px; margin: 10px 0; font-weight: 600; }
-  .btn { background: linear-gradient(90deg, #2563eb, #7c3aed); color: white; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; box-shadow: 0 8px 25px rgba(124,58,237,0.4); }
+  .btn { background: linear-gradient(90deg,#2563eb,#7c3aed); color: white; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; }
   .btn2 { background: white; color: black; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; margin-left: 10px; }
   .center { text-align: center; }
   .contact { color: #94a3b8; line-height: 1.7; font-size: 14px; }
 </style>
 </head>
 <body>
-
 <div class="header">
-  <div class="avatar"><div>👨‍💻</div></div>
+  <div class="avatar"><img src="profile.jpg.jpg" alt="JB Arriola"></div>
   <h1>JB ARRIOLA<br><span>App Developer & Architecture</span></h1>
   <p>BS Architecture • From Antipolo City, Rizal • TUF Gaming 3050</p>
   <div class="badge">● AVAILABLE FOR WORK</div>
@@ -48,26 +46,22 @@
     <div class="stat"><b>100%</b><small>Committed</small></div>
   </div>
 </div>
-
 <div class="wrap">
   <div class="card">
     <h2>⚡ My Skills</h2>
     <p>Hindi lang code. Design, Build, Edit - kaya lahat.</p>
-
     <h3>🏛️ ARCHITECTURE & DESIGN</h3>
     <div class="grid">
       <div class="skill"><b>📐 AutoCAD</b><small>Drawing / Floor Plan</small><div class="bar"><i style="width:90%"></i></div></div>
       <div class="skill"><b>🏠 SketchUp</b><small>3D Modeling</small><div class="bar"><i style="width:85%"></i></div></div>
       <div class="skill"><b>✨ Lumion</b><small>Rendering</small><div class="bar"><i style="width:80%"></i></div></div>
     </div>
-
     <h3>🎬 VIDEO & PHOTO EDIT</h3>
     <div class="grid">
       <div class="skill"><b>📱 CapCut</b><small>Reels / TikTok Edit</small><div class="bar"><i style="width:95%"></i></div></div>
       <div class="skill"><b>🎞️ Filmora</b><small>Video Edit</small><div class="bar"><i style="width:85%"></i></div></div>
       <div class="skill"><b>🎨 Canva</b><small>Photo Edit / Poster</small><div class="bar"><i style="width:90%"></i></div></div>
     </div>
-
     <h3>💻 APP DEV & OFFICE</h3>
     <div class="grid">
       <div class="skill"><b>💻 HTML / CSS / JS</b><small>App Dev</small><div class="bar"><i style="width:70%"></i></div></div>
@@ -76,7 +70,6 @@
       <div class="skill"><b>📈 Excel</b><small>Computation</small><div class="bar"><i style="width:88%"></i></div></div>
     </div>
   </div>
-
   <div class="card">
     <h2>🔥 What I Can Do For You</h2>
     <div class="service">🏠 House Design Drawings to Reality & Cost Estimate</div>
@@ -90,6 +83,5 @@
     </div>
   </div>
 </div>
-
 </body>
 </html>
