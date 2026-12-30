@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JB Arriola - Detailed BOQ & BOM Estimate</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif} body{background:#f1f3f5;margin:0;padding:14px;color:#1a1a1a}
+.container{max-width:1000px;margin:auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{margin:0;font-size:26px} .sub{color:#666;font-size:13px;margin-top:6px}
+.badge{background:#111;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:bold}
+label{font-size:12px;font-weight:bold;text-transform:uppercase;color:#666}
+input,select{padding:12px;border:1.5px solid #e5e5e5;border-radius:10px;width:100%;font-size:14px;background:#fcfcfc}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:12px}
+.summary{background:#111;color:#fff;padding:20px;border-radius:16px;margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.summary small{opacity:.7;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.summary b{font-size:20px;display:block;margin-top:4px}
+h3{margin-top:28px;border-left:4px solid #111;padding-left:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th,td{border:1px solid #e8e8e8;padding:9px;text-align:left}
+th{background:#111;color:#fff;font-size:11px;text-transform:uppercase}
+td input,td select{border:0;padding:7px;background:transparent}
+.totalRow td{background:#f8f9fa;font-weight:bold}
+.btn{padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:bold;width:100%;margin-top:12px;cursor:pointer;font-size:14px}
+.btn2{background:#fff;color:#111;border:1.5px solid #111}
+.small{font-size:11px;color:#888;text-align:center;margin-top:10px}
+.addBtn{background:#eef2ff;border:1px dashed #aaa;padding:10px;border-radius:10px;width:100%;cursor:pointer;font-weight:bold}
+@media(max-width:600px){.grid4,.summary,.grid2{grid-template-columns:1fr 1fr} .header{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div><h1>Detailed Estimate<br>BOQ & BOM</h1><div class="sub">JB Arriola • Architect & Builder • Montalban, Rizal<br>Editable • Professional • Preliminary Estimate Only</div></div>
+<div class="badge">ESTIMATE v2.0</div>
+</div>
+
+<!-- PROJECT INFO -->
+<div class="grid2">
+<div><label>Client Name</label><input id="client" placeholder="e.g. Juan Dela Cruz"></div>
+<div><label>Project Location</label><input id="loc" placeholder="e.g. Montalban, Rizal"></div>
+</div>
+
+<!-- INPUTS -->
+<div class="grid4">
+<div><label>Lot Area (sqm)</label><input type="number" id="lot" value="100" oninput="gen()"></div>
+<div><label>Building Footprint (sqm)</label><input type="number" id="fp" value="60" oninput="gen()"></div>
+<div><label>Number of Floors - No Limit</label><input type="number" id="floors" value="2" min="1" oninput="gen()" placeholder="Type any number"></div>
+<div><label>Finish Level</label>
+<select id="finish" onchange="gen()">
+<option value="22000">Bare - ₱22,000 / sqm</option>
+<option value="30000" selected>Standard - ₱30,000 / sqm</option>
+<option value="42000">Elegant - ₱42,000 / sqm</option>
+<option value="60000">Luxury - ₱60,000 / sqm</option>
+</select></div>
+</div>
+
+<div class="summary">
+<div><small>Total Floor Area</small><b id="tfa">120 sqm</b></div>
+<div><small>Estimated Total Cost</small><b id="est">₱0</b></div>
+<div><small>Project Summary</small><b id="sumLabel" style="font-size:13px">2 Floors • Standard</b></div>
+</div>
+
+<!-- BOQ -->
+<h3>1. Bill of Quantities (BOQ) - Click to Edit</h3>
+<p style="font-size:12px;color:#666">You can edit Item Name, Quantity, Unit, Unit Cost. Total will update automatically like Excel.</p>
+<table>
+<thead><tr><th style="width:38%">Item / Scope of Work</th><th>Qty</th><th>Unit</th><th>Unit Cost</th><th>Total Cost</th><th></th></tr></thead>
+<tbody id="boqBody"></tbody>
+<tfoot><tr class="totalRow"><td colspan="4" style="text-align:right">SUBTOTAL - BOQ</td><td id="boqTotal">₱0</td><td></td></tr></tfoot>
+</table>
+<button class="addBtn" onclick="addBoqRow()">+ Add New Item</button>
+
+<!-- BOM -->
+<h3>2. Bill of Materials (BOM) - Auto Computed</h3>
+<p style="font-size:12px;color:#666">Auto-computed based on Total Floor Area. You can also edit quantity and price.</p>
+<table>
+<thead><tr><th>Material</th><th>Qty Needed</th><th>Unit</th><th>Unit Price</th><th>Est. Cost</th><th></th></tr></thead>
+<tbody id="bomBody"></tbody>
+<tfoot><tr class="totalRow"><td colspan="4" style="text-align:right">SUBTOTAL - MATERIALS</td><td id="bomTotal">₱0</td><td></td></tr></tfoot>
+</table>
+<button class="addBtn" onclick="addBomRow()">+ Add New Material</button>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+<button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+<button class="btn btn2" onclick="downloadCSV()">📥 Download as Excel (CSV)</button>
+</div>
+<a href="calculator.html" style="display:block;text-align:center;margin-top:14px;color:#111;font-weight:bold">← Back to Calculator</a>
+<p class="small">* This is a preliminary estimate for planning purposes only. Final cost will depend on structural design, soil test, material selection, and final plans. Prepared by JB Arriola.</p>
+</div>
+
+<script>
+let boqData = [
+["Excavation, Backfill & Site Preparation", 0.03],
+["Concrete Works - Footing, Columns, Beams, Slab", 0.18],
+["CHB Laying, Plastering & Waterproofing", 0.15],
+["Roofing, Trusses & Gutters", 0.12],
+["Tiles, Flooring & Topping", 0.12],
+["Ceiling, Painting & Finishing", 0.10],
+["Doors, Windows & Glass Works", 0.10],
+["Electrical Works - Wiring, Panel, Fixtures", 0.08],
+["Plumbing & Sanitary Works", 0.07],
+["Contingency & Others", 0.05],
+];
+let bomData = [
+["Cement - 40kg Bag", 9, "bags / sqm", 250],
+["Steel Bars - 12mm", 8, "kg / sqm", 65],
+["CHB 4-inch", 12, "pcs / sqm", 18],
+["Sand", 0.08, "cu.m / sqm", 1200],
+["Gravel", 0.06, "cu.m / sqm", 1400],
+["Tiles - 60x60", 1.1, "pcs / sqm", 220],
+["Paint - Gallon", 0.15, "gallon / sqm", 950],
+["Plywood / Formworks", 0.35, "pcs / sqm", 450],
+];
+function fmt(n){ return "₱" + Math.round(n||0).toLocaleString("en-PH"); }
+function gen(){
+let lot = parseFloat(document.getElementById("lot").value)||0;
+let fp = parseFloat(document.getElementById("fp").value)||0;
+let floors = parseInt(document.getElementById("floors").value)||1;
+let price = parseFloat(document.getElementById("finish").value)||30000;
+let finishText = document.getElementById("finish").options[document.getElementById("finish").selectedIndex].text.split(" - ")[0];
+let tfa = fp * floors;
+let multi = 1 + (floors-1)*0.05;
+let total = tfa * price * multi;
+document.getElementById("tfa").innerText = tfa.toLocaleString() + " sqm";
+document.getElementById("est").innerText = fmt(total);
+document.getElementById("sumLabel").innerText = floors + " Floors • " + finishText + " • " + (lot>0?Math.round(fp/lot*100)+"% Coverage":"");
+window._tfa = tfa; window._price = price; window._multi = multi;
+renderBoq(); renderBom();
+}
+function renderBoq(){
+let html = "";
+boqData.forEach((row,i)=>{
+let qty = window._tfa;
+let unitCost = Math.round(window._price * window._multi * row[1]);
+let total = qty * unitCost;
+html += `<tr><td><input value="${row[0]}" oninput="boqData[${i}][0]=this.value"></td><td><input type="number" value="${qty}" readonly></td><td><select><option>sqm</option><option>lot</option><option>cu.m</option></select></td><td><input type="number" value="${unitCost}" id="boqPrice${i}" oninput="calcBoq()"></td><td id="boqTot${i}">${fmt(total)}</td><td><button onclick="delBoq(${i})">✕</button></td></tr>`;
+});
+document.getElementById("boqBody").innerHTML = html;
+calcBoq();
+}
+function calcBoq(){
+let sum = 0;
+boqData.forEach((row,i)=>{
+let p = parseFloat(document.getElementById("boqPrice"+i).value)||0;
+let t = p * window._tfa; sum += t;
+document.getElementById("boqTot"+i).innerText = fmt(t);
+});
+document.getElementById("boqTotal").innerText = fmt(sum);
+}
+function addBoqRow(){ boqData.push(["New Item - Type Here", 0.02]); renderBoq(); }
+function delBoq(i){ boqData.splice(i,1); renderBoq(); }
+
+function renderBom(){
+let html = "";
+bomData.forEach((row,i)=>{
+let qty = Math.round(row[1] * window._tfa);
+let total = qty * row[3];
+html += `<tr><td><input value="${row[0]}" oninput="bomData[${i}][0]=this.value"></td><td><input type="number" value="${qty}" id="bomQty${i}" oninput="calcBom()"></td><td><input value="${row[2]}"></td><td><input type="number" value="${row[3]}" id="bomPrice${i}" oninput="calcBom()"></td><td id="bomTot${i}">${fmt(total)}</td><td><button onclick="delBom(${i})">✕</button></td></tr>`;
+});
+document.getElementById("bomBody").innerHTML = html;
+calcBom();
+}
+function calcBom(){
+let sum = 0;
+bomData.forEach((row,i)=>{
+let q = parseFloat(document.getElementById("bomQty"+i).value)||0;
+let p = parseFloat(document.getElementById("bomPrice"+i).value)||0;
+let t = q * p; sum += t;
+document.getElementById("bomTot"+i).innerText = fmt(t);
+});
+document.getElementById("bomTotal").innerText = fmt(sum);
+}
+function addBomRow(){ bomData.push(["New Material", 1, "pcs", 100]); renderBom(); }
+function delBom(i){ bomData.splice(i,1); renderBom(); }
+
+function downloadCSV(){
+let client = document.getElementById("client").value || "Client";
+let csv = "JB Arriola - Detailed BOQ & BOM\nClient," + client + "\nTotal Floor Area," + window._tfa + " sqm\n\nBOQ\nItem,Qty,Unit,Unit Cost,Total\n";
+boqData.forEach((row,i)=>{
+let p = document.getElementById("boqPrice"+i).value;
+csv += `"${row[0]}",${window._tfa},sqm,${p},${p*window._tfa}\n`;
+});
+csv += "\nBOM\nMaterial,Qty,Unit,Unit Price,Total\n";
+bomData.forEach((row,i)=>{
+let q = document.getElementById("bomQty"+i).value;
+let p = document.getElementById("bomPrice"+i).value;
+csv += `"${row[0]}",${q},${row[2]},${p},${q*p}\n`;
+});
+let a = document.createElement("a");
+a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+a.download = "JB-BOQ-BOM-Estimate.csv"; a.click();
+}
+gen();
+</script>
+</body>
+</html>
