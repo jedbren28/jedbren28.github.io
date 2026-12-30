@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB Arriola - Automated House Cost Calculator</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f2f2f2;margin:0;padding:14px}
+.box{max-width:560px;margin:auto;background:#fff;padding:24px;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.top{border-bottom:1px solid #eee;padding-bottom:14px}
+.top h1{font-size:23px;margin:0} .top p{color:#666;font-size:13px;margin:4px 0 0}
+label{font-weight:600;font-size:13px;display:block;margin-top:18px;color:#222}
+input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #ddd;border-radius:11px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.finish-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.finish-box button{padding:14px;border:2px solid #e5e5e5;background:#fff;border-radius:13px;cursor:pointer;text-align:left;transition:.2s}
+.finish-box button.active{border-color:#111;background:#111;color:#fff}
+.finish-box b{display:block;font-size:14px}
+.finish-box span{font-size:12px;opacity:.8;line-height:1.4;display:block;margin-top:3px}
+.result{background:#111;color:#fff;padding:20px;border-radius:15px;margin-top:20px;text-align:center}
+.result h2{margin:6px 0;font-size:34px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:16px;padding-top:12px}
+.btn{width:100%;padding:15px;margin-top:15px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.note{font-size:11px;color:#888;text-align:center;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="top">
+<h1>🏠 Automated House Cost Calculator</h1>
+<p>By JB Arriola • Architecture • Philippines</p>
+</div>
+
+<label>1. Total Lot Area (sqm)</label>
+<input type="number" id="lot" value="100" oninput="calc()" placeholder="e.g. 100">
+
+<div class="grid">
+<div>
+<label>2. Building Footprint (sqm)</label>
+<input type="number" id="footprint" value="60" oninput="calc()" placeholder="e.g. 60">
+</div>
+<div>
+<label>3. Number of Floors</label>
+<select id="floors" onchange="calc()">
+<option value="1">1 Floor</option>
+<option value="2" selected>2 Floors</option>
+<option value="3">3 Floors</option>
+<option value="4">4 Floors</option>
+</select>
+</div>
+</div>
+
+<label>4. Select Finish Type - Philippines Price per sqm</label>
+<div class="finish-box">
+<button id="btn-bare" onclick="setFinish(22000,'Bare Finished','btn-bare')"><b>Bare Finished</b><span>₱22,000 / sqm<br>Structure + Plaster Only</span></button>
+<button id="btn-standard" class="active" onclick="setFinish(30000,'Standard Finished','btn-standard')"><b>Standard Finished</b><span>₱30,000 / sqm<br>Ready to Move In</span></button>
+<button id="btn-elegant" onclick="setFinish(42000,'Elegant Finished','btn-elegant')"><b>Elegant Finished</b><span>₱42,000 / sqm<br>Premium Tiles + Ceiling</span></button>
+<button id="btn-luxury" onclick="setFinish(60000,'Luxury Finished','btn-luxury')"><b>Luxury Finished</b><span>₱60,000 / sqm<br>High-End + Smart Home</span></button>
+</div>
+
+<div class="result">
+<span style="font-size:12px;opacity:.85">TOTAL FLOOR AREA: <b id="totalFloor">120 sqm</b> • <span id="lotCov">60% Lot Coverage</span></span>
+<div style="font-size:12px;opacity:.8;margin-top:8px">ESTIMATED TOTAL CONSTRUCTION COST</div>
+<h2 id="total">₱0</h2>
+<div style="font-size:13px" id="finishLabel">Standard Finished • ₱30,000 / sqm</div>
+</div>
+
+<div class="row"><span>Materials (55%)</span><b id="mat">₱0</b></div>
+<div class="row"><span>Labor (30%)</span><b id="lab">₱0</b></div>
+<div class="row"><span>Finishing & Others (15%)</span><b id="fin">₱0</b></div>
+<div class="total"><span>Total Estimated Cost</span><span id="total2">₱0</span></div>
+
+<button class="btn" onclick="sendMsg()">📩 Send This Estimate to JB for a Free Consultation</button>
+<p class="note">*This is an automated preliminary estimate only. Final cost may vary depending on design, site condition, soil condition, location, and material selection.</p>
+</div>
+
+<script>
+let price = 30000;
+let finishName = "Standard Finished";
+function format(n){return "₱" + Math.round(n).toLocaleString("en-PH")}
+function setFinish(p, name, id){
+price = p; finishName = name;
+document.querySelectorAll('.finish-box button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+calc();
+}
+function calc(){
+let lot = parseFloat(document.getElementById("lot").value) || 0;
+let fp = parseFloat(document.getElementById("footprint").value) || 0;
+let floors = parseInt(document.getElementById("floors").value) || 1;
+let totalFloor = fp * floors;
+let lotCov = lot > 0 ? Math.round((fp/lot)*100) : 0;
+let structMulti = 1 + (floors - 1) * 0.05;
+let total = totalFloor * price * structMulti;
+document.getElementById("totalFloor").innerText = totalFloor + " sqm";
+document.getElementById("lotCov").innerText = lotCov + "% Lot Coverage";
+document.getElementById("total").innerText = format(total);
+document.getElementById("total2").innerText = format(total);
+document.getElementById("mat").innerText = format(total*0.55);
+document.getElementById("lab").innerText = format(total*0.30);
+document.getElementById("fin").innerText = format(total*0.15);
+document.getElementById("finishLabel").innerText = finishName + " • " + format(price) + " / sqm";
+window._data = {lot, fp, floors, totalFloor, finishName, total};
+}
+function sendMsg(){
+let d = window._data;
+let msg = `Hello JB! I used your calculator. Lot Area: ${d.lot} sqm, Building Footprint: ${d.fp} sqm, Floors: ${d.floors}, Total Floor Area: ${d.totalFloor} sqm, Finish: ${d.finishName}, Estimated Cost: ${format(d.total)}. May I request a free consultation?`;
+window.open("https://m.me/jedbrenarriola?text=" + encodeURIComponent(msg), "_blank");
+}
+calc();
+</script>
+</body>
+</html>
