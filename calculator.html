@@ -42,11 +42,8 @@ input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #ddd;border
 <input type="number" id="footprint" value="60" oninput="calc()" placeholder="e.g. 60">
 </div>
 <div>
-<label>3. Number of Floors</label>
-<select id="floors" onchange="calc()">
-<option value="1">1 Floor</option>
-<option value="2" selected>2 Floors</option>
-<option value="3">3 Floors</option>
+<label>3. Number of Floors - No Limit</label>
+<input type="number" id="floors" value="2" min="1" oninput="calc()" placeholder="Type any number">
 <option value="4">4 Floors</option>
 </select>
 </div>
