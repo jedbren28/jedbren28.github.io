@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>House Design - Instant Samples + Optional AI</title>
+<title>House Design - Real Photos - Instant</title>
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
 .wrap{max-width:1200px;margin:auto;padding:20px}
@@ -11,13 +11,9 @@ body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
 label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
 input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
-button{width:100%;padding:16px;border:0;border-radius:12px;background:#f5e6d3;color:#111;font-size:17px;font-weight:bold;cursor:pointer;margin-top:15px}
-.optBtn{background:transparent;color:#cbd5e1;border:1px dashed #64748b;font-size:14px;padding:12px}
-.optBtn:disabled{opacity:.6}
-.hero{width:100%;border-radius:16px;overflow:hidden;position:relative;min-height:480px;background:#1e293b;display:flex;align-items:center;justify-content:center}
+.hero{width:100%;border-radius:16px;overflow:hidden;position:relative;min-height:480px;background:#1e293b}
 .hero img{width:100%;display:block}
-.badge{position:absolute;top:15px;left:15px;background:rgba(0,0,0,.7);padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;z-index:2}
-.loading{position:absolute;color:#fff;background:rgba(0,0,0,.7);padding:20px 30px;border-radius:12px;text-align:center;display:none;z-index:3}
+.badge{position:absolute;top:15px;left:15px;background:rgba(0,0,0,.7);padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px}
 .stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
 .stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:130px;text-align:center}
 .stat b{font-size:20px;color:#f5e6d3}
@@ -25,13 +21,12 @@ button{width:100%;padding:16px;border:0;border-radius:12px;background:#f5e6d3;co
 .gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid transparent}
 .gallery img.active{border-color:#f5e6d3}
 .gallery p{font-size:11px;color:#94a3b8;margin:2px 0 0}
-.note{font-size:12px;color:#94a3b8;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>House Design - Instant + Optional AI</h1>
-<p>Philippines | Mabilis muna, instant sample. AI optional lang pag gusto mo ibang variation.</p>
+<h1>House Design - Real Photos</h1>
+<p>Philippines | Totoong bahay, totoong picture, instant, walang bubuyog, walang AI na matagal</p>
 <div class="box">
 <div class="grid">
 <div><label>LOT AREA (sqm)</label><input type="number" id="lot" value="200"></div>
@@ -44,41 +39,37 @@ button{width:100%;padding:16px;border:0;border-radius:12px;background:#f5e6d3;co
 <div class="stats">
 <div class="stat"><b id="sPrice">₱6,300,000</b><br>Total</div>
 <div class="stat"><b id="sDesc">Standard 2-Storey</b><br>Auto Design</div>
-<div class="stat"><b id="sStatus">Instant - No Waiting</b><br>Status</div>
+<div class="stat"><b>Instant</b><br>Real Photo</div>
 </div>
-<p style="margin-top:15px;font-weight:bold">PILI KA NG DESIGN - Instant, parang Pinterest, walang hintay:</p>
+<p style="margin-top:15px;font-weight:bold">PILI KA NG DESIGN - Totoong picture, instant:</p>
 <div class="gallery" id="gallery"></div>
-<p class="note">Pindutin mo lang yung sample, instant lalabas yung bahay sa baba. Hindi mo kailangan maghintay. Yan na yung design mo based sa details mo.</p>
-<button class="optBtn" id="genBtn">✨ OPTIONAL: AI Generate Ibang Variation - Medyo matagal, 20-30s, pwede mo hindi pindutin</button>
-<p class="note" style="text-align:center">Optional lang to. Pag ayaw mo maghintay, wag mo pindutin, okay na yung sample sa taas.</p>
 </div>
 <div class="hero">
 <img id="heroImg" src="">
-<div class="badge" id="badge">INSTANT DESIGN - REALISTIC RENDER</div>
-<div class="loading" id="loading">Optional AI Generating...<br>20-30s, wait lang...</div>
+<div class="badge" id="badge">REAL PHOTO - MAKATOTOHANAN</div>
 </div>
-<p style="text-align:center;color:#94a3b8;font-size:13px">Instant muna para mabilis. AI optional lang pag gusto mo ibang variation.</p>
+<p style="text-align:center;color:#94a3b8;font-size:13px">Walang Pollinations, walang bubuyog. Totoong picture ng bahay, instant.</p>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-function p(prompt,seed){
- return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=640&seed='+seed+'&nologo=true&model=turbo';
-}
-const R='Photorealistic architectural photography, ultra realistic, V-Ray Lumion render quality, real photo, professional architect render, NOT cartoon, NOT 3D box, NOT Roblox, NOT Lego, NOT low poly';
+// REAL PHOTOS - Unsplash, totoong bahay, mabilis, walang bubuyog
+const U=(id)=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
 const SAMPLES=[
- {label:'Bare - Construction', pack:'Bare', img:p('Photorealistic unfinished gray concrete 2-storey house Philippines, construction stage, scaffolding, '+R,111)},
- {label:'Standard - Modern Beige', pack:'Standard', img:p('Photorealistic 2-storey Modern Minimalist house Philippines, beige stucco, brown wood slats, white trim, rectangular balcony, '+R,222)},
- {label:'Standard - Tropical', pack:'Standard', img:p('Photorealistic 2-storey Tropical Modern house Philippines, beige, wood, big windows, plants, '+R,223)},
- {label:'Elegant - Stone', pack:'Elegant', img:p('Photorealistic 2-storey Contemporary house Philippines, beige stone cladding, brown wood ceiling, glass railing, curved balcony, '+R,333)},
- {label:'Luxury - Curved Day', pack:'Luxury', img:p('Photorealistic 3-storey Luxury house Philippines, beige stone cladding, curved balconies, warm cove LED, glass railing, daylight, '+R,444)},
- {label:'Luxury - Curved Night', pack:'Luxury', img:p('Photorealistic 3-storey Luxury house Philippines, beige stone cladding, curved balconies, warm cove LED glowing, night, '+R,555)},
- {label:'Interior - Living', pack:'Elegant', img:p('Photorealistic living room Philippines, beige stone wall, brown wood ceiling, warm cove lights, beige sofa, '+R,666)},
- {label:'Interior - Kitchen', pack:'Luxury', img:p('Photorealistic modern kitchen Philippines, wood cabinets, stone countertop, warm lights, '+R,667)},
+ {label:'Standard - Modern Beige', pack:'Standard', img:U('photo-1600585154340-be6161a56a0c')},
+ {label:'Standard - White Modern', pack:'Standard', img:U('photo-1600596542815-ffad4c1539a9')},
+ {label:'Standard - Tropical', pack:'Standard', img:U('photo-1600607687939-ce8a6c25118c')},
+ {label:'Elegant - Stone Modern', pack:'Elegant', img:U('photo-1600047509807-ba8f99d2cdde')},
+ {label:'Elegant - Glass House', pack:'Elegant', img:U('photo-1512917774080-9991f1c4c750')},
+ {label:'Luxury - Modern Villa Day', pack:'Luxury', img:U('photo-1613490493576-7fde63acd811')},
+ {label:'Luxury - Modern Villa Night', pack:'Luxury', img:U('photo-1600566753086-00f18fb6b3ea')},
+ {label:'Luxury - Pool House', pack:'Luxury', img:U('photo-1600585154526-990dced4db0d')},
+ {label:'Interior - Living', pack:'Elegant', img:U('photo-1600210492486-724fe5c67fb0')},
+ {label:'Interior - Kitchen', pack:'Luxury', img:U('photo-1600607687920-4e2a09cf159d')},
+ {label:'Bare - For Reference', pack:'Bare', img:U('photo-1503387762-592deb58ef4e')},
 ];
-function renderGallery(){
+function render(){
  $('gallery').innerHTML='';
  const pack=$('package').value;
- // Ipakita muna yung bagay sa package niya, para connect sa idea niya
  const sorted=[...SAMPLES].sort((a,b)=>(b.pack===pack)-(a.pack===pack));
  sorted.forEach((s,i)=>{
   const div=document.createElement('div');
@@ -88,12 +79,11 @@ function renderGallery(){
    document.querySelectorAll('.gallery img').forEach(e=>e.classList.remove('active'));
    im.classList.add('active');
    $('heroImg').src=s.img;
-   $('badge').textContent='INSTANT - '+s.label.toUpperCase()+' - REALISTIC RENDER';
-   $('sStatus').textContent='Instant - No Waiting';
+   $('badge').textContent='REAL PHOTO - '+s.label.toUpperCase();
   };
   const cap=document.createElement('p'); cap.textContent=s.label;
   div.appendChild(im); div.appendChild(cap); $('gallery').appendChild(div);
-  if(i===0){ $('heroImg').src=s.img; $('badge').textContent='INSTANT - '+s.label.toUpperCase()+' - REALISTIC RENDER'; }
+  if(i===0){ $('heroImg').src=s.img; $('badge').textContent='REAL PHOTO - '+s.label.toUpperCase(); }
  });
 }
 function update(){
@@ -101,18 +91,8 @@ function update(){
  const area=+$('floor').value||200, pack=$('package').value;
  $('sPrice').textContent='₱'+(area*rates[pack]).toLocaleString('en-PH');
  $('sDesc').textContent=pack+' '+$('floors').value+'-Storey, '+$('beds').value+' Beds';
- renderGallery();
+ render();
 }
-$('genBtn').onclick=()=>{
- const btn=$('genBtn'); btn.disabled=true; btn.textContent='Optional AI Generating... 20-30s...';
- $('loading').style.display='block'; $('sStatus').textContent='Optional AI Generating...';
- const prompt=`Photorealistic architectural photography, ultra realistic, V-Ray Lumion render, real photo, ${$('floors').value}-storey house Philippines, Lot ${$('lot').value} sqm, Floor ${$('floor').value} sqm, ${$('beds').value} bedrooms, ${$('package').value} package, ${$('time').value==='Night'?'night warm cove lights':'daylight'}, tropical plants, real stone wood texture, professional architect render, NOT cartoon, NOT 3D box, NOT Roblox, NOT Lego`;
- const url=p(prompt, Math.floor(Math.random()*999999));
- const img=$('heroImg');
- img.onload=()=>{ $('loading').style.display='none'; btn.disabled=false; btn.textContent='✨ OPTIONAL: AI Generate Ulit - Ibang Variation'; $('sStatus').textContent='Done - Optional AI Variation'; $('badge').textContent='OPTIONAL AI - NEW VARIATION - MAKATOTOHANAN'; };
- img.onerror=()=>{ $('loading').style.display='none'; btn.disabled=false; };
- img.src=url;
-};
 ['lot','floor','floors','beds','package','time'].forEach(id=>$(id).addEventListener('input',update));
 update();
 </script>
