@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JB Arriola Design & Build - Interior Sample Finishes Philippines</title>
+<title>JB Design & Build - Interior Sample Finishes Philippines</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
 .top{max-width:1200px;margin:auto;padding:24px 20px 0;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:22px;font-weight:bold;letter-spacing:1px}
 .logo span{color:#8B5E3C}
+.logo small{display:block;font-size:11px;letter-spacing:3px;color:#888;font-weight:normal}
 .wrap{max-width:1200px;margin:auto;padding:20px}
 .hero{border-radius:20px;overflow:hidden;position:relative;background:#E8E0D5;height:520px}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
@@ -32,10 +33,9 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
 .gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
 .gItem.active{border-color:#8B5E3C}
-.gItem img{width:100%;height:140px;object-fit:cover;display:block;background:#E8E0D5}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block}
 .gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
 .gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
-.loadMore{width:100%;padding:16px;margin-top:20px;background:#fff;border:1px solid #DDD;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
 .cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
 .cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
 .footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
@@ -44,106 +44,143 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 </head>
 <body>
 <div class="top">
-<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">PHILIPPINES • INTERIOR • 100 PER SCOPE</div></div>
-<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Interior Portfolio</div>
+<div><div class="logo">JB DESIGN <span>& BUILD</span><small>INTERIOR SAMPLE FINISHES • PHILIPPINES</small></div></div>
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Interior Sample Finishes</div>
 </div>
 <div class="wrap">
 <div class="hero">
 <div class="badge" id="badge">STANDARD INTERIOR</div>
-<img id="heroImg" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop">
-<div class="heroOverlay"><h1 id="heroTitle">Standard Interior - Simple & Liveable</h1><p id="heroSub">Philippines • 100 per Scope</p></div>
+<img id="heroImg" src="">
+<div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
 </div>
 <div class="card">
 <div class="grid">
 <div><label>FLOOR AREA (SQM)</label><input type="number" id="floor" value="80"></div>
 <div><label>BEDROOMS</label><input type="number" id="beds" value="3" min="1" max="6"></div>
-<div><label>FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>INTERIOR SAMPLE FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
 <div><label>STYLE</label><select id="style"><option>Modern Filipino</option><option>Korean Minimalist</option><option>Japanese Zen</option><option>American Modern</option><option>Mediterranean</option></select></div>
 </div>
 <div class="priceRow">
 <div><small>ESTIMATED INTERIOR INVESTMENT</small><br><b id="sPrice">₱1,200,000</b><br><small id="sPer">₱15,000 / sqm</small></div>
-<div style="text-align:right"><small>SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard Interior</b><br><small>100 per Scope • 500 per Finish</small></div>
+<div style="text-align:right"><small>INTERIOR SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard Interior</b><br><small>Real Interior Only • No Random • JB Design & Build</small></div>
 </div>
 <div class="detailBox" id="detailBox"></div>
 </div>
-<div class="filterLabel">DESIGN ORIGIN</div>
+<div class="filterLabel">DESIGN ORIGIN - MIXED PH + INTERNATIONAL</div>
 <div class="filterRow" id="originBtns"></div>
-<div class="filterLabel">INTERIOR SCOPE - 100 EACH</div>
+<div class="filterLabel">INTERIOR SCOPE OF WORK</div>
 <div class="filterRow" id="scopeBtns"></div>
-<div class="galleryLabel" id="galleryLabel">INTERIOR SAMPLES</div>
+<div class="galleryLabel" id="galleryLabel">INTERIOR SAMPLE FINISHES</div>
 <div class="gallery" id="gallery"></div>
-<button class="loadMore" id="loadMore">Show More Interior</button>
-<div class="cta">Found your dream interior?<small>Message JB Arriola Construction - Philippines</small></div>
+<div class="cta">Found your dream interior?<small>Message JB Design & Build - Interior Sample Finishes, Anywhere in the Philippines</small></div>
 </div>
-<div class="footer">© JB Arriola Construction • Interior 100 per Scope • Philippines</div>
+<div class="footer">© JB Design & Build • Interior Sample Finishes • Real Interior Only • Philippines</div>
 <script>
 const $=id=>document.getElementById(id);
-let curOrigin='All',curScope='All',showCount=24;
+const U=id=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
+let curOrigin='All',curScope='All';
 const ORIGINS=['All','Philippine','International'];
 const SCOPES=['All','Living','Kitchen','Bedroom','Bathroom','Dining'];
-const LIST=['Living','Kitchen','Bedroom','Bathroom','Dining'];
-// FIX: Picsum + Unsplash backup, hindi na LoremFlickr
-const UNSPLASH={
- Bare:['photo-1581094794329-c8112a89af12','photo-1581092160562-40aa08e78837','photo-1517646287270-a5a9ca602e5c','photo-1541888946425-d81bb19240f5','photo-1504307651254-35680f356dfd'],
- Standard:['photo-1586023492125-27b2c045efd7','photo-1567016432779-094069958ea5','photo-1556911220-bff31c812dba','photo-1595526114035-0d45ed16cfbf','photo-1595526051245-4506e0005bd0'],
- Elegant:['photo-1600210492486-724fe5c67fb0','photo-1600573472592-401b489a3cdc','photo-1600607687920-4e2a09cf159d','photo-1616486338812-3dadae4b4ace','photo-1616594039964-ae9021a400a0'],
- Luxury:['photo-1600607687644-c7171b42498f','photo-1600566752355-35792bedcfea','photo-1616486338812-3dadae4b4ace','photo-1616594039964-ae9021a400a0','photo-1617325249763-69c8c4f4d0a9']
-};
-function gen(pack){
- const out=[];
- LIST.forEach(scope=>{
-  for(let i=1;i<=100;i++){
-   const origin=i%2===0?'Philippine':'International';
-   const img=`https://picsum.photos/seed/Interior-${pack}-${scope}-${i}/600/400`;
-   const fallback=`https://images.unsplash.com/${UNSPLASH[pack][i%UNSPLASH[pack].length]}?w=600&q=80&auto=format&fit=crop`;
-   out.push({origin,scope,label:pack+' Interior '+scope+' Design '+i,img,fallback});
-  }
- });
- return out;
-}
-const HERO={
- Bare:'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop',
- Standard:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop',
- Elegant:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80&auto=format&fit=crop',
- Luxury:'https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80&auto=format&fit=crop'
-};
 const DATA={
- Bare:{title:'Bare Interior - Unfinished',price:8000,detail:'<b>BARE INTERIOR - 100 PER SCOPE:</b> Gray walls, no paint, no tiles, no cabinets. Accurate bare.',main:HERO.Bare,samples:gen('Bare')},
- Standard:{title:'Standard Interior - Simple & Liveable',price:15000,detail:'<b>STANDARD INTERIOR - 100 PER SCOPE:</b> Beige paint, basic tiles, basic ceiling. Accurate standard.',main:HERO.Standard,samples:gen('Standard')},
- Elegant:{title:'Elegant Interior - Stone Wood Glass',price:22000,detail:'<b>ELEGANT INTERIOR - 100 PER SCOPE:</b> Stone accent, wood ceiling, cove lights. Accurate elegant.',main:HERO.Elegant,samples:gen('Elegant')},
- Luxury:{title:'Luxury Interior - Premium Villa',price:35000,detail:'<b>LUXURY INTERIOR - 100 PER SCOPE:</b> Premium stone wood, spa bathroom, high ceiling. Accurate luxury.',main:HERO.Luxury,samples:gen('Luxury')}
+ Bare:{
+  title:'Bare Interior - Unfinished',price:8000,
+  detail:'<b>BARE INTERIOR SAMPLE:</b><br>• Gray walls, no paint, no tiles, no cabinets<br>• Exposed, construction stage<br>• Real unfinished interior only, accurate bare',
+  main:U('photo-1581094794329-c8112a89af12'),
+  samples:[
+   {o:'Philippine',s:'Living',t:'Bare - Unfinished Living',img:U('photo-1517646287270-a5a9ca602e5c')},
+   {o:'Philippine',s:'Kitchen',t:'Bare - Unfinished Kitchen',img:U('photo-1581094794329-c8112a89af12')},
+   {o:'International',s:'Bedroom',t:'Bare - Unfinished Bedroom',img:U('photo-1581092160562-40aa08e78837')},
+   {o:'Philippine',s:'Bathroom',t:'Bare - Unfinished CR',img:U('photo-1581093458791-9f3c3900df4b')},
+   {o:'Philippine',s:'Living',t:'Bare - Concrete Living',img:U('photo-1541888946425-d81bb19240f5')},
+   {o:'International',s:'Dining',t:'Bare - Unfinished Dining',img:U('photo-1504307651254-35680f356dfd')},
+   {o:'Philippine',s:'Kitchen',t:'Bare - Construction Kitchen',img:U('photo-1503387762-592deb58ef4e')},
+   {o:'International',s:'Bedroom',t:'Bare - Concrete Room',img:U('photo-1429497419816-9ca5cfb4571a')}
+  ]
+ },
+ Standard:{
+  title:'Standard Interior - Simple & Liveable',price:15000,
+  detail:'<b>STANDARD INTERIOR SAMPLE:</b><br>• Beige paint, basic tiles, basic ceiling, basic kitchen<br>• Simple, pwede na tirhan<br>• Real standard interior only',
+  main:U('photo-1586023492125-27b2c045efd7'),
+  samples:[
+   {o:'Philippine',s:'Living',t:'PH - Living Room Standard',img:U('photo-1586023492125-27b2c045efd7')},
+   {o:'International',s:'Living',t:'INT - Korean Living Simple',img:U('photo-1567016432779-094069958ea5')},
+   {o:'Philippine',s:'Living',t:'PH - Sala Simple',img:U('photo-1616486338812-3dadae4b4ace')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Kitchen Standard',img:U('photo-1556911220-bff31c812dba')},
+   {o:'International',s:'Kitchen',t:'INT - Kitchen Simple',img:U('photo-1556912167-f556f1f39fdf')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Dining Standard',img:U('photo-1595526114035-0d45ed16cfbf')},
+   {o:'Philippine',s:'Dining',t:'PH - Dining Simple',img:U('photo-1600607687920-4e2a09cf159d')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Bedroom Standard',img:U('photo-1595526051245-4506e0005bd0')},
+   {o:'International',s:'Bedroom',t:'INT - Minimal Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
+   {o:'Philippine',s:'Bathroom',t:'PH - CR Standard',img:U('photo-1620626011761-996317b8d101')},
+   {o:'International',s:'Bathroom',t:'INT - Bathroom Simple',img:U('photo-1629140727571-9b5c6f6267b4')},
+   {o:'Philippine',s:'Living',t:'PH - Living Beige',img:U('photo-1600210492486-724fe5c67fb0')},
+   {o:'International',s:'Kitchen',t:'INT - Kitchen Beige',img:U('photo-1600607687939-ce8a6c25118c')}
+  ]
+ },
+ Elegant:{
+  title:'Elegant Interior - Stone Wood Glass',price:22000,
+  detail:'<b>ELEGANT INTERIOR SAMPLE:</b><br>• Stone accent, wood ceiling, cove lights, glass<br>• Elegant living, kitchen, bedroom, bathroom<br>• Real elegant interior only',
+  main:U('photo-1600210492486-724fe5c67fb0'),
+  samples:[
+   {o:'Philippine',s:'Living',t:'PH - Living Stone + Wood',img:U('photo-1600210492486-724fe5c67fb0')},
+   {o:'International',s:'Living',t:'INT - Elegant Living Wood',img:U('photo-1600573472592-401b489a3cdc')},
+   {o:'Philippine',s:'Living',t:'PH - Sala Elegant',img:U('photo-1616486338812-3dadae4b4ace')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Kitchen Wood Stone',img:U('photo-1600607687920-4e2a09cf159d')},
+   {o:'International',s:'Kitchen',t:'INT - Elegant Kitchen',img:U('photo-1556912167-f556f1f39fdf')},
+   {o:'Philippine',s:'Dining',t:'PH - Dining Elegant',img:U('photo-1556911220-bff31c812dba')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Master Bedroom Elegant',img:U('photo-1616594039964-ae9021a400a0')},
+   {o:'International',s:'Bedroom',t:'INT - Zen Bedroom Elegant',img:U('photo-1617325249763-69c8c4f4d0a9')},
+   {o:'Philippine',s:'Bathroom',t:'PH - Bathroom Stone',img:U('photo-1629140727571-9b5c6f6267b4')},
+   {o:'International',s:'Bathroom',t:'INT - Bathroom Elegant',img:U('photo-1620626011761-996317b8d101')},
+   {o:'Philippine',s:'Living',t:'PH - Living Cove Lights',img:U('photo-1586023492125-27b2c045efd7')},
+   {o:'International',s:'Bedroom',t:'INT - Bedroom Wood',img:U('photo-1595526051245-4506e0005bd0')}
+  ]
+ },
+ Luxury:{
+  title:'Luxury Interior - Premium Villa',price:35000,
+  detail:'<b>LUXURY INTERIOR SAMPLE:</b><br>• Premium stone + wood, full cove LED, high ceiling<br>• Spa bathroom, walk-in closet, premium kitchen<br>• Real luxury interior only',
+  main:U('photo-1600607687644-c7171b42498f'),
+  samples:[
+   {o:'Philippine',s:'Living',t:'PH - Living High Ceiling',img:U('photo-1600607687644-c7171b42498f')},
+   {o:'International',s:'Living',t:'INT - Premium Sala Luxury',img:U('photo-1600566752355-35792bedcfea')},
+   {o:'Philippine',s:'Living',t:'PH - Villa Living Luxury',img:U('photo-1600210492486-724fe5c67fb0')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Premium Kitchen',img:U('photo-1556912167-f556f1f39fdf')},
+   {o:'International',s:'Kitchen',t:'INT - Luxury Kitchen',img:U('photo-1556911220-bff31c812dba')},
+   {o:'Philippine',s:'Dining',t:'PH - Dining Luxury',img:U('photo-1600607687920-4e2a09cf159d')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Master Suite Luxury',img:U('photo-1617325249763-69c8c4f4d0a9')},
+   {o:'International',s:'Bedroom',t:'INT - Luxury Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
+   {o:'Philippine',s:'Bathroom',t:'PH - Spa Bathroom Luxury',img:U('photo-1629079447777-1e605162dc8b')},
+   {o:'International',s:'Bathroom',t:'INT - Spa Bathroom Luxury',img:U('photo-1629140727571-9b5c6f6267b4')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Bedroom Premium',img:U('photo-1595526051245-4506e0005bd0')},
+   {o:'International',s:'Living',t:'INT - Living Premium',img:U('photo-1616486338812-3dadae4b4ace')}
+  ]
+ }
 };
 function renderBtns(){
- $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;showCount=24;renderBtns();update();};$('originBtns').appendChild(b);});
- $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s+(s!=='All'?' - 100':'');if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;showCount=24;renderBtns();update();};$('scopeBtns').appendChild(b);});
+ $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;renderBtns();update();};$('originBtns').appendChild(b);});
+ $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;renderBtns();update();};$('scopeBtns').appendChild(b);});
 }
 function update(){
  const pack=$('package').value,d=DATA[pack],area=+$('floor').value||80;
- $('badge').textContent=pack.toUpperCase()+' INTERIOR • 500 CHOICES';
+ $('badge').textContent=pack.toUpperCase()+' INTERIOR SAMPLE';
  $('heroImg').src=d.main;
  $('heroTitle').textContent=d.title;
- $('heroSub').textContent=$('floor').value+' sqm Floor • '+$('beds').value+' Bedrooms • '+pack+' Interior • Philippines';
+ $('heroSub').textContent=$('floor').value+' sqm Floor • '+$('beds').value+' Bedrooms • '+pack+' Interior Sample Finish • JB Design & Build • Philippines';
  $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
  $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack+' Interior';
  $('sDesc').textContent=pack+' Interior • '+$('beds').value+' Bedrooms';
  $('detailBox').innerHTML=d.detail;
- const filtered=d.samples.filter(s=>(curOrigin==='All'||s.origin===curOrigin)&&(curScope==='All'||s.scope===curScope));
- const shown=filtered.slice(0,showCount);
- $('galleryLabel').textContent=pack.toUpperCase()+' INTERIOR - '+curOrigin+' - '+curScope+' (Showing '+shown.length+' of '+filtered.length+')';
+ const filtered=d.samples.filter(s=>(curOrigin==='All'||s.o===curOrigin)&&(curScope==='All'||s.s===curScope));
+ $('galleryLabel').textContent='INTERIOR SAMPLE FINISHES - '+pack.toUpperCase()+' • '+curOrigin+' • '+curScope+' ('+filtered.length+' Real Interior)';
  $('gallery').innerHTML='';
- shown.forEach((s,i)=>{
+ filtered.forEach((s,i)=>{
   const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
-  const im=document.createElement('img');im.loading='lazy';im.src=s.img;
-  im.onerror=()=>{if(im.src!==s.fallback) im.src=s.fallback;};
-  const p=document.createElement('p');p.innerHTML=s.label+'<span>'+(s.origin==='Philippine'?'PH':'INT')+' • '+s.scope+' • '+pack+'</span>';
-  div.appendChild(im);div.appendChild(p);
-  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.label;};
+  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.t+'<span>'+(s.o==='Philippine'?'PH':'INT')+' • '+s.s+' • '+pack+'</span></p>';
+  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.t;};
   $('gallery').appendChild(div);
  });
- $('loadMore').textContent=shown.length<filtered.length?'Show More Interior - '+(filtered.length-shown.length)+' Left':'All Interior Shown - '+filtered.length;
 }
-$('loadMore').onclick=()=>{showCount+=24;update();};
-['floor','beds','package','style'].forEach(id=>$(id).addEventListener('input',()=>{showCount=24;update();}));
+['floor','beds','package','style'].forEach(id=>$(id).addEventListener('input',update));
 renderBtns();update();
 </script>
 </body>
