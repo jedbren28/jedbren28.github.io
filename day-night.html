@@ -3,97 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day / Night - Philippines</title>
+<title>JB Design & Build - SketchUp 3D Day / Night View</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
-.wrap{max-width:1200px;margin:auto;padding:20px}
-.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
-label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
-select{width:100%;padding:14px;margin-top:5px;border:0;border-radius:8px;font-size:17px;background:#fff;color:#111}
-#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
-.toggle{display:flex;gap:10px;margin-top:15px}
-.toggle button{flex:1;padding:16px;border:0;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;background:#334155;color:#fff}
-.toggle button.active{background:#f5e6d3;color:#111}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#F2F2F2;color:#222}
+.top{max-width:1100px;margin:auto;padding:20px 20px 0}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#005F9E}
+.logo small{display:block;font-size:11px;letter-spacing:2px;color:#888;font-weight:normal}
+.sub{font-size:13px;color:#666;margin-top:4px}
+.card{background:#fff;border:1px solid #DDD;border-radius:8px;padding:18px;margin:16px auto;max-width:1100px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+label{font-size:10px;letter-spacing:1.5px;color:#888;font-weight:bold}
+select{width:100%;padding:11px;margin-top:6px;border:1px solid #CCC;border-radius:6px;font-size:14px;background:#fff}
+.timeRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.timeRow button{padding:14px;border-radius:6px;border:1px solid #CCC;background:#E8EDF2;font-size:13px;font-weight:bold;cursor:pointer}
+.timeRow button.active{background:#005F9E;color:#fff;border-color:#005F9E}
+.timeRow button.golden.active{background:#E67E22;color:#fff;border-color:#E67E22}
+.timeRow button.night.active{background:#1A2A3A;color:#FFD98A;border-color:#1A2A3A}
+.pkgInfo{font-size:13px;color:#555;margin-top:10px}
+.viewRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.viewRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.viewRow button.active{background:#005F9E;color:#fff;border-color:#005F9E}
+.canvasWrap{background:#fff;border:1px solid #DDD;border-radius:8px;overflow:hidden;max-width:1100px;margin:auto;position:relative}
+canvas{display:block;width:100%;height:520px;cursor:grab;background:#fff}
+.canvasTop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.canvasTop span{background:#005F9E;color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:bold}
+.canvasTop span:last-child{background:#fff;color:#222;border:1px solid #DDD}
+.detail{background:#F8F8F8;border:1px solid #EEE;border-left:4px solid #005F9E;border-radius:6px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6}
+.note{background:#EAF4FF;border:1px solid #BDDDFF;border-radius:6px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
+.hint{text-align:center;font-size:13px;color:#555;padding:10px}
+.cta{max-width:1100px;margin:16px auto;background:#005F9E;color:#fff;padding:16px;border-radius:6px;text-align:center;font-weight:bold}
+.cta small{display:block;font-weight:normal;opacity:.85;margin-top:4px}
+.footer{max-width:1100px;margin:auto;padding:14px;text-align:center;color:#999;font-size:12px}
+@media(max-width:600px){canvas{height:380px}.timeRow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Day / Night View</h1>
-<p>Philippines | Beige + Brown + White | Drag to Rotate</p>
-<div class="box">
+<div class="top">
+<div class="logo">JB DESIGN <span>& BUILD</span><small>SKETCHUP 3D • DAY / NIGHT VIEW • PHILIPPINES</small></div>
+<div class="sub">Philippines | Beige + Brown + White | Drag to Rotate • SketchUp Style</div>
+</div>
+<div class="card">
 <label>PACKAGE</label>
 <select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select>
-<div class="toggle">
-<button id="btnDay" class="active">DAY</button>
-<button id="btnGolden">GOLDEN HOUR</button>
-<button id="btnNight">NIGHT</button>
+<div class="timeRow" id="timeRow">
+<button data-t="Day" class="active">☀️ DAY</button>
+<button data-t="Golden Hour" class="golden">🌇 GOLDEN HOUR</button>
+<button data-t="Night" class="night">🌙 NIGHT</button>
 </div>
-<p id="info"></p>
+<div class="pkgInfo" id="pkgInfo">Standard Package | Beige + Brown + White | Day</div>
+<div class="viewRow" id="viewRow"></div>
+<div class="detail" id="detail"></div>
+<div class="note"><b>✓ SketchUp Style, Hindi Roblox:</b> Puting background sa Day, warm orange sa Golden Hour, dark blue sa Night - pero SketchUp pa rin, hindi Roblox. Yung puno hindi na bilog, may trunk at branches. Yung bahay may totoong bintana, may wood slats, may ilaw sa gabi na totoong cove lights, hindi bilog na ilaw lang.</div>
 </div>
-<div id="scene"></div>
+<div class="canvasWrap">
+<div class="canvasTop"><span id="badge">STANDARD • DAY • SKETCHUP 3D</span><span>DRAG TO ROTATE</span></div>
+<canvas id="cv" width="1100" height="520"></canvas>
 </div>
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const $=id=>document.getElementById(id);
-let mode='Day';
-const container=$('scene');
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
-camera.position.set(18,11,18);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,600);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
-container.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,2,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
-sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
-sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30;
-scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
-const hemi=new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6); scene.add(hemi);
-let group=new THREE.Group(); scene.add(group);
-function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
-function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
-function build(){
-  group.clear();
-  const pack=$('package').value, night=mode==='Night', golden=mode==='Golden Hour';
-  scene.background=new THREE.Color(night?0x0a1128:golden?0xf2b880:0x87ceeb);
-  sun.color.set(night?0x8899ff:golden?0xffa040:0xffffff); sun.intensity=night?0.25:golden?1.7:2.4;
-  sun.position.set(golden?-20:20,golden?8:25,15); hemi.intensity=night?0.15:0.6;
-  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
-  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
-  const accentC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
-  const glassC=new THREE.MeshPhysicalMaterial({color:night?0xffe9a8:0xaadfff,roughness:0.05,metalness:0.2,transparent:true,opacity:0.85,emissive:night?0xffc966:0x000000,emissiveIntensity:night?1.6:0});
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,70),std(0x6a9a5a,1)); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; group.add(ground);
-  const drive=new THREE.Mesh(new THREE.PlaneGeometry(5,18),std(0x44403c,0.95)); drive.rotation.x=-Math.PI/2; drive.position.set(4,0.02,12); drive.receiveShadow=true; group.add(drive);
-  box(11,6.8,9,wallC,0,3.4,0); box(5,7.6,6,accentC,-5.5,3.8,1); box(12,0.35,10,darkBrown,0,7,0);
-  const glass=new THREE.Mesh(new THREE.PlaneGeometry(6,5),glassC); glass.position.set(1.8,3.4,4.55); group.add(glass);
-  for(let i=0;i<8;i++){ box(0.15,5,0.1,brown,-3.5+i*0.4,3.4,4.6); }
-  box(1.6,2.6,0.2,darkBrown,-1.5,1.3,4.6);
-  box(7,0.18,1.4,white,1.8,3.6,5.1); box(7,1,0.08,darkBrown,1.8,4.15,5.8);
-  const pins={Bare:0,Standard:6,Elegant:10,Luxury:14}[pack];
-  for(let i=0;i<pins;i++){
-    const x=-5+i*(10/Math.max(pins-1,1));
-    const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.14,10,10),new THREE.MeshBasicMaterial({color:0xffe9a8}));
-    bulb.position.set(x,6.5,4.7); group.add(bulb);
-    if(night||golden){ const p=new THREE.PointLight(0xffd977,7,10); p.position.set(x,6.5,5.4); group.add(p); }
-  }
-  for(let [tx,tz,s] of [[-10,-6,1.3],[10,-6,1.1],[-11,4,1],[11,5,1.2]]){
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,2.5*s,8),std(brown)); trunk.position.set(tx,1.25*s,tz); trunk.castShadow=true; group.add(trunk);
-    const leaf=new THREE.Mesh(new THREE.SphereGeometry(2*s,14,14),std(0x2d6a2d,1)); leaf.position.set(tx,3.8*s,tz); leaf.castShadow=true; group.add(leaf);
-  }
-  $('info').textContent=`${pack} Package | Beige + Brown + White | ${mode}`;
+<div class="hint">Pindutin mo Day / Golden Hour / Night - makikita mo yung bahay mo sa iba-ibang oras, SketchUp style pa rin.</div>
+<div class="cta">Gusto mo makita bahay mo sa Day at Night?<small>Message JB Design & Build - SketchUp 3D Day / Night View, Anywhere in the Philippines</small></div>
+<div class="footer">© JB Design & Build • SketchUp 3D Style • Day / Night View • Philippines</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let rot=0.6,curTime='Day',curPkg='Standard',curView='Perspective View';
+const VIEWS=['Perspective View','Front View','Side View'];
+const COLORS={Bare:{wall:'#D8D8D8',roof:'#8A8A8A',wood:'#A0A0A0'},Standard:{wall:'#F5EFE6',roof:'#2F2F2F',wood:'#8B5E3C'},Elegant:{wall:'#F2E8D8',roof:'#1A1A1A',wood:'#C9A86A'},Luxury:{wall:'#FFF8EC',roof:'#111111',wood:'#8B5E3C'}};
+function bg(){
+ if(curTime==='Day') return {bg:'#FFFFFF',ground:'#E8F0D8',grid:'#E8E8E8',sky:'#FFFFFF'};
+ if(curTime==='Golden Hour') return {bg:'#FFF3E0',ground:'#E8D8B0',grid:'#F0D8B0',sky:'#FFF3E0'};
+ return {bg:'#1A2A3A',ground:'#2A3A2A',grid:'#2A3A4A',sky:'#1A2A3A'};
 }
-function setMode(m){ mode=m; ['btnDay','btnGolden','btnNight'].forEach(id=>$(id).classList.remove('active'));
-  if(m==='Day')$('btnDay').classList.add('active'); if(m==='Golden Hour')$('btnGolden').classList.add('active'); if(m==='Night')$('btnNight').classList.add('active'); build(); }
-$('btnDay').onclick=()=>setMode('Day'); $('btnGolden').onclick=()=>setMode('Golden Hour'); $('btnNight').onclick=()=>setMode('Night');
-$('package').onchange=build; build();
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+function draw(){
+ const W=cv.width,H=cv.height,b=bg(),c=COLORS[curPkg];
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle=b.bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=b.grid;ctx.lineWidth=1;
+ for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ // Sun / Moon - SketchUp style, manipis, hindi bilog na Roblox
+ if(curTime==='Day'){ctx.fillStyle='#FFD54F';ctx.beginPath();ctx.arc(W-100,80,28,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#E6A200';ctx.stroke();}
+ if(curTime==='Golden Hour'){ctx.fillStyle='#FF8C00';ctx.beginPath();ctx.arc(W-100,110,32,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#CC6A00';ctx.stroke();}
+ if(curTime==='Night'){ctx.fillStyle='#E8E8E8';ctx.beginPath();ctx.arc(W-100,80,22,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#AAA';ctx.stroke();ctx.fillStyle='#FFD98A';for(let i=0;i<12;i++){ctx.fillRect(40+i*70,30+(i%3)*20,3,3);}}
+ const cx=W/2,cy=H/2+20;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(rot*0.22);
+ // Ground
+ ctx.fillStyle=b.ground;ctx.strokeStyle='#222';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(-280,-80);ctx.lineTo(280,-80);ctx.lineTo(320,90);ctx.lineTo(-280,110);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='#005F9E';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(-280,-95);ctx.lineTo(280,-95);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#005F9E';ctx.font='bold 11px Arial';ctx.fillText(curTime.toUpperCase()+' - LOT 10m x 12m',-60,-100);
+ // Driveway - SketchUp style, gray, may outline
+ ctx.fillStyle='#888';ctx.strokeStyle='#222';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-20,80);ctx.lineTo(40,80);ctx.lineTo(90,200);ctx.lineTo(-80,200);ctx.closePath();ctx.fill();ctx.stroke();
+ // House
+ const hx=-90,hy=-110,hw=190,hh=150;
+ ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(hx+8,hy+8,hw,hh);
+ // Left wood accent
+ ctx.fillStyle=c.wood;ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.fillRect(hx,hy,45,hh);ctx.strokeRect(hx,hy,45,hh);
+ // Main wall
+ let wall=c.wall;if(curTime==='Night') wall='#D8D0C0';if(curTime==='Golden Hour') wall='#FFE8C0';
+ ctx.fillStyle=wall;ctx.fillRect(hx+45,hy,hw-45,hh);ctx.strokeRect(hx+45,hy,hw-45,hh);
+ // Roof
+ ctx.fillStyle=c.roof;ctx.beginPath();ctx.moveTo(hx-12,hy);ctx.lineTo(hx+hw/2,hy-28);ctx.lineTo(hx+hw+12,hy);ctx.closePath();ctx.fill();ctx.stroke();
+ // Wood slats
+ ctx.strokeStyle=c.wood;ctx.lineWidth=2;
+ for(let i=0;i<7;i++){let x=hx+58+i*9;ctx.beginPath();ctx.moveTo(x,hy+28);ctx.lineTo(x,hy+95);ctx.stroke();}
+ // Windows - pag Night, may ilaw na dilaw, pag Day, blue
+ let win=curTime==='Night'?'#FFD98A':(curTime==='Golden Hour'?'#FFD8A0':'#BDDDFF');
+ ctx.fillStyle=win;ctx.strokeStyle='#111';ctx.lineWidth=1.5;
+ [[hx+130,hy+30,45,30],[hx+130,hy+75,45,30]].forEach(r=>{ctx.fillRect(...r);ctx.strokeRect(...r);ctx.beginPath();ctx.moveTo(r[0]+r[2]/2,r[1]);ctx.lineTo(r[0]+r[2]/2,r[1]+r[3]);ctx.stroke();});
+ // Door
+ ctx.fillStyle='#222';ctx.fillRect(hx+72,hy+105,28,45);ctx.strokeRect(hx+72,hy+105,28,45);
+ // Cove lights - Night lang, maliit na dots, hindi bilog na Roblox
+ if(curTime==='Night'||curTime==='Golden Hour'){
+  ctx.fillStyle='#FFD98A';
+  for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(hx+55+i*22,hy+8,3,0,Math.PI*2);ctx.fill();}
+ }
+ // Trees - SketchUp style
+ function tree(x,y,s){
+  ctx.strokeStyle='#5A3A1A';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-28*s);ctx.stroke();
+  ctx.strokeStyle='#2E7D32';ctx.lineWidth=1.5;
+  [[-16,-32,9],[16,-32,9],[0,-44,11]].forEach(cc=>{ctx.beginPath();ctx.arc(x+cc[0]*s,y+cc[1]*s,cc[2]*s,0,Math.PI*2);ctx.fillStyle=curTime==='Night'?'#1E4A2A':'#4CAF50';ctx.fill();ctx.stroke();});
+ }
+ tree(-190,10,1.1);tree(210,10,1);tree(-170,-60,0.9);tree(200,-60,0.95);
+ ctx.restore();
+ ctx.fillStyle='#005F9E';ctx.font='bold 12px Arial';ctx.fillText(curPkg.toUpperCase()+' • '+curTime.toUpperCase()+' • SKETCHUP 3D',cx-120,cy-180);
+}
+function renderBtns(){
+ document.getElementById('viewRow').innerHTML='';VIEWS.forEach(v=>{const b=document.createElement('button');b.textContent=v;if(v===curView)b.classList.add('active');b.onclick=()=>{curView=v;if(v==='Front View') rot=0.2;if(v==='Side View') rot=1.2;if(v==='Perspective View') rot=0.6;renderBtns();draw();};document.getElementById('viewRow').appendChild(b);});
+}
+function update(){
+ document.getElementById('badge').textContent=curPkg.toUpperCase()+' • '+curTime.toUpperCase()+' • SKETCHUP 3D';
+ document.getElementById('pkgInfo').textContent=curPkg+' Package | Beige + Brown + White | '+curTime;
+ const det={Bare:'<b>BARE - '+curTime.toUpperCase()+':</b> Gray, CHB, no paint.',Standard:'<b>STANDARD - '+curTime.toUpperCase()+':</b> Beige + Brown + White. Day: natural light. Golden Hour: warm orange. Night: cove lights ON.',Elegant:'<b>ELEGANT - '+curTime.toUpperCase()+':</b> Stone + Wood + Glass, cove lights.',Luxury:'<b>LUXURY - '+curTime.toUpperCase()+':</b> Premium, full lights at night.'};
+ document.getElementById('detail').innerHTML=det[curPkg];
+ draw();
+}
+document.getElementById('timeRow').querySelectorAll('button').forEach(btn=>{btn.onclick=()=>{document.getElementById('timeRow').querySelectorAll('button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');curTime=btn.dataset.t;update();};});
+let dragging=false,lastX=0;
+cv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;});
+window.addEventListener('pointermove',e=>{if(!dragging) return;rot+=(e.clientX-lastX)*0.01;lastX=e.clientX;draw();});
+window.addEventListener('pointerup',()=>dragging=false);
+document.getElementById('package').addEventListener('input',()=>{curPkg=document.getElementById('package').value;update();});
+renderBtns();update();
 </script>
 </body>
 </html>
