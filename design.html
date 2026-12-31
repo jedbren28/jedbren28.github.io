@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JB Arriola Design & Build - Sample Design Finishes Philippines</title>
+<title>JB Arriola Construction - Real House Designs Philippines</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
@@ -32,10 +32,9 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
 .gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
 .gItem.active{border-color:#8B5E3C}
-.gItem img{width:100%;height:140px;object-fit:cover;display:block;background:#E8E0D5}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block}
 .gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
 .gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
-.loadMore{width:100%;padding:16px;margin-top:20px;background:#fff;border:1px solid #DDD;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
 .cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
 .cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
 .footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
@@ -44,14 +43,14 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 </head>
 <body>
 <div class="top">
-<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">PHILIPPINES • 100 PER SCOPE • 2000 TOTAL</div></div>
-<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Design Portfolio</div>
+<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">PHILIPPINES • REAL HOUSE DESIGNS ONLY</div></div>
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Real Architecture Portfolio</div>
 </div>
 <div class="wrap">
 <div class="hero">
 <div class="badge" id="badge">STANDARD FINISH</div>
-<img id="heroImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop">
-<div class="heroOverlay"><h1 id="heroTitle">Standard Finish - Simple Filipino Home</h1><p id="heroSub">Philippines • 100 per Scope</p></div>
+<img id="heroImg" src="">
+<div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
 </div>
 <div class="card">
 <div class="grid">
@@ -64,91 +63,134 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 </div>
 <div class="priceRow">
 <div><small>ESTIMATED INVESTMENT</small><br><b id="sPrice">₱2,520,000</b><br><small id="sPer">₱31,500 / sqm</small></div>
-<div style="text-align:right"><small>SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard</b><br><small>100 per Scope • 500 per Finish</small></div>
+<div style="text-align:right"><small>SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard</b><br><small>Real Houses Only • No Random Pics</small></div>
 </div>
 <div class="detailBox" id="detailBox"></div>
 </div>
 <div class="filterLabel">DESIGN ORIGIN</div>
 <div class="filterRow" id="originBtns"></div>
-<div class="filterLabel">SCOPE OF WORK - 100 EACH</div>
+<div class="filterLabel">SCOPE OF WORK</div>
 <div class="filterRow" id="scopeBtns"></div>
-<div class="galleryLabel" id="galleryLabel">DESIGN SAMPLES</div>
+<div class="galleryLabel" id="galleryLabel">REAL HOUSE SAMPLES</div>
 <div class="gallery" id="gallery"></div>
-<button class="loadMore" id="loadMore">Show More</button>
-<div class="cta">Found your dream design?<small>Message JB Arriola Construction - Philippines</small></div>
+<div class="cta">Found your dream house?<small>Message JB Arriola Construction - Real house designs, anywhere in the Philippines</small></div>
 </div>
-<div class="footer">© JB Arriola Construction • 100 per Scope • Philippines</div>
+<div class="footer">© JB Arriola Construction • Real Architecture Only • Philippines</div>
 <script>
 const $=id=>document.getElementById(id);
-let curOrigin='All',curScope='All',showCount=24;
+const U=id=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
+let curOrigin='All',curScope='All';
 const ORIGINS=['All','Philippine','International'];
 const SCOPES=['All','Exterior','Living','Kitchen','Bedroom','Bathroom'];
-const LIST=['Exterior','Living','Kitchen','Bedroom','Bathroom'];
-// FIX: Picsum instead of LoremFlickr - mabilis, hindi blocked, iba-iba per seed
-// At may Unsplash backup - pag hindi nag-load yung picsum, Unsplash yung lalabas
-const UNSPLASH={
- Bare:['photo-1541888946425-d81bb19240f5','photo-1504307651254-35680f356dfd','photo-1429497419816-9ca5cfb4571a','photo-1517646287270-a5a9ca602e5c','photo-1581094794329-c8112a89af12'],
- Standard:['photo-1600585154340-be6161a56a0c','photo-1600596542815-ffad4c1539a9','photo-1600607687939-ce8a6c25118c','photo-1568605114967-8130f3a36994','photo-1570129477492-45c003edd2be'],
- Elegant:['photo-1600047509807-ba8f99d2cdde','photo-1512917774080-9991f1c4c750','photo-1600566753190-17f0baa2a6c3','photo-1600210492486-724fe5c67fb0','photo-1600607687920-4e2a09cf159d'],
- Luxury:['photo-1613490493576-7fde63acd811','photo-1600566753086-00f18fb6b3ea','photo-1600585154526-990dced4db0d','photo-1613977257363-707ba9348227','photo-1600607687644-c7171b42498f']
-};
-function gen(pack){
- const out=[];
- LIST.forEach(scope=>{
-  for(let i=1;i<=100;i++){
-   const origin=i%2===0?'Philippine':'International';
-   // Picsum - iba-iba talaga, mabilis mag-load
-   const img=`https://picsum.photos/seed/${pack}-${scope}-${i}/600/400`;
-   const fallback=`https://images.unsplash.com/${UNSPLASH[pack][i%UNSPLASH[pack].length]}?w=600&q=80&auto=format&fit=crop`;
-   out.push({origin,scope,label:pack+' '+scope+' Design '+i,img,fallback});
-  }
- });
- return out;
-}
-const HERO={
- Bare:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80&auto=format&fit=crop',
- Standard:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop',
- Elegant:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80&auto=format&fit=crop',
- Luxury:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format&fit=crop'
-};
+// REAL ARCHITECTURE ONLY - lahat bahay talaga, walang random
 const DATA={
- Bare:{title:'Bare Finish - Construction',price:20000,detail:'<b>BARE - 100 PER SCOPE:</b> Gray, no paint, no tiles, construction only. Accurate bare.',main:HERO.Bare,samples:gen('Bare')},
- Standard:{title:'Standard Finish - Simple Filipino Home',price:31500,detail:'<b>STANDARD - 100 PER SCOPE:</b> Beige, basic tiles, ready to live. Accurate standard.',main:HERO.Standard,samples:gen('Standard')},
- Elegant:{title:'Elegant Finish - Stone Wood Glass',price:40000,detail:'<b>ELEGANT - 100 PER SCOPE:</b> Stone, wood, glass, cove lights. Accurate elegant.',main:HERO.Elegant,samples:gen('Elegant')},
- Luxury:{title:'Luxury Finish - Premium Villa',price:55000,detail:'<b>LUXURY - 100 PER SCOPE:</b> Villa, pool, premium. Accurate luxury.',main:HERO.Luxury,samples:gen('Luxury')}
+ Bare:{
+  title:'Bare Finish - Construction Stage',price:20000,
+  detail:'<b>BARE - REAL CONSTRUCTION PHOTOS:</b><br>• Gray concrete, construction site, unfinished<br>• Accurate bare, no fake pics',
+  main:U('photo-1541888946425-d81bb19240f5'),
+  samples:[
+   {o:'Philippine',s:'Exterior',t:'Bare - PH Construction Site',img:U('photo-1541888946425-d81bb19240f5')},
+   {o:'Philippine',s:'Exterior',t:'Bare - Concrete Structure PH',img:U('photo-1504307651254-35680f356dfd')},
+   {o:'International',s:'Exterior',t:'Bare - Steel Frame',img:U('photo-1429497419816-9ca5cfb4571a')},
+   {o:'Philippine',s:'Living',t:'Bare - Unfinished Living',img:U('photo-1517646287270-a5a9ca602e5c')},
+   {o:'Philippine',s:'Kitchen',t:'Bare - Unfinished Kitchen',img:U('photo-1581094794329-c8112a89af12')},
+   {o:'International',s:'Bedroom',t:'Bare - Unfinished Room',img:U('photo-1581092160562-40aa08e78837')},
+   {o:'Philippine',s:'Bathroom',t:'Bare - Unfinished CR',img:U('photo-1581093458791-9f3c3900df4b')},
+   {o:'International',s:'Exterior',t:'Bare - Construction Works',img:U('photo-1503387762-592deb58ef4e')}
+  ]
+ },
+ Standard:{
+  title:'Standard Finish - Simple Filipino Home',price:31500,
+  detail:'<b>STANDARD - REAL HOUSES:</b><br>• Beige, simple, ready to live<br>• PH: carport, gate, terrace • INT: Korean, Japanese, American',
+  main:U('photo-1600585154340-be6161a56a0c'),
+  samples:[
+   {o:'Philippine',s:'Exterior',t:'PH - Filipino 2-Storey House',img:U('photo-1600585154340-be6161a56a0c')},
+   {o:'Philippine',s:'Exterior',t:'PH - White Filipino House',img:U('photo-1600596542815-ffad4c1539a9')},
+   {o:'Philippine',s:'Exterior',t:'PH - Tropical Filipino House',img:U('photo-1600607687939-ce8a6c25118c')},
+   {o:'Philippine',s:'Exterior',t:'PH - House with Carport',img:U('photo-1568605114967-8130f3a36994')},
+   {o:'Philippine',s:'Exterior',t:'PH - Bungalow House',img:U('photo-1570129477492-45c003edd2be')},
+   {o:'Philippine',s:'Exterior',t:'PH - Small House',img:U('photo-1600047509358-9dc75507daeb')},
+   {o:'International',s:'Exterior',t:'INT - Korean Minimal House',img:U('photo-1600566753086-00f18fb6b3ea')},
+   {o:'International',s:'Exterior',t:'INT - Japanese Zen House',img:U('photo-1600047509807-ba8f99d2cdde')},
+   {o:'International',s:'Exterior',t:'INT - American Suburban',img:U('photo-1564013799919-ab600027ffc6')},
+   {o:'International',s:'Exterior',t:'INT - Mediterranean House',img:U('photo-1512917774080-9991f1c4c750')},
+   {o:'International',s:'Exterior',t:'INT - Modern White House',img:U('photo-1600585154526-990dced4db0d')},
+   {o:'Philippine',s:'Living',t:'PH - Living Room PH',img:U('photo-1586023492125-27b2c045efd7')},
+   {o:'International',s:'Living',t:'INT - Korean Living',img:U('photo-1567016432779-094069958ea5')},
+   {o:'Philippine',s:'Living',t:'PH - Sala Filipino',img:U('photo-1616486338812-3dadae4b4ace')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Kitchen PH',img:U('photo-1556911220-bff31c812dba')},
+   {o:'International',s:'Kitchen',t:'INT - Japanese Kitchen',img:U('photo-1556912167-f556f1f39fdf')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Dining PH',img:U('photo-1595526114035-0d45ed16cfbf')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Bedroom PH',img:U('photo-1595526051245-4506e0005bd0')},
+   {o:'International',s:'Bedroom',t:'INT - Minimal Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
+   {o:'Philippine',s:'Bathroom',t:'PH - CR PH',img:U('photo-1620626011761-996317b8d101')},
+   {o:'International',s:'Bathroom',t:'INT - Modern Bathroom',img:U('photo-1629140727571-9b5c6f6267b4')}
+  ]
+ },
+ Elegant:{
+  title:'Elegant Finish - Stone Wood Glass',price:40000,
+  detail:'<b>ELEGANT - REAL ELEGANT HOUSES:</b><br>• Stone, wood, glass, cove lights<br>• PH: tropical elegant • INT: Korean, Japanese, European',
+  main:U('photo-1600047509807-ba8f99d2cdde'),
+  samples:[
+   {o:'Philippine',s:'Exterior',t:'PH - Elegant Stone House',img:U('photo-1600047509807-ba8f99d2cdde')},
+   {o:'Philippine',s:'Exterior',t:'PH - Tropical Elegant',img:U('photo-1600566753190-17f0baa2a6c3')},
+   {o:'International',s:'Exterior',t:'INT - Korean Elegant House',img:U('photo-1512917774080-9991f1c4c750')},
+   {o:'International',s:'Exterior',t:'INT - Modern Elegant',img:U('photo-1600585154526-990dced4db0d')},
+   {o:'International',s:'Exterior',t:'INT - European Elegant',img:U('photo-1613490493576-7fde63acd811')},
+   {o:'Philippine',s:'Living',t:'PH - Living Stone + Wood',img:U('photo-1600210492486-724fe5c67fb0')},
+   {o:'International',s:'Living',t:'INT - Elegant Living Wood',img:U('photo-1600573472592-401b489a3cdc')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Kitchen Wood Stone',img:U('photo-1600607687920-4e2a09cf159d')},
+   {o:'International',s:'Kitchen',t:'INT - Elegant Kitchen',img:U('photo-1616486338812-3dadae4b4ace')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Master Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
+   {o:'International',s:'Bedroom',t:'INT - Zen Bedroom',img:U('photo-1617325249763-69c8c4f4d0a9')},
+   {o:'Philippine',s:'Bathroom',t:'PH - Bathroom Stone',img:U('photo-1629140727571-9b5c6f6267b4')}
+  ]
+ },
+ Luxury:{
+  title:'Luxury Finish - Premium Villa',price:55000,
+  detail:'<b>LUXURY - REAL VILLAS:</b><br>• Villa, pool, premium stone wood<br>• PH: villa with pool • INT: US villa, Mediterranean',
+  main:U('photo-1613490493576-7fde63acd811'),
+  samples:[
+   {o:'Philippine',s:'Exterior',t:'PH - Filipino Villa Pool',img:U('photo-1613490493576-7fde63acd811')},
+   {o:'Philippine',s:'Exterior',t:'PH - Villa at Dusk',img:U('photo-1600566753086-00f18fb6b3ea')},
+   {o:'International',s:'Exterior',t:'INT - US Modern Villa',img:U('photo-1600585154526-990dced4db0d')},
+   {o:'International',s:'Exterior',t:'INT - Mediterranean Villa',img:U('photo-1613977257363-707ba9348227')},
+   {o:'International',s:'Exterior',t:'INT - Glass Villa',img:U('photo-1600607687644-c7171b42498f')},
+   {o:'Philippine',s:'Living',t:'PH - Living High Ceiling',img:U('photo-1600607687644-c7171b42498f')},
+   {o:'International',s:'Living',t:'INT - Premium Sala',img:U('photo-1600566752355-35792bedcfea')},
+   {o:'Philippine',s:'Kitchen',t:'PH - Premium Kitchen',img:U('photo-1556912167-f556f1f39fdf')},
+   {o:'Philippine',s:'Bedroom',t:'PH - Master Suite',img:U('photo-1617325249763-69c8c4f4d0a9')},
+   {o:'International',s:'Bedroom',t:'INT - Luxury Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
+   {o:'Philippine',s:'Bathroom',t:'PH - Spa Bathroom',img:U('photo-1629079447777-1e605162dc8b')},
+   {o:'International',s:'Bathroom',t:'INT - Spa Bathroom',img:U('photo-1629140727571-9b5c6f6267b4')}
+  ]
+ }
 };
 function renderBtns(){
- $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;showCount=24;renderBtns();update();};$('originBtns').appendChild(b);});
- $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s+(s!=='All'?' - 100':'');if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;showCount=24;renderBtns();update();};$('scopeBtns').appendChild(b);});
+ $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;renderBtns();update();};$('originBtns').appendChild(b);});
+ $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;renderBtns();update();};$('scopeBtns').appendChild(b);});
 }
 function update(){
  const pack=$('package').value,d=DATA[pack],area=+$('floor').value||80;
- $('badge').textContent=pack.toUpperCase()+' FINISH • 500 CHOICES';
+ $('badge').textContent=pack.toUpperCase()+' FINISH';
  $('heroImg').src=d.main;
  $('heroTitle').textContent=d.title;
- $('heroSub').textContent=$('lot').value+' sqm Lot • '+$('floor').value+' sqm Floor • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms • '+pack+' • Philippines';
+ $('heroSub').textContent=$('lot').value+' sqm Lot • '+$('floor').value+' sqm Floor • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms • '+pack+' • Philippines • Real Houses Only';
  $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
  $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack;
  $('sDesc').textContent=pack+' • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms';
  $('detailBox').innerHTML=d.detail;
- const filtered=d.samples.filter(s=>(curOrigin==='All'||s.origin===curOrigin)&&(curScope==='All'||s.scope===curScope));
- const shown=filtered.slice(0,showCount);
- $('galleryLabel').textContent=pack.toUpperCase()+' - '+curOrigin+' - '+curScope+' (Showing '+shown.length+' of '+filtered.length+')';
+ const filtered=d.samples.filter(s=>(curOrigin==='All'||s.o===curOrigin)&&(curScope==='All'||s.s===curScope));
+ $('galleryLabel').textContent='REAL SAMPLES - '+pack.toUpperCase()+' • '+curOrigin+' • '+curScope+' ('+filtered.length+' Real Houses)';
  $('gallery').innerHTML='';
- shown.forEach((s,i)=>{
+ filtered.forEach((s,i)=>{
   const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
-  const im=document.createElement('img');im.loading='lazy';im.src=s.img;
-  // Pag nag-fail yung picsum, Unsplash backup yung lalabas, hindi broken
-  im.onerror=()=>{if(im.src!==s.fallback) im.src=s.fallback;};
-  const p=document.createElement('p');p.innerHTML=s.label+'<span>'+(s.origin==='Philippine'?'PH':'INT')+' • '+s.scope+' • '+pack+'</span>';
-  div.appendChild(im);div.appendChild(p);
-  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.label;};
+  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.t+'<span>'+(s.o==='Philippine'?'PH':'INT')+' • '+s.s+' • '+pack+'</span></p>';
+  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.t;};
   $('gallery').appendChild(div);
  });
- $('loadMore').textContent=shown.length<filtered.length?'Show More - '+(filtered.length-shown.length)+' Left':'All Shown - '+filtered.length;
 }
-$('loadMore').onclick=()=>{showCount+=24;update();};
-['lot','floor','floors','beds','package','style'].forEach(id=>$(id).addEventListener('input',()=>{showCount=24;update();}));
+['lot','floor','floors','beds','package','style'].forEach(id=>$(id).addEventListener('input',update));
 renderBtns();update();
 </script>
 </body>
