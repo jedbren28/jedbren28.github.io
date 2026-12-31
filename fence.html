@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perimeter Fence - Philippines</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
+.wrap{max-width:900px;margin:auto}
+.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+label{font-weight:bold;display:block;margin-top:10px}
+input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+canvas{width:100%;border:1px solid #ddd;border-radius:12px;background:#fff}
+.price{font-size:26px;font-weight:bold}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Perimeter Fence</h1>
+<p>Philippines</p>
+
+<div class="box">
+<label>Lot Shape</label>
+<select id="shape" onchange="toggle();draw()">
+<option value="regular">Perfect Square / Rectangle</option>
+<option value="irregular" selected>Irregular Lot</option>
+</select>
+
+<div id="irregularMode">
+<label>Irregular Lot Input</label>
+<select id="mode" onchange="toggle();draw()">
+<option value="basic">Basic - Side Measurements Only</option>
+<option value="bearing">Detailed - Lot Bearing from Title (Optional)</option>
+</select>
+</div>
+
+<div id="basicBox">
+<div class="grid">
+<div><label>Front (m)</label><input type="number" id="front" value="10" step="0.01" oninput="draw()"></div>
+<div><label>Back (m)</label><input type="number" id="back" value="8" step="0.01" oninput="draw()"></div>
+<div><label>Left Side (m)</label><input type="number" id="left" value="15" step="0.01" oninput="draw()"></div>
+<div><label>Right Side (m)</label><input type="number" id="right" value="12" step="0.01" oninput="draw()"></div>
+</div>
+</div>
+
+<div id="bearingBox" style="display:none">
+<p><small>Copy the bearing and distance from your Title or Lot Plan. Example: N 45° E, 20.00 m</small></p>
+<div id="lines"></div>
+</div>
+</div>
+
+<div class="box">
+<h2>Fence Details</h2>
+<div class="grid">
+<div><label>Fence Height (m)</label><input type="number" id="height" value="2.0" step="0.1" oninput="draw()"></div>
+<div><label>Gate Width (m)</label><input type="number" id="gate" value="3" step="0.1" oninput="draw()"></div>
+<div><label>Fence Rate (₱ / sqm)</label><input type="number" id="fenceRate" value="4500" step="100" oninput="draw()"></div>
+<div><label>Total Floor Area (sqm)</label><input type="number" id="floorArea" value="200" oninput="draw()"></div>
+<div><label>House Package</label>
+<select id="package" onchange="draw()">
+<option value="20000">Bare</option>
+<option value="31500" selected>Standard</option>
+<option value="40000">Elegant</option>
+<option value="55000">Luxury</option>
+</select></div>
+</div>
+
+<p><b>Lot Perimeter:</b> <span id="perimeter"></span> m</p>
+<p><b>Estimated Lot Area:</b> <span id="lotArea"></span> sqm</p>
+<p><b>Fence Length (less gate):</b> <span id="fenceLength"></span> m</p>
+<p><b>Fence Area:</b> <span id="fenceArea"></span> sqm</p>
+<p><b>House Cost:</b> <span id="houseCost"></span></p>
+<p><b>Fence Cost:</b> <span id="fenceCost"></span></p>
+<p class="price">Total Price: <span id="total"></span></p>
+</div>
+
+<div class="box"><h2>Lot Plan</h2><canvas id="plan" width="900" height="520"></canvas></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const peso=n=>"₱"+Math.round(n).toLocaleString("en-PH");
+const saved=localStorage.getItem("selectedPackage");
+if(saved)[...$("package").options].forEach(o=>{if(o.text===saved)$("package").value=o.value});
+
+// Bearing lines
+const defaults=[["N",80,"E",10],["S",10,"E",12],["S",80,"W",8],["N",10,"W",15]];
+$("lines").innerHTML=defaults.map((d,i)=>`
+<div class="grid">
+<div><label>Line ${i+1} Direction</label><select id="ns${i}" onchange="draw()"><option ${d[0]==="N"?"selected":""}>N</option><option ${d[0]==="S"?"selected":""}>S</option></select></div>
+<div><label>Angle (degrees)</label><input type="number" id="ang${i}" value="${d[1]}" step="0.01" oninput="draw()"></div>
+<div><label>Direction</label><select id="ew${i}" onchange="draw()"><option ${d[2]==="E"?"selected":""}>E</option><option ${d[2]==="W"?"selected":""}>W</option></select></div>
+<div><label>Distance (m)</label><input type="number" id="dist${i}" value="${d[3]}" step="0.01" oninput="draw()"></div>
+</div>`).join("");
+
+function toggle(){
+  const irregular=$("shape").value==="irregular";
+  $("irregularMode").style.display=irregular?"block":"none";
+  const bearing=irregular&&$("mode").value==="bearing";
+  $("bearingBox").style.display=bearing?"block":"none";
+  $("basicBox").style.display=bearing?"none":"block";
+  if(!irregular){$("back").value=$("front").value;$("right").value=$("left").value;}
+}
+function bearingPoints(){
+  let x=0,y=0;const pts=[{x,y}];let per=0;
+  for(let i=0;i<4;i++){
+    const ns=$("ns"+i).value, ew=$("ew"+i).value;
+    const ang=(+$("ang"+i).value||0)*Math.PI/180;
+    const dist=+$("dist"+i).value||0; per+=dist;
+    let dx=dist*Math.sin(ang), dy=dist*Math.cos(ang);
+    if(ew==="W")dx=-dx; if(ns==="S")dy=-dy;
+    x+=dx; y+=dy; pts.push({x,y});
+  }
+  let area=0;
+  for(let i=0;i<pts.length-1;i++) area+=pts[i].x*pts[i+1].y-pts[i+1].x*pts[i].y;
+  return {pts,perimeter:per,area:Math.abs(area/2)};
+}
+function draw(){
+  if($("shape").value==="regular"){$("back").value=$("front").value;$("right").value=$("left").value;}
+  const bearing=$("shape").value==="irregular"&&$("mode").value==="bearing";
+  let perimeter,lotArea,pts=null;
+
+  if(bearing){
+    const b=bearingPoints(); perimeter=b.perimeter; lotArea=b.area; pts=b.pts;
+  }else{
+    const f=+$("front").value||0,bk=+$("back").value||0,l=+$("left").value||0,r=+$("right").value||0;
+    perimeter=f+bk+l+r;
+    lotArea=((f+bk)/2)*((l+r)/2);
+    pts=[{x:-bk/2,y:(l+r)/2},{x:bk/2,y:(l+r)/2},{x:f/2,y:(l+r)/2-r},{x:-f/2,y:(l+r)/2-l},{x:-bk/2,y:(l+r)/2}];
+  }
+
+  const height=+$("height").value||2, gate=+$("gate").value||0;
+  const fenceLength=Math.max(perimeter-gate,0);
+  const fenceArea=fenceLength*height;
+  const fenceCost=fenceArea*(+$("fenceRate").value||0);
+  const houseCost=(+$("floorArea").value||0)*(+$("package").value||0);
+
+  $("perimeter").textContent=perimeter.toFixed(2);
+  $("lotArea").textContent=lotArea.toFixed(2);
+  $("fenceLength").textContent=fenceLength.toFixed(2);
+  $("fenceArea").textContent=fenceArea.toFixed(2);
+  $("houseCost").textContent=peso(houseCost);
+  $("fenceCost").textContent=peso(fenceCost);
+  $("total").textContent=peso(houseCost+fenceCost);
+
+  // Draw lot
+  const c=$("plan"),x=c.getContext("2d");x.clearRect(0,0,900,520);
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const s=Math.min(650/Math.max(maxX-minX,1),380/Math.max(maxY-minY,1));
+  const map=p=>({x:450+(p.x-(minX+maxX)/2)*s,y:260-(p.y-(minY+maxY)/2)*s});
+  x.beginPath();
+  pts.forEach((p,i)=>{const q=map(p);i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y)});
+  x.fillStyle="#dff0d8";x.fill();x.strokeStyle="#222";x.lineWidth=5;x.stroke();
+  x.fillStyle="#222";x.font="bold 18px Arial";x.textAlign="center";
+  x.fillText("Perimeter Fence "+height.toFixed(1)+"m High",450,495);
+}
+toggle();draw();
+</script>
+</body>
+</html>
