@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotatable 3D - Philippines</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
+.wrap{max-width:900px;margin:auto}
+.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
+canvas{width:100%;background:#dff1ff;border:1px solid #ddd;border-radius:12px;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+label{font-weight:bold;display:block;margin-top:10px}
+input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Rotatable 3D View</h1>
+<p>Philippines | Drag left or right to rotate</p>
+
+<div class="box">
+<div class="grid">
+<div><label>House Length (m)</label><input type="number" id="length" value="10" oninput="draw()"></div>
+<div><label>House Width (m)</label><input type="number" id="width" value="10" oninput="draw()"></div>
+<div><label>Number of Floors</label><input type="number" id="floors" value="2" min="1" max="4" oninput="draw()"></div>
+<div><label>Package</label>
+<select id="package" onchange="draw()">
+<option value="20000">Bare</option>
+<option value="31500" selected>Standard</option>
+<option value="40000">Elegant</option>
+<option value="55000">Luxury</option>
+</select></div>
+</div>
+<label>Rotate</label>
+<input type="range" id="angle" min="-180" max="180" value="35" oninput="draw()">
+<p><b>Angle:</b> <span id="angleLabel"></span> degrees</p>
+</div>
+
+<div class="box">
+<canvas id="view" width="900" height="540"></canvas>
+<p><small>Drag the house left or right to rotate. Use the slider for exact angle.</small></p>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const saved=localStorage.getItem("selectedPackage");
+if(saved)[...$("package").options].forEach(o=>{if(o.text===saved)$("package").value=o.value});
+
+let dragging=false,lastX=0;
+const canvas=$("view");
+canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  let a=+$("angle").value+(e.clientX-lastX)*0.6;
+  if(a>180)a-=360; if(a<-180)a+=360;
+  $("angle").value=a; lastX=e.clientX; draw();
+});
+canvas.addEventListener("pointerup",()=>dragging=false);
+
+function project(x,y,z,angle){
+  const rad=angle*Math.PI/180;
+  const rx=x*Math.cos(rad)-y*Math.sin(rad);
+  const ry=x*Math.sin(rad)+y*Math.cos(rad);
+  return {x:450+rx*28, y:430+ry*14-z*28};
+}
+function face(ctx,pts,color){
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle="#222";ctx.stroke();
+}
+function draw(){
+  const L=+$("length").value||10,W=+$("width").value||10,F=+$("floors").value||1;
+  const angle=+$("angle").value;
+  const pack=$("package").options[$("package").selectedIndex].text;
+  $("angleLabel").textContent=Math.round(angle);
+
+  const x=canvas.getContext("2d");
+  x.clearRect(0,0,900,540);
+  x.fillStyle="#dff1ff";x.fillRect(0,0,900,380);
+  x.fillStyle="#b9d9a8";x.fillRect(0,380,900,160);
+
+  const wall={Bare:"#9a9a9a",Standard:"#ffffff",Elegant:"#e8dcc3",Luxury:"#3a3a3a"}[pack];
+  const side={Bare:"#7d7d7d",Standard:"#e6e6e6",Elegant:"#d8c8a8",Luxury:"#222222"}[pack];
+  const roof={Bare:"#777",Standard:"#555",Elegant:"#6b4a2f",Luxury:"#111"}[pack];
+  const h=F*3.2, hl=L/2, hw=W/2;
+
+  const p=(a,b,c)=>project(a,b,c,angle);
+  // 4 walls, drawn in order
+  face(x,[p(-hl,-hw,0),p(hl,-hw,0),p(hl,-hw,h),p(-hl,-hw,h)],wall);
+  face(x,[p(hl,-hw,0),p(hl,hw,0),p(hl,hw,h),p(hl,-hw,h)],side);
+  face(x,[p(hl,hw,0),p(-hl,hw,0),p(-hl,hw,h),p(hl,hw,h)],wall);
+  face(x,[p(-hl,hw,0),p(-hl,-hw,0),p(-hl,-hw,h),p(-hl,hw,h)],side);
+  // Roof
+  face(x,[p(-hl-0.4,-hw-0.4,h),p(hl+0.4,-hw-0.4,h),p(0,0,h+1.8)],roof);
+  face(x,[p(hl+0.4,-hw-0.4,h),p(hl+0.4,hw+0.4,h),p(0,0,h+1.8)],roof);
+  face(x,[p(hl+0.4,hw+0.4,h),p(-hl-0.4,hw+0.4,h),p(0,0,h+1.8)],roof);
+  face(x,[p(-hl-0.4,hw+0.4,h),p(-hl-0.4,-hw-0.4,h),p(0,0,h+1.8)],roof);
+
+  x.fillStyle="#222";x.font="bold 18px Arial";x.textAlign="center";
+  x.fillText(pack+" Package | "+F+" Floor(s) | "+L+"m x "+W+"m",450,515);
+}
+draw();
+</script>
+</body>
+</html>
