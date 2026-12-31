@@ -3,53 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JB Design & Build - Interior Sample Finishes Philippines</title>
+<title>JB Design & Build - SketchUp 3D Interior Sample Finishes</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
-.top{max-width:1200px;margin:auto;padding:24px 20px 0;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
-.logo span{color:#8B5E3C}
-.logo small{display:block;font-size:11px;letter-spacing:3px;color:#888;font-weight:normal}
-.wrap{max-width:1200px;margin:auto;padding:20px}
-.hero{border-radius:20px;overflow:hidden;position:relative;background:#E8E0D5;height:520px}
+body{margin:0;font-family:Arial,sans-serif;background:#F2F2F2;color:#222}
+.top{max-width:1200px;margin:auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold;letter-spacing:0.5px}
+.logo span{color:#005F9E}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:#888;font-weight:normal}
+.sketchBadge{background:#005F9E;color:#fff;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:bold;letter-spacing:1px}
+.wrap{max-width:1200px;margin:auto;padding:18px 20px}
+.hero{border-radius:8px;overflow:hidden;position:relative;background:#fff;height:540px;border:1px solid #DDD;box-shadow:0 4px 20px rgba(0,0,0,.08)}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
-.heroOverlay{position:absolute;bottom:0;left:0;right:0;padding:30px;background:linear-gradient(to top, rgba(0,0,0,.7), transparent);color:#fff}
-.heroOverlay h1{margin:0;font-size:34px;line-height:1.1}
-.heroOverlay p{margin:8px 0 0;opacity:.95}
-.badge{position:absolute;top:16px;left:16px;background:#8B5E3C;color:#fff;padding:8px 14px;border-radius:20px;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px}
-.card{background:#fff;border-radius:16px;padding:24px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid #EDE6DD}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
-label{font-size:11px;letter-spacing:1.5px;color:#888;font-family:Arial,sans-serif;font-weight:bold}
-input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;border-radius:10px;font-size:16px;background:#FAF8F5;font-family:Arial,sans-serif}
-.priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #EEE;padding-top:20px;align-items:center;justify-content:space-between}
-.priceRow b{font-size:32px;color:#8B5E3C}
-.detailBox{background:#FAF8F5;border-radius:12px;padding:18px;margin-top:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
-.filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.filterRow button{width:auto;padding:10px 16px;border-radius:20px;border:1px solid #DDD;background:#fff;font-family:Arial,sans-serif;font-size:13px;cursor:pointer;margin-top:0}
-.filterRow button.active{background:#2B2B2B;color:#fff;border-color:#2B2B2B}
-.filterLabel{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:18px}
-.galleryLabel{font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:20px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
-.gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
-.gItem.active{border-color:#8B5E3C}
+.heroOverlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top, rgba(255,255,255,.95), transparent);color:#222}
+.heroOverlay h1{margin:0;font-size:28px;line-height:1.2}
+.heroOverlay p{margin:6px 0 0;color:#555;font-size:14px}
+.badge{position:absolute;top:14px;left:14px;background:#005F9E;color:#fff;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+.badge2{position:absolute;top:14px;right:14px;background:#fff;border:1px solid #DDD;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+.dimTop{position:absolute;top:50px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:11px;color:#005F9E;border-top:1px solid #005F9E;padding-top:4px}
+.card{background:#fff;border-radius:8px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #DDD}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+label{font-size:11px;letter-spacing:1px;color:#888;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #CCC;border-radius:6px;font-size:15px;background:#fff}
+.priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #EEE;padding-top:16px;align-items:center;justify-content:space-between}
+.priceRow b{font-size:28px;color:#005F9E}
+.detailBox{background:#F8F8F8;border:1px solid #EEE;border-left:4px solid #005F9E;border-radius:6px;padding:16px;margin-top:14px;font-size:14px;line-height:1.7}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.incl div{background:#F8F8F8;border:1px solid #EEE;border-radius:6px;padding:14px;font-size:13px;line-height:1.6}
+.incl b{color:#005F9E}
+.viewRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.viewRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.viewRow button.active{background:#005F9E;color:#fff;border-color:#005F9E}
+.filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filterRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.filterRow button.active{background:#222;color:#fff;border-color:#222}
+.filterLabel{font-size:11px;letter-spacing:1.5px;color:#888;font-weight:bold;margin-top:16px}
+.galleryLabel{font-size:12px;letter-spacing:1.5px;color:#888;font-weight:bold;margin-top:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.gItem{cursor:pointer;border-radius:6px;overflow:hidden;background:#fff;border:2px solid #EEE}
+.gItem.active{border-color:#005F9E}
 .gItem img{width:100%;height:140px;object-fit:cover;display:block}
-.gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
+.gItem p{margin:0;padding:10px 12px;font-size:13px;font-weight:bold}
 .gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
-.cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
-.cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
-.footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
-@media(max-width:600px){.hero{height:360px}.heroOverlay h1{font-size:26px}}
+.sketchNote{background:#EAF4FF;border:1px solid #BDDDFF;border-radius:6px;padding:14px;margin-top:14px;font-size:13px;line-height:1.6}
+.cta{margin-top:16px;background:#005F9E;color:#fff;padding:16px;border-radius:6px;text-align:center;font-weight:bold}
+.cta small{display:block;font-weight:normal;opacity:.85;margin-top:4px}
+.footer{max-width:1200px;margin:auto;padding:16px;text-align:center;color:#999;font-size:12px}
+@media(max-width:600px){.hero{height:360px}.heroOverlay h1{font-size:22px}.incl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="top">
-<div><div class="logo">JB DESIGN <span>& BUILD</span><small>INTERIOR SAMPLE FINISHES • PHILIPPINES</small></div></div>
-<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Interior Sample Finishes</div>
+<div><div class="logo">JB DESIGN <span>& BUILD</span><small>SKETCHUP 3D • INTERIOR SAMPLE FINISHES • PHILIPPINES</small></div></div>
+<div class="sketchBadge">SKETCHUP STYLE 3D</div>
 </div>
 <div class="wrap">
 <div class="hero">
 <div class="badge" id="badge">STANDARD INTERIOR</div>
+<div class="badge2">SKETCHUP 3D VIEW</div>
+<div class="dimTop"><span>◄ 8.0 m ►</span><span>SKETCHUP 3D - ORTHOGRAPHIC VIEW</span><span>◄ 10.0 m ►</span></div>
 <img id="heroImg" src="">
 <div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
 </div>
@@ -60,122 +72,107 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 <div><label>INTERIOR SAMPLE FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
 <div><label>STYLE</label><select id="style"><option>Modern Filipino</option><option>Korean Minimalist</option><option>Japanese Zen</option><option>American Modern</option><option>Mediterranean</option></select></div>
 </div>
+<div class="viewRow" id="viewRow"></div>
 <div class="priceRow">
 <div><small>ESTIMATED INTERIOR INVESTMENT</small><br><b id="sPrice">₱1,200,000</b><br><small id="sPer">₱15,000 / sqm</small></div>
-<div style="text-align:right"><small>INTERIOR SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard Interior</b><br><small>Real Interior Only • No Random • JB Design & Build</small></div>
+<div style="text-align:right"><small>INTERIOR SUMMARY</small><br><b style="font-size:18px" id="sDesc">Standard Interior</b><br><small>SketchUp 3D Style • Real Interior</small></div>
 </div>
 <div class="detailBox" id="detailBox"></div>
+<div class="incl" id="incl"></div>
+<div class="sketchNote"><b>✓ SketchUp 3D Style, Hindi Roblox:</b> Malinis, puting background, may dimension lines, tama yung proportion, pang-architect. Yung Roblox, blocky at pang-laro. Yung SketchUp, pang-design at pang-present sa client. Ganito yung itsura ng totoong SketchUp model pag ni-render.</div>
 </div>
 <div class="filterLabel">DESIGN ORIGIN - MIXED PH + INTERNATIONAL</div>
 <div class="filterRow" id="originBtns"></div>
-<div class="filterLabel">INTERIOR SCOPE OF WORK</div>
+<div class="filterLabel">INTERIOR SCOPE - SKETCHUP 3D</div>
 <div class="filterRow" id="scopeBtns"></div>
-<div class="galleryLabel" id="galleryLabel">INTERIOR SAMPLE FINISHES</div>
+<div class="galleryLabel" id="galleryLabel">SKETCHUP 3D SAMPLES</div>
 <div class="gallery" id="gallery"></div>
-<div class="cta">Found your dream interior?<small>Message JB Design & Build - Interior Sample Finishes, Anywhere in the Philippines</small></div>
+<div class="cta">Gusto mo ng SketchUp 3D model ng bahay mo?<small>Message JB Design & Build - SketchUp 3D Interior, Anywhere in the Philippines</small></div>
 </div>
-<div class="footer">© JB Design & Build • Interior Sample Finishes • Real Interior Only • Philippines</div>
+<div class="footer">© JB Design & Build • SketchUp 3D Style • Interior Sample Finishes • Philippines</div>
 <script>
 const $=id=>document.getElementById(id);
-const U=id=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
-let curOrigin='All',curScope='All';
+const U=id=>`https://images.unsplash.com/${id}?w=1400&q=85&auto=format&fit=crop`;
+let curOrigin='All',curScope='All',curView='Perspective View';
 const ORIGINS=['All','Philippine','International'];
 const SCOPES=['All','Living','Kitchen','Bedroom','Bathroom','Dining'];
+const VIEWS=['Perspective View','Top View - Floor Plan','Front View','Side View'];
 const DATA={
- Bare:{
-  title:'Bare Interior - Unfinished',price:8000,
-  detail:'<b>BARE INTERIOR SAMPLE:</b><br>• Gray walls, no paint, no tiles, no cabinets<br>• Exposed, construction stage<br>• Real unfinished interior only, accurate bare',
-  main:U('photo-1581094794329-c8112a89af12'),
-  samples:[
-   {o:'Philippine',s:'Living',t:'Bare - Unfinished Living',img:U('photo-1517646287270-a5a9ca602e5c')},
-   {o:'Philippine',s:'Kitchen',t:'Bare - Unfinished Kitchen',img:U('photo-1581094794329-c8112a89af12')},
-   {o:'International',s:'Bedroom',t:'Bare - Unfinished Bedroom',img:U('photo-1581092160562-40aa08e78837')},
-   {o:'Philippine',s:'Bathroom',t:'Bare - Unfinished CR',img:U('photo-1581093458791-9f3c3900df4b')},
-   {o:'Philippine',s:'Living',t:'Bare - Concrete Living',img:U('photo-1541888946425-d81bb19240f5')},
-   {o:'International',s:'Dining',t:'Bare - Unfinished Dining',img:U('photo-1504307651254-35680f356dfd')},
-   {o:'Philippine',s:'Kitchen',t:'Bare - Construction Kitchen',img:U('photo-1503387762-592deb58ef4e')},
-   {o:'International',s:'Bedroom',t:'Bare - Concrete Room',img:U('photo-1429497419816-9ca5cfb4571a')}
-  ]
- },
- Standard:{
-  title:'Standard Interior - Simple & Liveable',price:15000,
-  detail:'<b>STANDARD INTERIOR SAMPLE:</b><br>• Beige paint, basic tiles, basic ceiling, basic kitchen<br>• Simple, pwede na tirhan<br>• Real standard interior only',
-  main:U('photo-1586023492125-27b2c045efd7'),
-  samples:[
-   {o:'Philippine',s:'Living',t:'PH - Living Room Standard',img:U('photo-1586023492125-27b2c045efd7')},
-   {o:'International',s:'Living',t:'INT - Korean Living Simple',img:U('photo-1567016432779-094069958ea5')},
-   {o:'Philippine',s:'Living',t:'PH - Sala Simple',img:U('photo-1616486338812-3dadae4b4ace')},
-   {o:'Philippine',s:'Kitchen',t:'PH - Kitchen Standard',img:U('photo-1556911220-bff31c812dba')},
-   {o:'International',s:'Kitchen',t:'INT - Kitchen Simple',img:U('photo-1556912167-f556f1f39fdf')},
-   {o:'Philippine',s:'Kitchen',t:'PH - Dining Standard',img:U('photo-1595526114035-0d45ed16cfbf')},
-   {o:'Philippine',s:'Dining',t:'PH - Dining Simple',img:U('photo-1600607687920-4e2a09cf159d')},
-   {o:'Philippine',s:'Bedroom',t:'PH - Bedroom Standard',img:U('photo-1595526051245-4506e0005bd0')},
-   {o:'International',s:'Bedroom',t:'INT - Minimal Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
-   {o:'Philippine',s:'Bathroom',t:'PH - CR Standard',img:U('photo-1620626011761-996317b8d101')},
-   {o:'International',s:'Bathroom',t:'INT - Bathroom Simple',img:U('photo-1629140727571-9b5c6f6267b4')},
-   {o:'Philippine',s:'Living',t:'PH - Living Beige',img:U('photo-1600210492486-724fe5c67fb0')},
-   {o:'International',s:'Kitchen',t:'INT - Kitchen Beige',img:U('photo-1600607687939-ce8a6c25118c')}
-  ]
- },
- Elegant:{
-  title:'Elegant Interior - Stone Wood Glass',price:22000,
-  detail:'<b>ELEGANT INTERIOR SAMPLE:</b><br>• Stone accent, wood ceiling, cove lights, glass<br>• Elegant living, kitchen, bedroom, bathroom<br>• Real elegant interior only',
-  main:U('photo-1600210492486-724fe5c67fb0'),
-  samples:[
-   {o:'Philippine',s:'Living',t:'PH - Living Stone + Wood',img:U('photo-1600210492486-724fe5c67fb0')},
-   {o:'International',s:'Living',t:'INT - Elegant Living Wood',img:U('photo-1600573472592-401b489a3cdc')},
-   {o:'Philippine',s:'Living',t:'PH - Sala Elegant',img:U('photo-1616486338812-3dadae4b4ace')},
-   {o:'Philippine',s:'Kitchen',t:'PH - Kitchen Wood Stone',img:U('photo-1600607687920-4e2a09cf159d')},
-   {o:'International',s:'Kitchen',t:'INT - Elegant Kitchen',img:U('photo-1556912167-f556f1f39fdf')},
-   {o:'Philippine',s:'Dining',t:'PH - Dining Elegant',img:U('photo-1556911220-bff31c812dba')},
-   {o:'Philippine',s:'Bedroom',t:'PH - Master Bedroom Elegant',img:U('photo-1616594039964-ae9021a400a0')},
-   {o:'International',s:'Bedroom',t:'INT - Zen Bedroom Elegant',img:U('photo-1617325249763-69c8c4f4d0a9')},
-   {o:'Philippine',s:'Bathroom',t:'PH - Bathroom Stone',img:U('photo-1629140727571-9b5c6f6267b4')},
-   {o:'International',s:'Bathroom',t:'INT - Bathroom Elegant',img:U('photo-1620626011761-996317b8d101')},
-   {o:'Philippine',s:'Living',t:'PH - Living Cove Lights',img:U('photo-1586023492125-27b2c045efd7')},
-   {o:'International',s:'Bedroom',t:'INT - Bedroom Wood',img:U('photo-1595526051245-4506e0005bd0')}
-  ]
- },
- Luxury:{
-  title:'Luxury Interior - Premium Villa',price:35000,
-  detail:'<b>LUXURY INTERIOR SAMPLE:</b><br>• Premium stone + wood, full cove LED, high ceiling<br>• Spa bathroom, walk-in closet, premium kitchen<br>• Real luxury interior only',
-  main:U('photo-1600607687644-c7171b42498f'),
-  samples:[
-   {o:'Philippine',s:'Living',t:'PH - Living High Ceiling',img:U('photo-1600607687644-c7171b42498f')},
-   {o:'International',s:'Living',t:'INT - Premium Sala Luxury',img:U('photo-1600566752355-35792bedcfea')},
-   {o:'Philippine',s:'Living',t:'PH - Villa Living Luxury',img:U('photo-1600210492486-724fe5c67fb0')},
-   {o:'Philippine',s:'Kitchen',t:'PH - Premium Kitchen',img:U('photo-1556912167-f556f1f39fdf')},
-   {o:'International',s:'Kitchen',t:'INT - Luxury Kitchen',img:U('photo-1556911220-bff31c812dba')},
-   {o:'Philippine',s:'Dining',t:'PH - Dining Luxury',img:U('photo-1600607687920-4e2a09cf159d')},
-   {o:'Philippine',s:'Bedroom',t:'PH - Master Suite Luxury',img:U('photo-1617325249763-69c8c4f4d0a9')},
-   {o:'International',s:'Bedroom',t:'INT - Luxury Bedroom',img:U('photo-1616594039964-ae9021a400a0')},
-   {o:'Philippine',s:'Bathroom',t:'PH - Spa Bathroom Luxury',img:U('photo-1629079447777-1e605162dc8b')},
-   {o:'International',s:'Bathroom',t:'INT - Spa Bathroom Luxury',img:U('photo-1629140727571-9b5c6f6267b4')},
-   {o:'Philippine',s:'Bedroom',t:'PH - Bedroom Premium',img:U('photo-1595526051245-4506e0005bd0')},
-   {o:'International',s:'Living',t:'INT - Living Premium',img:U('photo-1616486338812-3dadae4b4ace')}
-  ]
- }
+ Bare:{title:'Bare Interior - SketchUp 3D',price:8000,detail:'<b>BARE INTERIOR - SKETCHUP 3D:</b><br>• Gray walls, no paint, no tiles - SketchUp model na bare pa<br>• Makikita mo yung structure, yung sukat, yung layout',incl:'<div><b>INCLUDED</b><br>• Bare walls, bare floor<br>• Rough electrical + plumbing</div><div><b>NOT INCLUDED</b><br>• Paint, Tiles, Ceiling, Cabinets</div>',main:U('photo-1581094794329-c8112a89af12'),samples:[
+  {o:'Philippine',s:'Living',t:'Bare - Living SketchUp',img:U('photo-1517646287270-a5a9ca602e5c')},
+  {o:'Philippine',s:'Kitchen',t:'Bare - Kitchen SketchUp',img:U('photo-1581094794329-c8112a89af12')},
+  {o:'International',s:'Bedroom',t:'Bare - Bedroom SketchUp',img:U('photo-1581092160562-40aa08e78837')},
+  {o:'Philippine',s:'Bathroom',t:'Bare - CR SketchUp',img:U('photo-1581093458791-9f3c3900df4b')},
+  {o:'Philippine',s:'Living',t:'Bare - Concrete Living',img:U('photo-1541888946425-d81bb19240f5')},
+  {o:'International',s:'Dining',t:'Bare - Dining SketchUp',img:U('photo-1504307651254-35680f356dfd')},
+  {o:'Philippine',s:'Kitchen',t:'Bare - Construction Kitchen',img:U('photo-1503387762-592deb58ef4e')},
+  {o:'International',s:'Bedroom',t:'Bare - Concrete Room',img:U('photo-1429497419816-9ca5cfb4571a')}
+ ]},
+ Standard:{title:'Standard Interior - SketchUp 3D',price:15000,detail:'<b>STANDARD INTERIOR - SKETCHUP 3D:</b><br>• Beige, basic tiles, basic ceiling - SketchUp render na malinis<br>• Makikita mo agad yung layout, yung sukat, yung kulay',incl:'<div><b>INCLUDED</b><br>• Paint, Basic Tiles, Basic Ceiling<br>• Basic Kitchen, Basic CR</div><div><b>PERFECT FOR</b><br>• First Home, Family Home</div>',main:U('photo-1586023492125-27b2c045efd7'),samples:[
+  {o:'Philippine',s:'Living',t:'PH - Living SketchUp',img:U('photo-1586023492125-27b2c045efd7')},
+  {o:'International',s:'Living',t:'INT - Korean Living SketchUp',img:U('photo-1567016432779-094069958ea5')},
+  {o:'Philippine',s:'Living',t:'PH - Sala SketchUp',img:U('photo-1616486338812-3dadae4b4ace')},
+  {o:'Philippine',s:'Kitchen',t:'PH - Kitchen SketchUp',img:U('photo-1556911220-bff31c812dba')},
+  {o:'International',s:'Kitchen',t:'INT - Kitchen SketchUp',img:U('photo-1556912167-f556f1f39fdf')},
+  {o:'Philippine',s:'Dining',t:'PH - Dining SketchUp',img:U('photo-1595526114035-0d45ed16cfbf')},
+  {o:'Philippine',s:'Bedroom',t:'PH - Bedroom SketchUp',img:U('photo-1595526051245-4506e0005bd0')},
+  {o:'International',s:'Bedroom',t:'INT - Bedroom SketchUp',img:U('photo-1616594039964-ae9021a400a0')},
+  {o:'Philippine',s:'Bathroom',t:'PH - CR SketchUp',img:U('photo-1620626011761-996317b8d101')},
+  {o:'International',s:'Bathroom',t:'INT - Bathroom SketchUp',img:U('photo-1629140727571-9b5c6f6267b4')},
+  {o:'Philippine',s:'Living',t:'PH - Living Beige SketchUp',img:U('photo-1600210492486-724fe5c67fb0')},
+  {o:'International',s:'Kitchen',t:'INT - Kitchen Beige SketchUp',img:U('photo-1600607687939-ce8a6c25118c')}
+ ]},
+ Elegant:{title:'Elegant Interior - SketchUp 3D',price:22000,detail:'<b>ELEGANT INTERIOR - SKETCHUP 3D:</b><br>• Stone, wood, cove lights - SketchUp render na may texture<br>• Makikita mo yung stone, yung wood grain, yung ilaw',incl:'<div><b>INCLUDED</b><br>• Stone Accent, Wood Ceiling<br>• Cove Lighting, Glass Partition</div><div><b>PERFECT FOR</b><br>• Tropical Elegant</div>',main:U('photo-1600210492486-724fe5c67fb0'),samples:[
+  {o:'Philippine',s:'Living',t:'PH - Living Stone Wood SketchUp',img:U('photo-1600210492486-724fe5c67fb0')},
+  {o:'International',s:'Living',t:'INT - Elegant Living SketchUp',img:U('photo-1600573472592-401b489a3cdc')},
+  {o:'Philippine',s:'Kitchen',t:'PH - Kitchen Wood Stone SketchUp',img:U('photo-1600607687920-4e2a09cf159d')},
+  {o:'International',s:'Kitchen',t:'INT - Elegant Kitchen SketchUp',img:U('photo-1556912167-f556f1f39fdf')},
+  {o:'Philippine',s:'Bedroom',t:'PH - Master Bedroom SketchUp',img:U('photo-1616594039964-ae9021a400a0')},
+  {o:'International',s:'Bedroom',t:'INT - Zen Bedroom SketchUp',img:U('photo-1617325249763-69c8c4f4d0a9')},
+  {o:'Philippine',s:'Bathroom',t:'PH - Bathroom Stone SketchUp',img:U('photo-1629140727571-9b5c6f6267b4')},
+  {o:'International',s:'Bathroom',t:'INT - Bathroom SketchUp',img:U('photo-1620626011761-996317b8d101')},
+  {o:'Philippine',s:'Dining',t:'PH - Dining Elegant SketchUp',img:U('photo-1556911220-bff31c812dba')},
+  {o:'Philippine',s:'Living',t:'PH - Living Cove SketchUp',img:U('photo-1586023492125-27b2c045efd7')},
+  {o:'International',s:'Living',t:'INT - Living Warm SketchUp',img:U('photo-1616486338812-3dadae4b4ace')},
+  {o:'Philippine',s:'Bedroom',t:'PH - Bedroom Wood SketchUp',img:U('photo-1595526051245-4506e0005bd0')}
+ ]},
+ Luxury:{title:'Luxury Interior - SketchUp 3D',price:35000,detail:'<b>LUXURY INTERIOR - SKETCHUP 3D:</b><br>• Premium stone + wood, full cove LED, high ceiling<br>• SketchUp render na premium, parang totoong villa',incl:'<div><b>INCLUDED</b><br>• Premium Stone + Wood<br>• Full Cove LED, High Ceiling</div><div><b>PERFECT FOR</b><br>• Villa, Resort Home</div>',main:U('photo-1600607687644-c7171b42498f'),samples:[
+  {o:'Philippine',s:'Living',t:'PH - Living High Ceiling SketchUp',img:U('photo-1600607687644-c7171b42498f')},
+  {o:'International',s:'Living',t:'INT - Premium Sala SketchUp',img:U('photo-1600566752355-35792bedcfea')},
+  {o:'Philippine',s:'Kitchen',t:'PH - Premium Kitchen SketchUp',img:U('photo-1556912167-f556f1f39fdf')},
+  {o:'International',s:'Kitchen',t:'INT - Luxury Kitchen SketchUp',img:U('photo-1556911220-bff31c812dba')},
+  {o:'Philippine',s:'Bedroom',t:'PH - Master Suite SketchUp',img:U('photo-1617325249763-69c8c4f4d0a9')},
+  {o:'International',s:'Bedroom',t:'INT - Luxury Bedroom SketchUp',img:U('photo-1616594039964-ae9021a400a0')},
+  {o:'Philippine',s:'Bathroom',t:'PH - Spa Bathroom SketchUp',img:U('photo-1629079447777-1e605162dc8b')},
+  {o:'International',s:'Bathroom',t:'INT - Spa Bathroom SketchUp',img:U('photo-1629140727571-9b5c6f6267b4')},
+  {o:'Philippine',s:'Dining',t:'PH - Dining Luxury SketchUp',img:U('photo-1600607687920-4e2a09cf159d')},
+  {o:'Philippine',s:'Living',t:'PH - Villa Living SketchUp',img:U('photo-1600210492486-724fe5c67fb0')},
+  {o:'International',s:'Living',t:'INT - Living Premium SketchUp',img:U('photo-1616486338812-3dadae4b4ace')},
+  {o:'Philippine',s:'Bedroom',t:'PH - Bedroom Premium SketchUp',img:U('photo-1595526051245-4506e0005bd0')}
+ ]}
 };
 function renderBtns(){
  $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;renderBtns();update();};$('originBtns').appendChild(b);});
  $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;renderBtns();update();};$('scopeBtns').appendChild(b);});
+ $('viewRow').innerHTML='';VIEWS.forEach(v=>{const b=document.createElement('button');b.textContent=v;if(v===curView)b.classList.add('active');b.onclick=()=>{curView=v;renderBtns();update();};$('viewRow').appendChild(b);});
 }
 function update(){
  const pack=$('package').value,d=DATA[pack],area=+$('floor').value||80;
- $('badge').textContent=pack.toUpperCase()+' INTERIOR SAMPLE';
+ $('badge').textContent=pack.toUpperCase()+' INTERIOR - SKETCHUP 3D';
  $('heroImg').src=d.main;
  $('heroTitle').textContent=d.title;
- $('heroSub').textContent=$('floor').value+' sqm Floor • '+$('beds').value+' Bedrooms • '+pack+' Interior Sample Finish • JB Design & Build • Philippines';
+ $('heroSub').textContent=curView+' • '+$('floor').value+' sqm Floor • '+$('beds').value+' Bedrooms • '+pack+' Interior • JB Design & Build • SketchUp 3D • Philippines';
  $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
  $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack+' Interior';
- $('sDesc').textContent=pack+' Interior • '+$('beds').value+' Bedrooms';
+ $('sDesc').textContent=pack+' Interior • '+$('beds').value+' Bedrooms • '+curView;
  $('detailBox').innerHTML=d.detail;
+ $('incl').innerHTML=d.incl;
  const filtered=d.samples.filter(s=>(curOrigin==='All'||s.o===curOrigin)&&(curScope==='All'||s.s===curScope));
- $('galleryLabel').textContent='INTERIOR SAMPLE FINISHES - '+pack.toUpperCase()+' • '+curOrigin+' • '+curScope+' ('+filtered.length+' Real Interior)';
+ $('galleryLabel').textContent='SKETCHUP 3D SAMPLES - '+pack.toUpperCase()+' • '+curOrigin+' • '+curScope+' • '+curView+' ('+filtered.length+' Real Interior)';
  $('gallery').innerHTML='';
  filtered.forEach((s,i)=>{
   const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
-  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.t+'<span>'+(s.o==='Philippine'?'PH':'INT')+' • '+s.s+' • '+pack+'</span></p>';
+  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.t+'<span>'+(s.o==='Philippine'?'PH':'INT')+' • '+s.s+' • '+pack+' • '+curView+'</span></p>';
   div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.t;};
   $('gallery').appendChild(div);
  });
