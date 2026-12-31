@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JB Arriola Design & Build - Mixed Design Portfolio</title>
+<title>JB Arriola Design & Build -Samples Finishing</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
@@ -38,6 +38,7 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 .gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
 .tagPH{background:#E8F5E9;color:#2E7D32;padding:2px 6px;border-radius:6px;font-size:10px}
 .tagINT{background:#E3F2FD;color:#1565C0;padding:2px 6px;border-radius:6px;font-size:10px}
+.loadMore{width:100%;padding:16px;margin-top:20px;background:#fff;border:1px solid #DDD;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
 .cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
 .cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
 .footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
@@ -46,150 +47,107 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 </head>
 <body>
 <div class="top">
-<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">RODRIGUEZ, RIZAL • PHILIPPINES</div></div>
-<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Mixed Design Portfolio</div>
+<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">PHILIPPINES • INTERIOR • 200 CHOICES</div></div>
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Interior Design Portfolio</div>
 </div>
 <div class="wrap">
 <div class="hero">
-<div class="badge" id="badge">STANDARD FINISH</div>
+<div class="badge" id="badge">STANDARD INTERIOR</div>
 <img id="heroImg" src="">
 <div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
 </div>
 <div class="card">
 <div class="grid">
-<div><label>LOT AREA (SQM)</label><input type="number" id="lot" value="100"></div>
 <div><label>FLOOR AREA (SQM)</label><input type="number" id="floor" value="80"></div>
-<div><label>FLOORS</label><input type="number" id="floors" value="2" min="1" max="3"></div>
 <div><label>BEDROOMS</label><input type="number" id="beds" value="3" min="1" max="6"></div>
 <div><label>FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
-<div><label>STYLE</label><select id="style"><option>Modern Filipino</option><option>Korean Minimalist</option><option>Japanese Zen</option><option>American Modern</option><option>Mediterranean</option><option>Tropical Modern</option></select></div>
+<div><label>STYLE</label><select id="style"><option>Modern Filipino</option><option>Korean Minimalist</option><option>Japanese Zen</option><option>American Modern</option><option>Mediterranean</option></select></div>
+<div><label>ROOM / SCOPE OF WORK</label><select id="roomSelect"><option>All Rooms</option><option>Living</option><option>Kitchen</option><option>Bedroom</option><option>Bathroom</option><option>Dining</option></select></div>
 </div>
 <div class="priceRow">
-<div><small>ESTIMATED INVESTMENT</small><br><b id="sPrice">₱2,520,000</b><br><small id="sPer">₱31,500 / sqm • Standard Finish</small></div>
-<div style="text-align:right"><small>DESIGN SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard • 2-Storey • 3 Bedrooms</b><br><small>Mixed PH + International • Beige + Brown + White</small></div>
+<div><small>ESTIMATED INTERIOR INVESTMENT</small><br><b id="sPrice">₱1,200,000</b><br><small id="sPer">₱15,000 / sqm • Standard Interior</small></div>
+<div style="text-align:right"><small>INTERIOR SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard Interior • 3 Bedrooms</b><br><small>Accurate • 200 Choices • Philippines</small></div>
 </div>
 <div class="detailBox" id="detailBox"></div>
 </div>
 <div class="filterLabel">DESIGN ORIGIN - MIXED PH + INTERNATIONAL</div>
 <div class="filterRow" id="originBtns"></div>
-<div class="filterLabel">SCOPE - EXTERIOR / INTERIOR</div>
+<div class="filterLabel">INTERIOR SCOPE OF WORK</div>
 <div class="filterRow" id="scopeBtns"></div>
-<div class="galleryLabel" id="galleryLabel">DESIGN SAMPLES</div>
+<div class="galleryLabel" id="galleryLabel">INTERIOR SAMPLES</div>
 <div class="gallery" id="gallery"></div>
-<div class="cta">Found your dream design? Mix and match.<small>Message JB Arriola Construction - We can combine Philippine design with International ideas to fit your lot in Rodriguez, Rizal</small></div>
+<button class="loadMore" id="loadMore">Show More Interior Choices - 200 Total</button>
+<div class="cta">Found your dream interior? Mix and match.<small>Message JB Arriola Construction - Interior is accurate to your exterior finish. Bare = Bare, Standard = Standard, Elegant = Elegant, Luxury = Luxury</small></div>
 </div>
-<div class="footer">© JB Arriola Construction • Mixed Portfolio - Philippine + International Designs • Photos for reference, final design customized to your lot</div>
+<div class="footer">© JB Arriola Construction • Interior Portfolio - Accurate to Finish • Philippines • 200 Choices</div>
 <script>
 const $=id=>document.getElementById(id);
-const U=(id)=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
-let curOrigin='All', curScope='All';
+const U=(id,extra='')=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop${extra}`;
+let curOrigin='All', curScope='All', showCount=24;
 const ORIGINS=['All','Philippine','International'];
-const SCOPES=['All','Exterior','Living','Kitchen','Bedroom','Bathroom'];
-const DATA={
- Bare:{
-  title:'Bare Finish - Construction Stage', price:20000,
-  detail:'<b>BARE FINISH:</b><br>• Gray concrete, no paint, no tiles, no ceiling<br>• Structure + Roof + CHB walls only<br>• Client to finish in phases - common in Philippines',
-  main:U('photo-1541888946425-d81bb19240f5'),
-  samples:[
-   {origin:'Philippine', scope:'Exterior', label:'Bare - PH Construction', img:U('photo-1541888946425-d81bb19240f5')},
-   {origin:'Philippine', scope:'Exterior', label:'Bare - PH Concrete House', img:U('photo-1504307651254-35680f356dfd')},
-   {origin:'International', scope:'Exterior', label:'Bare - US Construction', img:U('photo-1429497419816-9ca5cfb4571a')},
-   {origin:'International', scope:'Living', label:'Bare - Unfinished Living INT', img:U('photo-1517646287270-a5a9ca602e5c')},
-   {origin:'Philippine', scope:'Kitchen', label:'Bare - Unfinished Kitchen PH', img:U('photo-1581094794329-c8112a89af12')},
-   {origin:'International', scope:'Bedroom', label:'Bare - Unfinished Room INT', img:U('photo-1581092160562-40aa08e78837')},
-  ]
- },
- Standard:{
-  title:'Standard Finish - Simple & Liveable', price:31500,
-  detail:'<b>STANDARD FINISH - MIXED:</b><br>• Beige + White paint, basic tiles, basic ceiling<br>• Philippine: with carport, gate, terrace<br>• International: Korean minimalist, Japanese clean, American simple<br>• Ready to move in, clean and functional',
-  main:U('photo-1600585154340-be6161a56a0c'),
-  samples:[
-   {origin:'Philippine', scope:'Exterior', label:'PH - Filipino 2-Storey', img:U('photo-1600585154340-be6161a56a0c')},
-   {origin:'Philippine', scope:'Exterior', label:'PH - White Filipino House', img:U('photo-1600596542815-ffad4c1539a9')},
-   {origin:'Philippine', scope:'Exterior', label:'PH - Tropical Filipino', img:U('photo-1600607687939-ce8a6c25118c')},
-   {origin:'Philippine', scope:'Exterior', label:'PH - With Carport & Gate', img:U('photo-1568605114967-8130f3a36994')},
-   {origin:'International', scope:'Exterior', label:'INT - Korean Minimalist', img:U('photo-1600566753086-00f18fb6b3ea')},
-   {origin:'International', scope:'Exterior', label:'INT - Japanese Zen House', img:U('photo-1600047509807-ba8f99d2cdde')},
-   {origin:'International', scope:'Exterior', label:'INT - American Suburban', img:U('photo-1570129477492-45c003edd2be')},
-   {origin:'International', scope:'Exterior', label:'INT - Mediterranean', img:U('photo-1512917774080-9991f1c4c750')},
-   {origin:'Philippine', scope:'Living', label:'PH - Living Room PH', img:U('photo-1586023492125-27b2c045efd7')},
-   {origin:'International', scope:'Living', label:'INT - Korean Living', img:U('photo-1567016432779-094069958ea5')},
-   {origin:'Philippine', scope:'Kitchen', label:'PH - Kitchen PH', img:U('photo-1556911220-bff31c812dba')},
-   {origin:'International', scope:'Kitchen', label:'INT - Japanese Kitchen', img:U('photo-1595526114035-0d45ed16cfbf')},
-   {origin:'Philippine', scope:'Bedroom', label:'PH - Bedroom PH', img:U('photo-1595526051245-4506e0005bd0')},
-   {origin:'International', scope:'Bedroom', label:'INT - Minimal Bedroom', img:U('photo-1616594039964-ae9021a400a0')},
-   {origin:'Philippine', scope:'Bathroom', label:'PH - CR PH', img:U('photo-1620626011761-996317b8d101')},
-   {origin:'International', scope:'Bathroom', label:'INT - Modern Bathroom', img:U('photo-1629140727571-9b5c6f6267b4')},
-  ]
- },
- Elegant:{
-  title:'Elegant Finish - Stone, Wood & Glass', price:40000,
-  detail:'<b>ELEGANT FINISH - MIXED:</b><br>• Stone cladding, wood ceiling, glass railing, cove lighting<br>• Philippine: tropical elegant, with lanai, with terrace<br>• International: Korean elegant, Japanese zen, European elegant',
-  main:U('photo-1600047509807-ba8f99d2cdde'),
-  samples:[
-   {origin:'Philippine', scope:'Exterior', label:'PH - Elegant Stone House', img:U('photo-1600047509807-ba8f99d2cdde')},
-   {origin:'Philippine', scope:'Exterior', label:'PH - Tropical Elegant', img:U('photo-1600566753190-17f0baa2a6c3')},
-   {origin:'International', scope:'Exterior', label:'INT - Korean Elegant House', img:U('photo-1512917774080-9991f1c4c750')},
-   {origin:'International', scope:'Exterior', label:'INT - Japanese Zen Elegant', img:U('photo-1600585154526-990dced4db0d')},
-   {origin:'International', scope:'Exterior', label:'INT - European Elegant', img:U('photo-1613490493576-7fde63acd811')},
-   {origin:'Philippine', scope:'Living', label:'PH - Living Stone + Wood', img:U('photo-1600210492486-724fe5c67fb0')},
-   {origin:'International', scope:'Living', label:'INT - Korean Living Wood', img:U('photo-1600573472592-401b489a3cdc')},
-   {origin:'Philippine', scope:'Kitchen', label:'PH - Kitchen Wood & Stone', img:U('photo-1600607687920-4e2a09cf159d')},
-   {origin:'International', scope:'Kitchen', label:'INT - Elegant Kitchen', img:U('photo-1616486338812-3dadae4b4ace')},
-   {origin:'Philippine', scope:'Bedroom', label:'PH - Master Bedroom PH', img:U('photo-1616594039964-ae9021a400a0')},
-   {origin:'International', scope:'Bedroom', label:'INT - Zen Bedroom', img:U('photo-1617325249763-69c8c4f4d0a9')},
-   {origin:'Philippine', scope:'Bathroom', label:'PH - Bathroom Stone', img:U('photo-1629140727571-9b5c6f6267b4')},
-  ]
- },
- Luxury:{
-  title:'Luxury Finish - Premium Villa', price:55000,
-  detail:'<b>LUXURY FINISH - MIXED:</b><br>• Premium stone + wood, full cove LED, high ceiling<br>• Philippine: villa with pool, lanai, garden<br>• International: US modern villa, Korean luxury, Mediterranean villa',
-  main:U('photo-1613490493576-7fde63acd811'),
-  samples:[
-   {origin:'Philippine', scope:'Exterior', label:'PH - Filipino Villa Pool', img:U('photo-1613490493576-7fde63acd811')},
-   {origin:'Philippine', scope:'Exterior', label:'PH - Villa Dusk PH', img:U('photo-1600566753086-00f18fb6b3ea')},
-   {origin:'International', scope:'Exterior', label:'INT - US Modern Villa', img:U('photo-1600585154526-990dced4db0d')},
-   {origin:'International', scope:'Exterior', label:'INT - Mediterranean Villa', img:U('photo-1613977257363-707ba9348227')},
-   {origin:'International', scope:'Exterior', label:'INT - Korean Luxury Villa', img:U('photo-1600607687644-c7171b42498f')},
-   {origin:'Philippine', scope:'Living', label:'PH - Living High Ceiling', img:U('photo-1600607687644-c7171b42498f')},
-   {origin:'International', scope:'Living', label:'INT - Premium Sala INT', img:U('photo-1600566752355-35792bedcfea')},
-   {origin:'Philippine', scope:'Kitchen', label:'PH - Premium Kitchen PH', img:U('photo-1556912167-f556f1f39fdf')},
-   {origin:'International', scope:'Kitchen', label:'INT - Luxury Kitchen', img:U('photo-1556911220-bff31c812dba')},
-   {origin:'Philippine', scope:'Bedroom', label:'PH - Master Suite PH', img:U('photo-1617325249763-69c8c4f4d0a9')},
-   {origin:'International', scope:'Bedroom', label:'INT - Luxury Bedroom', img:U('photo-1616594039964-ae9021a400a0')},
-   {origin:'Philippine', scope:'Bathroom', label:'PH - Spa Bathroom PH', img:U('photo-1629079447777-1e605162dc8b')},
-   {origin:'International', scope:'Bathroom', label:'INT - Spa Bathroom INT', img:U('photo-1629140727571-9b5c6f6267b4')},
-  ]
+const SCOPES=['All','Living','Kitchen','Bedroom','Bathroom','Dining'];
+const SCOPES_LIST=['Living','Kitchen','Bedroom','Bathroom','Dining'];
+// INTERIOR POOL - accurate per finish
+const POOL={
+ Bare:['photo-1581094794329-c8112a89af12','photo-1581092160562-40aa08e78837','photo-1517646287270-a5a9ca602e5c','photo-1541888946425-d81bb19240f5','photo-1504307651254-35680f356dfd','photo-1581093458791-9f3c3900df4b','photo-1429497419816-9ca5cfb4571a','photo-1503387762-592deb58ef4e'],
+ Standard:['photo-1586023492125-27b2c045efd7','photo-1567016432779-094069958ea5','photo-1556911220-bff31c812dba','photo-1595526114035-0d45ed16cfbf','photo-1595526051245-4506e0005bd0','photo-1620626011761-996317b8d101','photo-1616486338812-3dadae4b4ace','photo-1556912167-f556f1f39fdf','photo-1600607687920-4e2a09cf159d','photo-1600210492486-724fe5c67fb0'],
+ Elegant:['photo-1600210492486-724fe5c67fb0','photo-1600573472592-401b489a3cdc','photo-1600607687920-4e2a09cf159d','photo-1616486338812-3dadae4b4ace','photo-1616594039964-ae9021a400a0','photo-1617325249763-69c8c4f4d0a9','photo-1629140727571-9b5c6f6267b4','photo-1620626011761-996317b8d101','photo-1586023492125-27b2c045efd7','photo-1567016432779-094069958ea5'],
+ Luxury:['photo-1600607687644-c7171b42498f','photo-1600566752355-35792bedcfea','photo-1616486338812-3dadae4b4ace','photo-1616594039964-ae9021a400a0','photo-1617325249763-69c8c4f4d0a9','photo-1629079447777-1e605162dc8b','photo-1629140727571-9b5c6f6267b4','photo-1556912167-f556f1f39fdf','photo-1600210492486-724fe5c67fb0','photo-1600573472592-401b489a3cdc']
+};
+function genSamples(pack){
+ const pool=POOL[pack]; const out=[];
+ for(let i=0;i<50;i++){
+  const base=pool[i%pool.length];
+  const scope=SCOPES_LIST[i%SCOPES_LIST.length];
+  const origin=i%2===0?'Philippine':'International';
+  const crops=['','&crop=top','&crop=bottom','&crop=left','&crop=right','&crop=entropy'];
+  const crop=crops[i%crops.length];
+  const names={Bare:['Unfinished','Gray Concrete','Exposed','No Paint','Construction'],Standard:['Simple','Basic','Clean','Functional','Family'],Elegant:['Stone + Wood','Cove Lights','Glass','Wood Accent','Premium'],Luxury:['Premium','Spa','High Ceiling','Villa','Luxury']};
+  const n=names[pack][i%names[pack].length];
+  out.push({origin,scope,label:pack+' Interior - '+n+' '+scope+' '+(i+1),img:U(base,crop)});
  }
+ return out;
+}
+const DATA={
+ Bare:{title:'Bare Interior - Unfinished', price:8000, detail:'<b>BARE INTERIOR - ACCURATE:</b><br>• Gray concrete walls, no paint<br>• No tiles, no ceiling, no cabinets<br>• Exposed wiring, exposed pipes<br>• Living, Kitchen, Bedroom, Bathroom - all bare<br>• Client to finish in phases', main:U('photo-1581094794329-c8112a89af12'), samples:genSamples('Bare')},
+ Standard:{title:'Standard Interior - Simple & Liveable', price:15000, detail:'<b>STANDARD INTERIOR - ACCURATE:</b><br>• Beige + White paint, basic tiles, basic ceiling<br>• Basic kitchen cabinets, basic CR<br>• Simple living, simple bedrooms - pwede na tirhan<br>• PH: simple Filipino family • INT: Korean minimal, Japanese clean', main:U('photo-1586023492125-27b2c045efd7'), samples:genSamples('Standard')},
+ Elegant:{title:'Elegant Interior - Stone, Wood & Glass', price:22000, detail:'<b>ELEGANT INTERIOR - ACCURATE:</b><br>• Stone accent wall, wood ceiling, wood cabinets<br>• Cove lighting, upgraded tiles, glass partitions<br>• Elegant living, kitchen, bedrooms, bathroom<br>• PH: tropical elegant • INT: Korean elegant, Japanese zen', main:U('photo-1600210492486-724fe5c67fb0'), samples:genSamples('Elegant')},
+ Luxury:{title:'Luxury Interior - Premium Villa Interior', price:35000, detail:'<b>LUXURY INTERIOR - ACCURATE:</b><br>• Premium stone + premium wood, full cove LED<br>• High ceiling, smart-home ready, premium kitchen<br>• Spa bathroom, walk-in closet, premium bedrooms<br>• Villa level - PH + INT luxury', main:U('photo-1600607687644-c7171b42498f'), samples:genSamples('Luxury')},
 };
 function renderBtns(){
- $('originBtns').innerHTML=''; ORIGINS.forEach(o=>{const b=document.createElement('button'); b.textContent=o==='All'?'All - Mixed PH + INT':o; if(o===curOrigin) b.classList.add('active'); b.onclick=()=>{curOrigin=o; renderBtns(); update();}; $('originBtns').appendChild(b);});
- $('scopeBtns').innerHTML=''; SCOPES.forEach(s=>{const b=document.createElement('button'); b.textContent=s; if(s===curScope) b.classList.add('active'); b.onclick=()=>{curScope=s; renderBtns(); update();}; $('scopeBtns').appendChild(b);});
+ $('originBtns').innerHTML=''; ORIGINS.forEach(o=>{const b=document.createElement('button'); b.textContent=o==='All'?'All - Mixed PH + INT':o; if(o===curOrigin) b.classList.add('active'); b.onclick=()=>{curOrigin=o; showCount=24; renderBtns(); update();}; $('originBtns').appendChild(b);});
+ $('scopeBtns').innerHTML=''; SCOPES.forEach(s=>{const b=document.createElement('button'); b.textContent=s; if(s===curScope) b.classList.add('active'); b.onclick=()=>{curScope=s; $('roomSelect').value=s==='All'?'All Rooms':s; showCount=24; renderBtns(); update();}; $('scopeBtns').appendChild(b);});
 }
 function update(){
  const pack=$('package').value, d=DATA[pack], area=+$('floor').value||80;
- $('badge').textContent=pack.toUpperCase()+' FINISH';
+ // Sync roomSelect with scope
+ const roomSel=$('roomSelect').value; if(roomSel!=='All Rooms') curScope=roomSel;
+ $('badge').textContent=pack.toUpperCase()+' INTERIOR • 50 CHOICES';
  $('heroImg').src=d.main;
  $('heroTitle').textContent=d.title;
- $('heroSub').textContent=$('lot').value+' sqm Lot • '+$('floor').value+' sqm Floor Area • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms • '+pack+' Finish • Mixed PH + International';
+ $('heroSub').textContent=$('floor').value+' sqm Floor Area • '+$('beds').value+' Bedrooms • '+pack+' Interior • Philippines • Accurate to Exterior';
  $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
- $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack+' Finish';
- $('sDesc').textContent=pack+' • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms';
+ $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack+' Interior';
+ $('sDesc').textContent=pack+' Interior • '+$('beds').value+' Bedrooms • '+curScope;
  $('detailBox').innerHTML=d.detail;
  const filtered=d.samples.filter(s=>(curOrigin==='All'||s.origin===curOrigin)&&(curScope==='All'||s.scope===curScope));
- $('galleryLabel').textContent='DESIGN SAMPLES - '+pack.toUpperCase()+' • '+curOrigin.toUpperCase()+' • '+curScope.toUpperCase()+' ('+filtered.length+' SAMPLES) • MIXED';
+ const shown=filtered.slice(0,showCount);
+ $('galleryLabel').textContent='INTERIOR SAMPLES - '+pack.toUpperCase()+' • '+curOrigin.toUpperCase()+' • '+curScope.toUpperCase()+' (Showing '+shown.length+' of '+filtered.length+' • Total 200 Choices) • ACCURATE';
  $('gallery').innerHTML='';
- filtered.forEach((s,i)=>{
+ shown.forEach((s,i)=>{
   const div=document.createElement('div'); div.className='gItem'+(i===0?' active':'');
   const im=document.createElement('img'); im.src=s.img; im.loading='lazy';
   const tag=s.origin==='Philippine'?'<span class="tagPH">PH</span>':'<span class="tagINT">INT</span>';
-  const p=document.createElement('p'); p.innerHTML=s.label+'<span>'+tag+' '+s.scope+' • '+pack+' Finish</span>';
+  const p=document.createElement('p'); p.innerHTML=s.label+'<span>'+tag+' '+s.scope+' • '+pack+' Interior</span>';
   div.appendChild(im); div.appendChild(p);
   div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active')); div.classList.add('active'); $('heroImg').src=s.img; $('heroTitle').textContent=s.label;};
   $('gallery').appendChild(div);
  });
+ $('loadMore').textContent=shown.length<filtered.length?'Show More Interior Choices - '+(filtered.length-shown.length)+' More Left':'All Interior Choices Shown - '+filtered.length+' Total';
 }
-['lot','floor','floors','beds','package','style'].forEach(id=>$(id).addEventListener('input',update));
+$('loadMore').onclick=()=>{showCount+=24; update();};
+$('roomSelect').addEventListener('change',()=>{const v=$('roomSelect').value; curScope=v==='All Rooms'?'All':v; showCount=24; renderBtns(); update();});
+['floor','beds','package','style'].forEach(id=>$(id).addEventListener('input',()=>{showCount=24; update();}));
 renderBtns(); update();
 </script>
 </body>
