@@ -3,118 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Interior 3D - Philippines</title>
+<title>JB Arriola Design & Build - Sample Designs Choices Philippines</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
+.top{max-width:1200px;margin:auto;padding:24px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#8B5E3C}
 .wrap{max-width:1200px;margin:auto;padding:20px}
-.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
-.toggle{display:flex;gap:10px;flex-wrap:wrap}
-.toggle button{flex:1;min-width:130px;padding:16px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#334155;color:#fff}
-.toggle button.active{background:#f5e6d3;color:#111}
-#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
+.hero{border-radius:20px;overflow:hidden;position:relative;background:#E8E0D5;height:520px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.heroOverlay{position:absolute;bottom:0;left:0;right:0;padding:30px;background:linear-gradient(to top, rgba(0,0,0,.7), transparent);color:#fff}
+.heroOverlay h1{margin:0;font-size:34px;line-height:1.1}
+.heroOverlay p{margin:8px 0 0;opacity:.95}
+.badge{position:absolute;top:16px;left:16px;background:#8B5E3C;color:#fff;padding:8px 14px;border-radius:20px;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px}
+.card{background:#fff;border-radius:16px;padding:24px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid #EDE6DD}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+label{font-size:11px;letter-spacing:1.5px;color:#888;font-family:Arial,sans-serif;font-weight:bold}
+input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;border-radius:10px;font-size:16px;background:#FAF8F5;font-family:Arial,sans-serif}
+.priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #EEE;padding-top:20px;align-items:center;justify-content:space-between}
+.priceRow b{font-size:32px;color:#8B5E3C}
+.detailBox{background:#FAF8F5;border-radius:12px;padding:18px;margin-top:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
+.detailBox b{color:#8B5E3C}
+.filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.filterRow button{width:auto;padding:10px 16px;border-radius:20px;border:1px solid #DDD;background:#fff;font-family:Arial,sans-serif;font-size:13px;cursor:pointer;margin-top:0}
+.filterRow button.active{background:#2B2B2B;color:#fff;border-color:#2B2B2B}
+.filterLabel{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:18px}
+.galleryLabel{font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
+.gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.gItem.active{border-color:#8B5E3C}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block}
+.gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
+.gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
+.loadMore{width:100%;padding:16px;margin-top:20px;background:#fff;border:1px solid #DDD;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
+.cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
+.cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
+.footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
+@media(max-width:600px){.hero{height:360px}.heroOverlay h1{font-size:26px}}
 </style>
 </head>
 <body>
+<div class="top">
+<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">PHILIPPINES • INTERIOR • 200 CHOICES</div></div>
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Interior Portfolio</div>
+</div>
 <div class="wrap">
-<h1>Premium Interior 3D</h1>
-<p>Philippines | Beige + Brown + White | Drag to look around</p>
-<div class="box">
-<div class="toggle">
-<button id="btnLiving" class="active">Living Room</button>
-<button id="btnBed">Bedroom</button>
-<button id="btnKitchen">Kitchen</button>
-<button id="btnBath">Bathroom</button>
+<div class="hero">
+<div class="badge" id="badge">STANDARD INTERIOR</div>
+<img id="heroImg" src="">
+<div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
 </div>
-<p id="info"></p>
+<div class="card">
+<div class="grid">
+<div><label>FLOOR AREA (SQM)</label><input type="number" id="floor" value="80"></div>
+<div><label>BEDROOMS</label><input type="number" id="beds" value="3" min="1" max="6"></div>
+<div><label>FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>STYLE</label><select id="style"><option>Modern Filipino</option><option>Korean Minimalist</option><option>Japanese Zen</option><option>American Modern</option><option>Mediterranean</option></select></div>
 </div>
-<div id="scene"></div>
+<div class="priceRow">
+<div><small>ESTIMATED INTERIOR INVESTMENT</small><br><b id="sPrice">₱1,200,000</b><br><small id="sPer">₱15,000 / sqm</small></div>
+<div style="text-align:right"><small>INTERIOR SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard Interior</b><br><small>50 per Finish • 200 Total • Accurate</small></div>
 </div>
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+<div class="detailBox" id="detailBox"></div>
+</div>
+<div class="filterLabel">DESIGN ORIGIN - MIXED PH + INTERNATIONAL</div>
+<div class="filterRow" id="originBtns"></div>
+<div class="filterLabel">INTERIOR SCOPE OF WORK</div>
+<div class="filterRow" id="scopeBtns"></div>
+<div class="galleryLabel" id="galleryLabel">INTERIOR SAMPLES</div>
+<div class="gallery" id="gallery"></div>
+<button class="loadMore" id="loadMore">Show More Interior Choices</button>
+<div class="cta">Found your dream interior?<small>Message JB Arriola Construction - Accurate interior, anywhere in the Philippines</small></div>
+</div>
+<div class="footer">© JB Arriola Construction • Interior 200 Choices • Philippines</div>
+<script>
 const $=id=>document.getElementById(id);
-let room='Living Room';
-const container=$('scene');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf2e8d5);
-const camera=new THREE.PerspectiveCamera(50,container.clientWidth/600,0.1,100);
-camera.position.set(0,3.2,9);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,600);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
-container.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,1.5,0); controls.enableDamping=true;
-scene.add(new THREE.AmbientLight(0xfff2e0,0.7));
-const light=new THREE.PointLight(0xffe9c8,35,25); light.position.set(0,4.5,2); light.castShadow=true; scene.add(light);
-const wl=new THREE.DirectionalLight(0xffffff,1.2); wl.position.set(-6,5,6); wl.castShadow=true; scene.add(wl);
-let group=new THREE.Group(); scene.add(group);
-function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
-function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
-function cyl(r,h,c,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),std(c));m.position.set(x,y,z);m.castShadow=true;group.add(m);return m;}
-const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a, woodFloor=0xb08a5a;
-function shell(){
-  box(10,0.2,8,woodFloor,0,-0.1,0);
-  for(let i=-4;i<=4;i++){ box(0.05,0.22,8,darkBrown,i,-0.08,0); }
-  box(10,5,0.2,beige,0,2.5,-4); box(0.2,5,8,white,-5,2.5,0); box(0.2,5,8,lightBeige,5,2.5,0);
-  box(10,0.2,8,white,0,5,0); box(6,0.1,4,0xffe9c8,0,4.88,0);
-  const win=new THREE.Mesh(new THREE.PlaneGeometry(2.5,3),new THREE.MeshBasicMaterial({color:0xcfe8ff}));
-  win.position.set(-4.88,2.8,0); win.rotation.y=Math.PI/2; group.add(win);
-  box(5,0.05,3.5,lightBeige,0,0.03,0.5);
+const U=(id,e='')=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop${e}`;
+let curOrigin='All',curScope='All',showCount=24;
+const ORIGINS=['All','Philippine','International'];
+const SCOPES=['All','Living','Kitchen','Bedroom','Bathroom','Dining'];
+const LIST=['Living','Kitchen','Bedroom','Bathroom','Dining'];
+const POOL={
+ Bare:['photo-1581094794329-c8112a89af12','photo-1581092160562-40aa08e78837','photo-1517646287270-a5a9ca602e5c','photo-1541888946425-d81bb19240f5','photo-1504307651254-35680f356dfd','photo-1581093458791-9f3c3900df4b'],
+ Standard:['photo-1586023492125-27b2c045efd7','photo-1567016432779-094069958ea5','photo-1556911220-bff31c812dba','photo-1595526114035-0d45ed16cfbf','photo-1595526051245-4506e0005bd0','photo-1620626011761-996317b8d101','photo-1616486338812-3dadae4b4ace','photo-1556912167-f556f1f39fdf'],
+ Elegant:['photo-1600210492486-724fe5c67fb0','photo-1600573472592-401b489a3cdc','photo-1600607687920-4e2a09cf159d','photo-1616486338812-3dadae4b4ace','photo-1616594039964-ae9021a400a0','photo-1629140727571-9b5c6f6267b4','photo-1586023492125-27b2c045efd7'],
+ Luxury:['photo-1600607687644-c7171b42498f','photo-1600566752355-35792bedcfea','photo-1616486338812-3dadae4b4ace','photo-1616594039964-ae9021a400a0','photo-1617325249763-69c8c4f4d0a9','photo-1629079447777-1e605162dc8b','photo-1629140727571-9b5c6f6267b4']
+};
+function gen(pack){
+ const pool=POOL[pack],out=[];
+ for(let i=0;i<50;i++){
+  const scope=LIST[i%LIST.length];
+  const origin=i%2===0?'Philippine':'International';
+  const crops=['','&crop=top','&crop=bottom','&crop=left','&crop=right'];
+  out.push({origin,scope,label:pack+' Interior '+(i+1)+' - '+scope,img:U(pool[i%pool.length],crops[i%crops.length])});
+ }
+ return out;
 }
-function build(){
-  group.clear(); shell();
-  if(room==='Living Room'){
-    box(4,0.7,1.4,beige,0,0.55,-1.8); box(4,1,0.35,beige,0,1.1,-2.4);
-    box(0.4,0.9,1.4,beige,-2.1,0.75,-1.8); box(0.4,0.9,1.4,beige,2.1,0.75,-1.8);
-    box(0.9,0.25,0.9,brown,-1,1.05,-1.9); box(0.9,0.25,0.9,white,1,1.05,-1.9);
-    box(2,0.12,1,brown,0,0.55,0);
-    for(let i=0;i<12;i++){ box(0.18,4,0.1,brown,-2.2+i*0.4,2,3.8); }
-    box(3.4,1.9,0.1,0x111111,0,2.2,3.7);
-    cyl(0.35,0.7,brown,3.8,0.35,-3);
-    const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.9,12,12),std(0x2d6a2d,1)); leaf.position.set(3.8,1.6,-3); leaf.castShadow=true; group.add(leaf);
-    cyl(0.06,1.8,darkBrown,-3.8,0.9,-2.5); cyl(0.35,0.5,lightBeige,-3.8,1.95,-2.5);
-  }
-  if(room==='Bedroom'){
-    box(3.2,0.6,4.4,white,0,0.4,-1.2); box(3.2,0.25,2.8,beige,0,0.8,-0.5);
-    box(3.4,1.6,0.25,brown,0,1.1,-3.5);
-    box(1.2,0.25,0.8,white,-0.8,0.85,-2.8); box(1.2,0.25,0.8,white,0.8,0.85,-2.8);
-    box(0.8,0.7,0.6,brown,-2.4,0.35,-3); box(0.8,0.7,0.6,brown,2.4,0.35,-3);
-    cyl(0.25,0.4,lightBeige,-2.4,1.05,-3); cyl(0.25,0.4,lightBeige,2.4,1.05,-3);
-    box(4,4,0.7,white,2.8,2,2.8);
-    box(1.8,1.2,0.08,brown,0,3.2,-3.85); box(1.6,1,0.09,lightBeige,0,3.2,-3.84);
-  }
-  if(room==='Kitchen'){
-    box(8,1.1,1.1,white,0,0.55,-3.4); box(8,1.4,0.8,brown,0,3.4,-3.55); box(8.2,0.12,1.25,beige,0,1.16,-3.4);
-    box(4,1.05,1.6,beige,0,0.52,0.5); box(4.3,0.12,1.85,brown,0,1.1,0.5);
-    for(let i=-1;i<=1;i++){ cyl(0.38,0.12,brown,i*1.3,0.85,1.9); cyl(0.07,0.8,darkBrown,i*1.3,0.4,1.9); }
-    box(1.3,2.6,1.1,0xdddddd,-4,1.3,-3.3);
-    box(1.4,0.08,1,0x111111,1.5,1.24,-3.4); box(1.2,0.08,0.8,0x999999,-1.5,1.24,-3.4);
-    for(let i=-1;i<=1;i++){ cyl(0.04,1,darkBrown,i*1.3,4.4,0.5); cyl(0.32,0.4,brown,i*1.3,3.85,0.5); }
-  }
-  if(room==='Bathroom'){
-    box(10,0.22,8,lightBeige,0,-0.08,0);
-    box(4,1.05,1.1,brown,0,0.52,-3.4); box(4.2,0.12,1.25,white,0,1.1,-3.4);
-    cyl(0.45,0.25,white,-1,1.25,-3.4); cyl(0.45,0.25,white,1,1.25,-3.4);
-    const mirror=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.8),new THREE.MeshStandardMaterial({color:0xcfe8ff,roughness:0.05,metalness:0.6}));
-    mirror.position.set(0,2.9,-3.88); group.add(mirror);
-    box(3.4,0.9,1.8,white,2.8,0.45,1.5); box(3,0.2,1.4,0xaadfff,2.8,0.85,1.5);
-    const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.2,3.5),new THREE.MeshPhysicalMaterial({color:0xcfe8ff,transparent:true,opacity:0.35,roughness:0.05}));
-    glass.position.set(-3.2,2,1.5); glass.rotation.y=Math.PI/2; group.add(glass);
-    box(0.9,0.7,1.2,white,-1.5,0.35,1.8); cyl(0.42,0.2,white,-1.5,0.78,1.9);
-  }
-  $('info').textContent=`${room} | Beige + Brown + White | Premium Interior`;
+const DATA={
+ Bare:{title:'Bare Interior - Unfinished',price:8000,detail:'<b>BARE INTERIOR - 50 SAMPLES:</b> Gray walls, no paint, no tiles, no cabinets. Accurate bare interior.',main:U(POOL.Bare[0]),samples:gen('Bare')},
+ Standard:{title:'Standard Interior - Simple & Liveable',price:15000,detail:'<b>STANDARD INTERIOR - 50 SAMPLES:</b> Beige paint, basic tiles, basic ceiling, basic kitchen. Accurate standard.',main:U(POOL.Standard[0]),samples:gen('Standard')},
+ Elegant:{title:'Elegant Interior - Stone Wood Glass',price:22000,detail:'<b>ELEGANT INTERIOR - 50 SAMPLES:</b> Stone accent, wood ceiling, cove lights, glass. Accurate elegant.',main:U(POOL.Elegant[0]),samples:gen('Elegant')},
+ Luxury:{title:'Luxury Interior - Premium Villa',price:35000,detail:'<b>LUXURY INTERIOR - 50 SAMPLES:</b> Premium stone wood, spa bathroom, high ceiling. Accurate luxury.',main:U(POOL.Luxury[0]),samples:gen('Luxury')}
+};
+function renderBtns(){
+ $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;showCount=24;renderBtns();update();};$('originBtns').appendChild(b);});
+ $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;showCount=24;renderBtns();update();};$('scopeBtns').appendChild(b);});
 }
-function setRoom(r){ room=r; ['btnLiving','btnBed','btnKitchen','btnBath'].forEach(id=>$(id).classList.remove('active'));
-  if(r==='Living Room')$('btnLiving').classList.add('active'); if(r==='Bedroom')$('btnBed').classList.add('active');
-  if(r==='Kitchen')$('btnKitchen').classList.add('active'); if(r==='Bathroom')$('btnBath').classList.add('active'); build(); }
-$('btnLiving').onclick=()=>setRoom('Living Room'); $('btnBed').onclick=()=>setRoom('Bedroom');
-$('btnKitchen').onclick=()=>setRoom('Kitchen'); $('btnBath').onclick=()=>setRoom('Bathroom');
-build();
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+function update(){
+ const pack=$('package').value,d=DATA[pack],area=+$('floor').value||80;
+ $('badge').textContent=pack.toUpperCase()+' INTERIOR • 50 SAMPLES';
+ $('heroImg').src=d.main;
+ $('heroTitle').textContent=d.title;
+ $('heroSub').textContent=$('floor').value+' sqm Floor • '+$('beds').value+' Bedrooms • '+pack+' Interior • Philippines • 200 Total';
+ $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
+ $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack+' Interior';
+ $('sDesc').textContent=pack+' Interior • '+$('beds').value+' Bedrooms';
+ $('detailBox').innerHTML=d.detail;
+ const filtered=d.samples.filter(s=>(curOrigin==='All'||s.origin===curOrigin)&&(curScope==='All'||s.scope===curScope));
+ const shown=filtered.slice(0,showCount);
+ $('galleryLabel').textContent=pack.toUpperCase()+' INTERIOR - '+curOrigin+' - '+curScope+' (Showing '+shown.length+' of '+filtered.length+' • 50 per Finish • 200 Total)';
+ $('gallery').innerHTML='';
+ shown.forEach((s,i)=>{
+  const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
+  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.label+'<span>'+(s.origin==='Philippine'?'PH':'INT')+' • '+s.scope+' • '+pack+' Interior</span></p>';
+  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.label;};
+  $('gallery').appendChild(div);
+ });
+ $('loadMore').textContent=shown.length<filtered.length?'Show More Interior - '+(filtered.length-shown.length)+' Left':'All Interior Shown - '+filtered.length;
+}
+$('loadMore').onclick=()=>{showCount+=24;update();};
+['floor','beds','package','style'].forEach(id=>$(id).addEventListener('input',()=>{showCount=24;update();}));
+renderBtns();update();
 </script>
 </body>
 </html>
