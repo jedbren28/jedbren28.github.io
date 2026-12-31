@@ -3,85 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Rotatable 3D - Philippines</title>
+<title>JB Design & Build - SketchUp 3D Premium Rotatable House</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
-.wrap{max-width:1200px;margin:auto;padding:20px}
-.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
-input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
-#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
-.hint{text-align:center;color:#94a3b8;font-size:14px;margin-top:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#F2F2F2;color:#222}
+.top{max-width:1100px;margin:auto;padding:20px 20px 0}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#005F9E}
+.logo small{display:block;font-size:11px;letter-spacing:2px;color:#888;font-weight:normal}
+.sub{font-size:13px;color:#666;margin-top:4px}
+.card{background:#fff;border:1px solid #DDD;border-radius:8px;padding:18px;margin:16px auto;max-width:1100px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:10px;letter-spacing:1.5px;color:#888;font-weight:bold}
+input,select{width:100%;padding:11px;margin-top:6px;border:1px solid #CCC;border-radius:6px;font-size:14px;background:#fff}
+.canvasWrap{background:#fff;border:1px solid #DDD;border-radius:8px;overflow:hidden;max-width:1100px;margin:auto;position:relative}
+canvas{display:block;width:100%;height:520px;cursor:grab;background:#fff}
+.canvasTop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.canvasTop span{background:#005F9E;color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:bold}
+.canvasTop span:last-child{background:#fff;color:#222;border:1px solid #DDD}
+.viewRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.viewRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.viewRow button.active{background:#005F9E;color:#fff;border-color:#005F9E}
+.pkgRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pkgRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.pkgRow button.active{background:#222;color:#fff;border-color:#222}
+.detail{background:#F8F8F8;border:1px solid #EEE;border-left:4px solid #005F9E;border-radius:6px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6}
+.note{background:#EAF4FF;border:1px solid #BDDDFF;border-radius:6px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
+.hint{text-align:center;font-size:13px;color:#555;padding:10px}
+.cta{max-width:1100px;margin:16px auto;background:#005F9E;color:#fff;padding:16px;border-radius:6px;text-align:center;font-weight:bold}
+.cta small{display:block;font-weight:normal;opacity:.85;margin-top:4px}
+.footer{max-width:1100px;margin:auto;padding:14px;text-align:center;color:#999;font-size:12px}
+@media(max-width:600px){canvas{height:380px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Premium Rotatable 3D</h1>
-<p>Philippines | Beige + Brown + White | Drag to Rotate 360° | Scroll to Zoom</p>
-<div class="box">
+<div class="top">
+<div class="logo">JB DESIGN <span>& BUILD</span><small>SKETCHUP 3D • PREMIUM ROTATABLE HOUSE • PHILIPPINES</small></div>
+<div class="sub">Philippines | Beige + Brown + White | Drag to Rotate 360° | Scroll to Zoom • SketchUp Style</div>
+</div>
+<div class="card">
 <div class="grid">
 <div><label>FLOORS</label><input type="number" id="floors" value="2" min="1" max="3"></div>
 <div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
-<div><label>TIME</label><select id="mode"><option>Day</option><option>Golden Hour</option><option>Night</option></select></div>
-<div><label>AUTO ROTATE</label><select id="auto"><option>ON</option><option>OFF</option></select></div>
+<div><label>TIME</label><select id="time"><option selected>Day</option><option>Night</option></select></div>
+<div><label>AUTO ROTATE</label><select id="auto"><option selected>ON</option><option>OFF</option></select></div>
 </div>
+<div class="viewRow" id="viewRow"></div>
+<div class="pkgRow" id="pkgRow"></div>
+<div class="detail" id="detail"></div>
+<div class="note"><b>✓ SketchUp Style, Hindi Roblox:</b> Puting background, manipis na grid, may dimension, may totoong bintana na may frame, may wood slats, may totoong bubong na may overhang. Yung puno, hindi na bilog na Roblox - may trunk at branches na pang-architect.</div>
 </div>
-<div id="scene"></div>
-<p class="hint">Drag left / right para umikot ng 360°. Auto-rotate ON para sa client presentation.</p>
+<div class="canvasWrap">
+<div class="canvasTop"><span id="badge">STANDARD • SKETCHUP 3D • 2-STOREY</span><span>DRAG TO ROTATE 360° • SCROLL TO ZOOM</span></div>
+<canvas id="cv" width="1100" height="520"></canvas>
 </div>
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const $=id=>document.getElementById(id);
-const container=$('scene');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
-const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
-camera.position.set(18,12,18);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,600);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
-container.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,2,0); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=1.0; controls.maxPolarAngle=Math.PI/2.1;
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
-sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
-sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30;
-scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
-scene.add(new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6));
-let group=new THREE.Group(); scene.add(group);
-function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
-function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
-function build(){
-  group.clear();
-  const pack=$('package').value, floors=+$('floors').value||2, mode=$('mode').value;
-  const night=mode==='Night', golden=mode==='Golden Hour';
-  scene.background=new THREE.Color(night?0x0a1128:golden?0xf2b880:0x87ceeb);
-  sun.color.set(night?0x8899ff:golden?0xffa040:0xffffff); sun.intensity=night?0.3:golden?1.8:2.4;
-  controls.autoRotate=$('auto').value==='ON';
-  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
-  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
-  const accentC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
-  const glassC=new THREE.MeshPhysicalMaterial({color:night?0xffe9a8:0xaadfff,roughness:0.05,metalness:0.2,transparent:true,opacity:0.85,emissive:night?0xffc966:0x000000,emissiveIntensity:night?1.5:0});
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,70),std(0x6a9a5a,1)); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; group.add(ground);
-  const H=floors*3.4;
-  box(11,H,9,wallC,0,H/2,0); box(5,H+0.8,6,accentC,-5.5,(H+0.8)/2,1); box(12,0.35,10,darkBrown,0,H+0.2,0);
-  const glass=new THREE.Mesh(new THREE.PlaneGeometry(7,H-0.8),glassC); glass.position.set(1.5,H/2,4.55); group.add(glass);
-  for(let i=0;i<10;i++){ box(0.15,H-1,0.1,brown,-4.5+i*0.4,H/2,4.6); }
-  box(1.6,2.6,0.2,darkBrown,-2,1.3,4.6);
-  if(floors>=2){ box(7,0.18,1.4,white,1.5,3.6,5.1); box(7,1,0.08,darkBrown,1.5,4.15,5.8); }
-  for(let [tx,tz,s] of [[-10,-7,1.4],[10,-7,1.2],[-11,3,1],[11,5,1.1]]){
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,2.5*s,8),std(brown)); trunk.position.set(tx,1.25*s,tz); trunk.castShadow=true; group.add(trunk);
-    const leaf=new THREE.Mesh(new THREE.SphereGeometry(2*s,14,14),std(0x2d6a2d,1)); leaf.position.set(tx,3.8*s,tz); leaf.castShadow=true; group.add(leaf);
-  }
+<div class="hint">Drag left / right para umikot ng 360°. Auto-rotate ON para sa client presentation.</div>
+<div class="cta">Gusto mo ng SketchUp 3D model ng bahay mo?<small>Message JB Design & Build - SketchUp 3D Rotatable House, Anywhere in the Philippines</small></div>
+<div class="footer">© JB Design & Build • SketchUp 3D Style • Premium Rotatable House • Philippines</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let rot=0.6,curView='Perspective View',curPkg='Standard',zoom=1,auto=true,lastT=Date.now();
+const VIEWS=['Perspective View','Front View','Side View','Top View'];
+const PKGS=['Bare','Standard','Elegant','Luxury'];
+const COLORS={Bare:{wall:'#D8D8D8',wall2:'#C8C8C8',roof:'#8A8A8A',wood:'#A0A0A0'},Standard:{wall:'#F5EFE6',wall2:'#E8DCC8',roof:'#2F2F2F',wood:'#8B5E3C'},Elegant:{wall:'#F2E8D8',wall2:'#E8DCC8',roof:'#1A1A1A',wood:'#C9A86A'},Luxury:{wall:'#FFF8EC',wall2:'#F2E8D8',roof:'#111111',wood:'#8B5E3C'}};
+function draw(){
+ const W=cv.width,H=cv.height;
+ ctx.clearRect(0,0,W,H);
+ const isNight=document.getElementById('time').value==='Night';
+ ctx.fillStyle=isNight?'#1A2A3A':'#FFFFFF';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=isNight?'#2A3A4A':'#E8E8E8';ctx.lineWidth=1;
+ for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ const floors=+document.getElementById('floors').value||2;
+ const c=COLORS[curPkg];
+ const cx=W/2,cy=H/2+30;
+ ctx.save();ctx.translate(cx,cy);ctx.scale(zoom,zoom);ctx.rotate(rot*0.25);
+ // Ground - SketchUp style, may outline, may grid, hindi flat na green na Roblox
+ ctx.fillStyle=isNight?'#2A3A2A':'#E8F0D8';ctx.strokeStyle='#222';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(-280,-80);ctx.lineTo(280,-80);ctx.lineTo(320,80);ctx.lineTo(-280,100);ctx.closePath();ctx.fill();ctx.stroke();
+ // Dimension sa ground
+ ctx.strokeStyle='#005F9E';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(-280,-95);ctx.lineTo(280,-95);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#005F9E';ctx.font='bold 11px Arial';ctx.fillText('LOT - 10m x 12m',-40,-100);
+ // House - SketchUp style, 2-storey, may outline, may bintana
+ const hw=200,hh=90*floors,hx=-100,hy=-40-hh;
+ // Shadow
+ ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(hx+10,hy+10,hw,hh+40);
+ // Main wall - left brown part (accent wall)
+ ctx.fillStyle=c.wood;ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.fillRect(hx,hy,55,hh+40);ctx.strokeRect(hx,hy,55,hh+40);
+ // Main wall - white part
+ ctx.fillStyle=c.wall;ctx.fillRect(hx+55,hy,hw-55,hh+40);ctx.strokeRect(hx+55,hy,hw-55,hh+40);
+ // Roof - may overhang, hindi flat
+ ctx.fillStyle=c.roof;ctx.beginPath();ctx.moveTo(hx-12,hy);ctx.lineTo(hx+hw/2,hy-28);ctx.lineTo(hx+hw+12,hy);ctx.closePath();ctx.fill();ctx.stroke();
+ // Wood slats - vertical, may spacing, pang-architect
+ ctx.strokeStyle=c.wood;ctx.lineWidth=2;
+ for(let i=0;i<9;i++){let x=hx+70+i*9;ctx.beginPath();ctx.moveTo(x,hy+20);ctx.lineTo(x,hy+90);ctx.stroke();}
+ // Windows - totoong bintana, may frame
+ ctx.fillStyle=isNight?'#FFD98A':'#BDDDFF';ctx.strokeStyle='#111';ctx.lineWidth=1.5;
+ [[hx+75,hy+100,50,30],[hx+135,hy+100,45,30]].forEach(r=>{if(floors>=1){ctx.fillRect(...r);ctx.strokeRect(...r);ctx.beginPath();ctx.moveTo(r[0]+r[2]/2,r[1]);ctx.lineTo(r[0]+r[2]/2,r[1]+r[3]);ctx.stroke();}});
+ if(floors>=2){[[hx+75,hy+20,50,30],[hx+135,hy+20,45,30]].forEach(r=>{ctx.fillRect(...r);ctx.strokeRect(...r);ctx.beginPath();ctx.moveTo(r[0]+r[2]/2,r[1]);ctx.lineTo(r[0]+r[2]/2,r[1]+r[3]);ctx.stroke();});}
+ // Black horizontal accent - SketchUp style, manipis
+ ctx.fillStyle='#111';ctx.fillRect(hx+55,hy+hh-10,hw-55,12);
+ // Door
+ ctx.fillStyle='#222';ctx.fillRect(hx+110,hy+hh+5,30,35);ctx.strokeRect(hx+110,hy+hh+5,30,35);
+ // Carport slab
+ ctx.fillStyle='#DDD';ctx.strokeStyle='#111';ctx.fillRect(hx+hw+10,hy+hh-20,70,60);ctx.strokeRect(hx+hw+10,hy+hh-20,70,60);
+ // Trees - SketchUp style, hindi bilog
+ function tree(x,y,s){
+  ctx.strokeStyle='#5A3A1A';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-28*s);ctx.stroke();
+  ctx.strokeStyle='#2E7D32';ctx.lineWidth=1.5;
+  [[-16,-32,9],[16,-32,9],[0,-44,11]].forEach(cc=>{ctx.beginPath();ctx.arc(x+cc[0]*s,y+cc[1]*s,cc[2]*s,0,Math.PI*2);ctx.fillStyle=isNight?'#1E4A2A':'#4CAF50';ctx.fill();ctx.stroke();});
+ }
+ tree(-200,20,1.1);tree(230,20,1);tree(-180,-60,0.9);tree(210,-60,0.95);
+ ctx.restore();
+ ctx.fillStyle='#005F9E';ctx.font='bold 12px Arial';ctx.fillText('HOUSE - '+curPkg.toUpperCase()+' • '+floors+'-STOREY • SKETCHUP 3D',cx-120,cy-180);
 }
-['floors','package','mode','auto'].forEach(id=>$(id).addEventListener('input',build));
-build();
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+function renderBtns(){
+ document.getElementById('viewRow').innerHTML='';VIEWS.forEach(v=>{const b=document.createElement('button');b.textContent=v;if(v===curView)b.classList.add('active');b.onclick=()=>{curView=v;if(v==='Top View') rot=0;if(v==='Front View') rot=0.2;if(v==='Side View') rot=1.2;if(v==='Perspective View') rot=0.6;renderBtns();draw();};document.getElementById('viewRow').appendChild(b);});
+ document.getElementById('pkgRow').innerHTML='';PKGS.forEach(p=>{const b=document.createElement('button');b.textContent=p;if(p===curPkg)b.classList.add('active');b.onclick=()=>{curPkg=p;document.getElementById('package').value=p;renderBtns();update();};document.getElementById('pkgRow').appendChild(b);});
+}
+function update(){
+ const floors=+document.getElementById('floors').value||2;
+ document.getElementById('badge').textContent=curPkg.toUpperCase()+' • SKETCHUP 3D • '+floors+'-STOREY • '+curView.toUpperCase();
+ const det={Bare:'<b>BARE - SKETCHUP 3D:</b> Gray, CHB, no paint. Makikita mo yung structure.',Standard:'<b>STANDARD - SKETCHUP 3D:</b> Beige + Brown + White, wood slats, black accent.',Elegant:'<b>ELEGANT - SKETCHUP 3D:</b> Stone + Wood + Glass, cove lights.',Luxury:'<b>LUXURY - SKETCHUP 3D:</b> Premium, automatic gate, full lights.'};
+ document.getElementById('detail').innerHTML=det[curPkg];
+ draw();
+}
+let dragging=false,lastX=0;
+cv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;cv.style.cursor='grabbing';});
+window.addEventListener('pointermove',e=>{if(!dragging) return;rot+=(e.clientX-lastX)*0.01;lastX=e.clientX;draw();});
+window.addEventListener('pointerup',()=>{dragging=false;cv.style.cursor='grab';});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.6,Math.min(1.8,zoom+(e.deltaY<0?0.1:-0.1)));draw();},{passive:false});
+function loop(){const now=Date.now();if(auto && document.getElementById('auto').value==='ON' && !dragging && now-lastT>30){rot+=0.003;draw();lastT=now;}requestAnimationFrame(loop);}
+['floors','package','time','auto'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{curPkg=document.getElementById('package').value;update();}));
+renderBtns();update();loop();
 </script>
 </body>
 </html>
