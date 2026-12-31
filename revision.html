@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Revision - Philippines</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
+.wrap{max-width:700px;margin:auto}
+.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
+textarea{width:100%;height:100px;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{padding:12px 20px;border:0;border-radius:8px;background:#111;color:#fff;font-size:16px;cursor:pointer;margin-top:10px}
+.rev{background:#f9f9f9;padding:15px;border-radius:8px;margin-top:15px;border-left:4px solid #111}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Request Revision</h1>
+<p>Philippines | Unlimited Revisions</p>
+
+<div class="box">
+<h2>Current Design</h2>
+<p id="current"></p>
+<p><b>Revision:</b> <span id="count">0</span></p>
+</div>
+
+<div class="box">
+<h2>Your Comment</h2>
+<p><small>You can type in Tagalog, English, or Taglish. Example: "Palakihin mo kwarto, liitan mo kusina"</small></p>
+<textarea id="comment" placeholder="Type your revision here... Halimbawa: Palakihin yung bedroom, gawing 4m x 4m"></textarea>
+<br><button onclick="sendRevision()">Send Revision</button>
+</div>
+
+<div class="box"><h2>Revision History</h2><div id="history"></div></div>
+</div>
+
+<script>
+function load(){
+  const pack=localStorage.getItem("selectedPackage")||"Standard";
+  const area=localStorage.getItem("jb_totalFloorArea")||localStorage.getItem("totalFloorArea")||"200";
+  document.getElementById("current").textContent=pack+" Package | "+area+" sqm";
+  const list=JSON.parse(localStorage.getItem("jb_revisions")||"[]");
+  document.getElementById("count").textContent=list.length;
+  document.getElementById("history").innerHTML=list.map((r,i)=>`
+    <div class="rev"><b>Revision ${i+1}</b><br>${r.text}<br><small>${r.date}</small></div>
+  `).join("") || "<p>No revisions yet.</p>";
+}
+function sendRevision(){
+  const text=document.getElementById("comment").value.trim();
+  if(!text){ alert("Please type your revision first."); return; }
+  const list=JSON.parse(localStorage.getItem("jb_revisions")||"[]");
+  list.push({text:text, date:new Date().toLocaleString()});
+  localStorage.setItem("jb_revisions", JSON.stringify(list));
+  document.getElementById("comment").value="";
+  alert("Revision received. Thank you!");
+  load();
+}
+load();
+</script>
+</body>
+</html>
