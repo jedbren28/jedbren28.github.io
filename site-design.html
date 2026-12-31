@@ -3,178 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Site Design</title>
+<title>Premium Site Design - Philippines</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
-h1{text-align:center}.wrap{max-width:1000px;margin:auto}
-.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-label{font-weight:bold;display:block;margin-top:10px}
-input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-canvas{width:100%;background:#fff;border:1px solid #ddd;border-radius:12px}
-#photo{width:100%;max-height:350px;object-fit:cover;border-radius:12px;display:none;margin-top:15px}
-.price{font-size:26px;font-weight:bold}
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
+input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
+#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
+.note{font-size:13px;color:#94a3b8}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Site Design</h1>
-<p style="text-align:center">Philippines</p>
-
+<h1>Premium Site Design</h1>
+<p>Philippines | Beige + Brown + White | Drag to Rotate</p>
 <div class="box">
-<h2>1. Upload Site Photo</h2>
-<input type="file" accept="image/*" onchange="loadPhoto(event)">
-<img id="photo" alt="Site Photo">
-</div>
-
-<div class="box">
-<h2>2. Lot Details</h2>
-<label>Lot Shape</label>
-<select id="shape" onchange="toggleShape();draw()">
-<option value="regular">Perfect Square / Rectangle</option>
-<option value="irregular" selected>Irregular Lot</option>
-</select>
-
 <div class="grid">
-<div><label>Front (m)</label><input type="number" id="front" value="10" step="0.1" oninput="draw()"></div>
-<div><label>Back (m)</label><input type="number" id="back" value="8" step="0.1" oninput="draw()"></div>
-<div><label>Left Side (m)</label><input type="number" id="left" value="15" step="0.1" oninput="draw()"></div>
-<div><label>Right Side (m)</label><input type="number" id="right" value="12" step="0.1" oninput="draw()"></div>
+<div><label>LOT SHAPE</label><select id="shape"><option>Perfect Square</option><option selected>Irregular</option></select></div>
+<div><label>FRONT (m)</label><input type="number" id="front" value="12"></div>
+<div><label>BACK (m)</label><input type="number" id="back" value="9"></div>
+<div><label>LEFT (m)</label><input type="number" id="left" value="18"></div>
+<div><label>RIGHT (m)</label><input type="number" id="right" value="15"></div>
+<div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>TIME</label><select id="mode"><option>Day</option><option>Golden Hour</option><option>Night</option></select></div>
 </div>
-<p><b>Estimated Lot Area:</b> <span id="lotArea"></span> sqm</p>
-<p><b>Lot Perimeter:</b> <span id="perimeter"></span> m</p>
+<p class="note">Front = road side. House placed with 2m setback. Fence follows your exact lot shape.</p>
+<p><b id="info"></b></p>
 </div>
-
-<div class="box">
-<h2>3. House Details</h2>
-<div class="grid">
-<div><label>House Length (m)</label><input type="number" id="hlength" value="8" step="0.5" oninput="draw()"></div>
-<div><label>House Width (m)</label><input type="number" id="hwidth" value="7" step="0.5" oninput="draw()"></div>
-<div><label>Number of Floors</label><input type="number" id="floors" value="2" min="1" max="4" oninput="draw()"></div>
-<div><label>Bedrooms</label><input type="number" id="bedrooms" value="3" min="1" max="8" oninput="draw()"></div>
-<div><label>Bathrooms</label><input type="number" id="bathrooms" value="2" min="1" max="6" oninput="draw()"></div>
-<div><label>Style</label><select id="style" onchange="draw()">
-<option>Modern</option><option>Minimalist</option><option>Contemporary</option><option>Classic</option>
-</select></div>
-<div><label>Package</label><select id="package" onchange="draw()">
-<option value="20000">Bare</option>
-<option value="31500" selected>Standard</option>
-<option value="40000">Elegant</option>
-<option value="55000">Luxury</option>
-</select></div>
+<div id="scene"></div>
 </div>
-<p><b>Total Floor Area:</b> <span id="totalArea"></span> sqm</p>
-<p class="price" id="price"></p>
-<p id="summary"></p>
-</div>
-
-<div class="box"><h2>Site Plan</h2><canvas id="plan" width="900" height="560"></canvas></div>
-<div class="box"><h2>3D View</h2><canvas id="view3d" width="900" height="520"></canvas></div>
-</div>
-
-<script>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
-const peso=n=>"₱"+n.toLocaleString("en-PH");
-const saved=localStorage.getItem("selectedPackage");
-if(saved)[...$("package").options].forEach(o=>{if(o.text===saved)$("package").value=o.value});
-
-function loadPhoto(e){
-  const file=e.target.files[0]; if(!file)return;
-  $("photo").src=URL.createObjectURL(file);
-  $("photo").style.display="block";
-}
-function toggleShape(){
-  const regular=$("shape").value==="regular";
-  $("back").disabled=regular; $("right").disabled=regular;
-  if(regular){$("back").value=$("front").value;$("right").value=$("left").value;}
-}
-function values(){
-  if($("shape").value==="regular"){$("back").value=$("front").value;$("right").value=$("left").value;}
-  return {
-    front:+$("front").value||0, back:+$("back").value||0,
-    left:+$("left").value||0, right:+$("right").value||0,
-    hl:+$("hlength").value||0, hw:+$("hwidth").value||0,
-    floors:+$("floors").value||1, bed:+$("bedrooms").value||1, bath:+$("bathrooms").value||1,
-    pack:$("package").options[$("package").selectedIndex].text, rate:+$("package").value
-  };
-}
-function draw(){
-  const v=values();
-  const lotArea=((v.front+v.back)/2)*((v.left+v.right)/2);
-  const perimeter=v.front+v.back+v.left+v.right;
-  const total=v.hl*v.hw*v.floors;
-
-  $("lotArea").textContent=lotArea.toFixed(2);
-  $("perimeter").textContent=perimeter.toFixed(2);
-  $("totalArea").textContent=total.toFixed(2);
-  $("price").textContent=peso(total*v.rate);
-  $("summary").textContent=`${$("style").value} | ${v.pack} Package | ${v.floors} Floor(s) | ${v.bed} Bedroom(s) | ${v.bath} Bathroom(s)`;
-
-  drawPlan(v); draw3D(v);
-}
-function drawPlan(v){
-  const c=$("plan"),x=c.getContext("2d"); x.clearRect(0,0,900,560);
-  const maxW=Math.max(v.front,v.back), maxD=Math.max(v.left,v.right);
-  const s=Math.min(700/maxW,420/maxD);
-  const cx=450, top=70;
-  // Lot polygon: front at bottom, back at top, irregular sides
-  const fb=v.front*s, bb=v.back*s, ld=v.left*s, rd=v.right*s;
-  const p1={x:cx-bb/2,y:top};                 // back left
-  const p2={x:cx+bb/2,y:top};                 // back right
-  const p3={x:cx+fb/2,y:top+rd};              // front right
-  const p4={x:cx-fb/2,y:top+ld};              // front left
-
-  x.beginPath();x.moveTo(p1.x,p1.y);x.lineTo(p2.x,p2.y);x.lineTo(p3.x,p3.y);x.lineTo(p4.x,p4.y);x.closePath();
-  x.fillStyle="#dff0d8";x.fill();x.strokeStyle="#222";x.lineWidth=3;x.stroke();
-
-  // House inside lot, centered, based on typed size
-  const hw=v.hl*s, hh=v.hw*s, hx=cx-hw/2, hy=top+((ld+rd)/2-hh)/2;
-  x.fillStyle={Bare:"#bbb",Standard:"#fff",Elegant:"#f3e5cf",Luxury:"#ddd3f5"}[v.pack];
-  x.fillRect(hx,hy,hw,hh);x.strokeRect(hx,hy,hw,hh);
-  x.beginPath();x.moveTo(hx,hy+hh*0.55);x.lineTo(hx+hw,hy+hh*0.55);x.stroke();
-  x.beginPath();x.moveTo(hx+hw*0.55,hy);x.lineTo(hx+hw*0.55,hy+hh*0.55);x.stroke();
-
-  x.fillStyle="#222";x.font="bold 15px Arial";x.textAlign="center";
-  x.fillText("Living Area",hx+hw*0.27,hy+hh*0.3);
-  x.fillText("Kitchen",hx+hw*0.77,hy+hh*0.3);
-  x.fillText(v.bed+" Bedroom(s)",hx+hw/2,hy+hh*0.8);
-
-  x.font="bold 17px Arial";
-  x.fillText("Back "+v.back+" m",cx,top-15);
-  x.fillText("Front "+v.front+" m",cx,top+Math.max(ld,rd)+30);
-  x.fillText("Left "+v.left+" m",(p1.x+p4.x)/2-55,(p1.y+p4.y)/2);
-  x.fillText("Right "+v.right+" m",(p2.x+p3.x)/2+60,(p2.y+p3.y)/2);
-  x.fillText("House "+v.hl+"m x "+v.hw+"m",cx,535);
-}
-function draw3D(v){
-  const c=$("view3d"),x=c.getContext("2d");x.clearRect(0,0,900,520);
-  x.fillStyle="#dff1ff";x.fillRect(0,0,900,360);
-  x.fillStyle="#b9d9a8";x.beginPath();
-  x.moveTo(120,450);x.lineTo(300,360);x.lineTo(760,360);x.lineTo(820,450);x.closePath();x.fill();x.stroke();
-
-  const wall={Bare:"#9a9a9a",Standard:"#ffffff",Elegant:"#e8dcc3",Luxury:"#3a3a3a"}[v.pack];
-  const roof={Bare:"#777",Standard:"#555",Elegant:"#6b4a2f",Luxury:"#111"}[v.pack];
-  const bw=Math.min(400,v.hl*36),bh=v.floors*95,bx=250,by=430-bh,d=110;
-
-  x.fillStyle=wall;x.beginPath();
-  x.moveTo(bx+bw,by);x.lineTo(bx+bw+d,by-50);x.lineTo(bx+bw+d,by-50+bh);x.lineTo(bx+bw,by+bh);x.closePath();x.fill();x.stroke();
-  x.fillRect(bx,by,bw,bh);x.strokeRect(bx,by,bw,bh);
-  x.fillStyle=roof;x.beginPath();
-  x.moveTo(bx-20,by);x.lineTo(bx+bw/2,by-75);x.lineTo(bx+bw+20,by);
-  x.lineTo(bx+bw+d+20,by-50);x.lineTo(bx+bw/2+d,by-125);x.lineTo(bx+d-20,by-50);x.closePath();x.fill();
-
-  x.fillStyle="#5a3a22";x.fillRect(bx+bw/2-25,by+bh-85,50,85);
-  x.fillStyle=v.pack==="Luxury"?"#ffe9a8":"#9fd3ff";
-  for(let f=0;f<v.floors;f++)for(let i=0;i<Math.min(v.bed+1,5);i++){
-    const wx=bx+25+i*((bw-70)/Math.max(v.bed,1));
-    if(f===0&&Math.abs(wx-(bx+bw/2))<45)continue;
-    x.fillRect(wx,by+25+f*95,42,48);x.strokeRect(wx,by+25+f*95,42,48);
+const container=$('scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
+const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
+camera.position.set(22,16,22);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(container.clientWidth,600);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+container.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,1,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
+const sun=new THREE.DirectionalLight(0xffffff,2.4);
+sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
+sun.shadow.camera.left=-35; sun.shadow.camera.right=35; sun.shadow.camera.top=35; sun.shadow.camera.bottom=-35;
+scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
+scene.add(new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6));
+let group=new THREE.Group(); scene.add(group);
+function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
+function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
+function build(){
+  group.clear();
+  const f=+$('front').value||12,b=+$('back').value||9,l=+$('left').value||18,r=+$('right').value||15;
+  const pack=$('package').value, mode=$('mode').value, night=mode==='Night', golden=mode==='Golden Hour';
+  scene.background=new THREE.Color(night?0x0a1128:golden?0xf2b880:0x87ceeb);
+  sun.color.set(night?0x8899ff:golden?0xffa040:0xffffff); sun.intensity=night?0.3:golden?1.8:2.4;
+  const per=f+b+l+r, area=((f+b)/2)*((l+r)/2);
+  $('info').textContent=`Lot: ${per.toFixed(1)}m perimeter | ~${area.toFixed(0)} sqm | Front ${f}m | Setback 2m`;
+  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
+  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
+  const accentC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
+  const glassC=new THREE.MeshPhysicalMaterial({color:night?0xffe9a8:0xaadfff,roughness:0.05,metalness:0.2,transparent:true,opacity:0.85,emissive:night?0xffc966:0x000000,emissiveIntensity:night?1.5:0});
+  const pts=[new THREE.Vector2(-b/2,-l/2),new THREE.Vector2(b/2,-l/2),new THREE.Vector2(f/2,r/2),new THREE.Vector2(-f/2,r/2)];
+  const lot=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:0.2,bevelEnabled:false}),std(0x6a9a5a,1));
+  lot.rotation.x=-Math.PI/2; lot.receiveShadow=true; group.add(lot);
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(50,4),std(0x44403c,0.95)); road.rotation.x=-Math.PI/2; road.position.set(0,0.05,r/2+4); road.receiveShadow=true; group.add(road);
+  const line=new THREE.Mesh(new THREE.PlaneGeometry(50,0.2),std(white,0.5)); line.rotation.x=-Math.PI/2; line.position.set(0,0.07,r/2+4); group.add(line);
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i], c=pts[(i+1)%pts.length], len=Math.hypot(c.x-a.x,c.y-a.y), n=Math.floor(len/1.5);
+    for(let j=0;j<=n;j++){ const x=a.x+(c.x-a.x)*j/n, z=a.y+(c.y-a.y)*j/n; box(0.12,1.3,0.12,darkBrown,x,0.65,z); }
+    const bar=box(len,0.12,0.12,darkBrown,(a.x+c.x)/2,1.3,(a.y+c.y)/2); bar.rotation.y=-Math.atan2(c.y-a.y,c.x-a.x);
   }
-  x.fillStyle="#222";x.font="bold 18px Arial";x.textAlign="center";
-  x.fillText(v.pack+" Package on Irregular Lot",450,500);
+  box(3,1.2,0.15,brown,0,0.6,r/2);
+  const hw=Math.min(f,b)-4, hd=Math.min(l,r)-6;
+  box(hw,6.8,hd,wallC,0,3.4,0);
+  box(hw*0.4,7.6,hd*0.6,accentC,-hw/2+hw*0.2,3.8,0.5);
+  box(hw+0.6,0.35,hd+0.6,darkBrown,0,7,0);
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(hw*0.55,5),glassC); glass.position.set(hw*0.15,3.4,hd/2+0.06); group.add(glass);
+  box(1.6,2.6,0.2,darkBrown,-hw*0.25,1.3,hd/2+0.05);
+  box(3,2.4,0.15,white,hw*0.25,1.2,hd/2+0.05);
+  for(let [tx,tz,s] of [[-f/2-2,-l/2-2,1.3],[f/2+2,-l/2+2,1.1],[-f/2-2,r/2-1,1],[f/2+2,r/2-1,1.2]]){
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,2.5*s,8),std(brown)); trunk.position.set(tx,1.25*s,tz); trunk.castShadow=true; group.add(trunk);
+    const leaf=new THREE.Mesh(new THREE.SphereGeometry(2*s,14,14),std(0x2d6a2d,1)); leaf.position.set(tx,3.8*s,tz); leaf.castShadow=true; group.add(leaf);
+  }
+  box(8,5,7,0xd8cfc0,-18,2.5,-5); box(8,5,7,0xe6d5b8,18,2.5,-5);
 }
-toggleShape();draw();
+['shape','front','back','left','right','package','mode'].forEach(id=>$(id).addEventListener('input',build));
+$('shape').addEventListener('change',()=>{ if($('shape').value==='Perfect Square'){ $('back').value=$('front').value; $('right').value=$('left').value; } build(); });
+build();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
 </script>
 </body>
-<script src="system.js"></script>
 </html>
