@@ -49,7 +49,7 @@ button:disabled{background:#475569;color:#94a3b8}
 <div class="hero">
 <img id="heroImg" src="house-standard.jpg">
 <div class="badge" id="badge">AI GENERATED - REALISTIC RENDER</div>
-<div class="loading" id="loading">AI Generating...<br>20-30 seconds, wait lang pre...<br>Makatotohanang render ginagawa...</div>
+<div class="loading" id="loading">AI Generating...<br>15-20 seconds, wait lang pre...<br>Makatotohanang render ginagawa...</div>
 </div>
 <p style="text-align:center;color:#94a3b8;font-size:13px">Bawat input, ibang prompt, ibang bahay. Hindi pare-pareho. Hindi Roblox. Photorealistic lang.</p>
 </div>
@@ -64,7 +64,6 @@ function buildPrompt(){
   Luxury:'beige stone cladding, curved balconies, warm cove LED lights, glass railing, brown wood ceiling, premium stone and wood, luxurious'
  }[pack];
  const timeDesc=time==='Night'?'at dusk night, warm cove lights glowing, house lights on, realistic evening photography':'in bright daylight, clear blue sky, natural sunlight, realistic daytime photography';
- // PAMPATOTOO - dito tayo magkaiba sa Roblox
  return `Photorealistic architectural photography, ultra realistic, V-Ray Lumion render quality, real photo, ${floors}-storey ${style} house in Philippines, Lot ${lot} sqm, Floor Area ${floor} sqm, ${beds} bedrooms, ${baths} bathrooms, ${pack} package, ${mats}, tropical plants, real trees, concrete driveway, ${timeDesc}, eye-level front view, sharp details, real glass reflection, real stone texture, real wood texture, professional architect render, NOT cartoon, NOT 3D box, NOT Roblox, NOT Lego, NOT low poly, NOT game, NOT illustration`;
 }
 function updatePrice(){
@@ -82,8 +81,7 @@ $('genBtn').onclick=()=>{
  $('promptBox').textContent='AI PROMPT:\n'+buildPrompt()+'\n\nStatus: AI is generating new design based on your details...';
  const prompt=buildPrompt();
  const seed=Math.floor(Math.random()*999999);
- // LIBRE AI - Pollinations, walang key, walang bayad
- const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1200&height=800&seed='+seed+'&nologo=true&model=flux';
+ const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=640&seed='+seed+'&nologo=true&model=turbo';
  const img=$('heroImg');
  img.onload=()=>{ $('loading').style.display='none'; btn.disabled=false; btn.textContent='✨ AI GENERATE ULIT - Ibang Design Naman'; $('sStatus').textContent='Done - Bagong Design!'; $('badge').textContent='AI GENERATED LIVE - '+$('package').value.toUpperCase()+' - '+$('floors').value+' STOREY - MAKATOTOHANAN'; };
  img.onerror=()=>{ $('loading').style.display='none'; btn.disabled=false; $('sStatus').textContent='Try ulit - Free AI busy'; alert('Free AI busy, pindot mo ulit Generate pre.'); };
