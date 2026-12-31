@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB Design & Build - SketchUp 3D Fencing Sample Finishes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#F2F2F2;color:#222}
+.top{max-width:1200px;margin:auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold;letter-spacing:.5px}
+.logo span{color:#005F9E}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:#888;font-weight:normal}
+.sketchBadge{background:#005F9E;color:#fff;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:bold;letter-spacing:1px}
+.wrap{max-width:1200px;margin:auto;padding:18px 20px}
+.hero{border-radius:8px;overflow:hidden;position:relative;background:#fff;height:540px;border:1px solid #DDD;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.heroOverlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top, rgba(255,255,255,.95), transparent);color:#222}
+.heroOverlay h1{margin:0;font-size:28px;line-height:1.2}
+.heroOverlay p{margin:6px 0 0;color:#555;font-size:14px}
+.badge{position:absolute;top:14px;left:14px;background:#005F9E;color:#fff;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+.badge2{position:absolute;top:14px;right:14px;background:#fff;border:1px solid #DDD;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+.dimTop{position:absolute;top:50px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:11px;color:#005F9E;border-top:1px solid #005F9E;padding-top:4px}
+.card{background:#fff;border-radius:8px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #DDD}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+label{font-size:11px;letter-spacing:1px;color:#888;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #CCC;border-radius:6px;font-size:15px;background:#fff}
+.priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #EEE;padding-top:16px;align-items:center;justify-content:space-between}
+.priceRow b{font-size:28px;color:#005F9E}
+.detailBox{background:#F8F8F8;border:1px solid #EEE;border-left:4px solid #005F9E;border-radius:6px;padding:16px;margin-top:14px;font-size:14px;line-height:1.7}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.incl div{background:#F8F8F8;border:1px solid #EEE;border-radius:6px;padding:14px;font-size:13px;line-height:1.6}
+.incl b{color:#005F9E}
+.viewRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.viewRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.viewRow button.active{background:#005F9E;color:#fff;border-color:#005F9E}
+.filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filterRow button{padding:9px 14px;border-radius:6px;border:1px solid #CCC;background:#fff;font-size:13px;cursor:pointer}
+.filterRow button.active{background:#222;color:#fff;border-color:#222}
+.filterLabel{font-size:11px;letter-spacing:1.5px;color:#888;font-weight:bold;margin-top:16px}
+.galleryLabel{font-size:12px;letter-spacing:1.5px;color:#888;font-weight:bold;margin-top:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.gItem{cursor:pointer;border-radius:6px;overflow:hidden;background:#fff;border:2px solid #EEE}
+.gItem.active{border-color:#005F9E}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block}
+.gItem p{margin:0;padding:10px 12px;font-size:13px;font-weight:bold}
+.gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
+.sketchNote{background:#EAF4FF;border:1px solid #BDDDFF;border-radius:6px;padding:14px;margin-top:14px;font-size:13px;line-height:1.6}
+.cta{margin-top:16px;background:#005F9E;color:#fff;padding:16px;border-radius:6px;text-align:center;font-weight:bold}
+.cta small{display:block;font-weight:normal;opacity:.85;margin-top:4px}
+.footer{max-width:1200px;margin:auto;padding:16px;text-align:center;color:#999;font-size:12px}
+@media(max-width:600px){.hero{height:360px}.heroOverlay h1{font-size:22px}.incl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+<div><div class="logo">JB DESIGN <span>& BUILD</span><small>SKETCHUP 3D • FENCING SAMPLE FINISHES • PHILIPPINES</small></div></div>
+<div class="sketchBadge">SKETCHUP STYLE 3D</div>
+</div>
+<div class="wrap">
+<div class="hero">
+<div class="badge" id="badge">STANDARD FENCING</div>
+<div class="badge2">SKETCHUP 3D VIEW</div>
+<div class="dimTop"><span>◄ LOT WIDTH ►</span><span>SKETCHUP 3D - ORTHOGRAPHIC VIEW</span><span>◄ LOT LENGTH ►</span></div>
+<img id="heroImg" src="">
+<div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
+</div>
+<div class="card">
+<div class="grid">
+<div><label>LOT PERIMETER (LINEAR METER)</label><input type="number" id="perim" value="60"></div>
+<div><label>FENCE HEIGHT (M)</label><input type="number" id="height" value="2.4" step="0.1"></div>
+<div><label>FENCING SAMPLE FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>GATE TYPE</label><select id="gate"><option>Steel Gate</option><option>Sliding Gate</option><option>Automatic Gate</option><option>Wood + Steel Gate</option></select></div>
+</div>
+<div class="viewRow" id="viewRow"></div>
+<div class="priceRow">
+<div><small>ESTIMATED FENCING INVESTMENT</small><br><b id="sPrice">₱270,000</b><br><small id="sPer">₱4,500 / lm</small></div>
+<div style="text-align:right"><small>FENCING SUMMARY</small><br><b style="font-size:18px" id="sDesc">Standard Fencing</b><br><small>SketchUp 3D Style • Real Fence</small></div>
+</div>
+<div class="detailBox" id="detailBox"></div>
+<div class="incl" id="incl"></div>
+<div class="sketchNote"><b>✓ SketchUp 3D Style, Hindi Roblox:</b> Malinis, puting background, may dimension lines, tama yung proportion ng bakod at gate. Yung Roblox, blocky at pang-laro. Yung SketchUp, pang-architect, pang-present sa client.</div>
+</div>
+<div class="filterLabel">DESIGN ORIGIN</div>
+<div class="filterRow" id="originBtns"></div>
+<div class="filterLabel">FENCING SCOPE</div>
+<div class="filterRow" id="scopeBtns"></div>
+<div class="galleryLabel" id="galleryLabel">SKETCHUP 3D FENCING SAMPLES</div>
+<div class="gallery" id="gallery"></div>
+<div class="cta">Gusto mo ng SketchUp 3D ng bakod mo?<small>Message JB Design & Build - SketchUp 3D Fencing, Anywhere in the Philippines</small></div>
+</div>
+<div class="footer">© JB Design & Build • SketchUp 3D Style • Fencing Sample Finishes • Philippines</div>
+<script>
+const $=id=>document.getElementById(id);
+const U=id=>`https://images.unsplash.com/${id}?w=1400&q=85&auto=format&fit=crop`;
+let curOrigin='All',curScope='All',curView='Perspective View';
+const ORIGINS=['All','Philippine','International'];
+const SCOPES=['All','Perimeter Fence','Gate','Front Fence','Side Fence'];
+const VIEWS=['Perspective View','Top View - Lot Plan','Front View','Side View'];
+const DATA={
+ Bare:{title:'Bare Fencing - CHB + No Paint',price:2800,detail:'<b>BARE FENCING - SKETCHUP 3D:</b><br>• CHB lang, walang pintura, walang plaster<br>• Makikita mo yung structure, yung sukat, yung layout ng bakod',incl:'<div><b>INCLUDED</b><br>• CHB Walls, Concrete Posts<br>• Rough Finish Only</div><div><b>NOT INCLUDED</b><br>• Paint, Plaster, Gate Finish</div>',main:U('photo-1541888946425-d81bb19240f5'),samples:[
+  {o:'Philippine',s:'Perimeter Fence',t:'Bare - CHB Perimeter',img:U('photo-1541888946425-d81bb19240f5')},
+  {o:'Philippine',s:'Front Fence',t:'Bare - Front CHB',img:U('photo-1504307651254-35680f356dfd')},
+  {o:'International',s:'Side Fence',t:'Bare - Side CHB',img:U('photo-1429497419816-9ca5cfb4571a')},
+  {o:'Philippine',s:'Gate',t:'Bare - Gate Frame Only',img:U('photo-1503387762-592deb58ef4e')},
+  {o:'Philippine',s:'Perimeter Fence',t:'Bare - Concrete Posts',img:U('photo-1517646287270-a5a9ca602e5c')}
+ ]},
+ Standard:{title:'Standard Fencing - Painted + Steel Gate',price:4500,detail:'<b>STANDARD FENCING - SKETCHUP 3D:</b><br>• Plastered + Painted, Steel Gate<br>• PH: may gate, may carport entry • INT: simple steel fence',incl:'<div><b>INCLUDED</b><br>• Plaster + Paint, Steel Gate<br>• Concrete Posts, CHB</div><div><b>PERFECT FOR</b><br>• Simple Home, Family Home</div>',main:U('photo-1600585154340-be6161a56a0c'),samples:[
+  {o:'Philippine',s:'Front Fence',t:'PH - Front Fence + Gate',img:U('photo-1600585154340-be6161a56a0c')},
+  {o:'Philippine',s:'Perimeter Fence',t:'PH - Perimeter Painted',img:U('photo-1568605114967-8130f3a36994')},
+  {o:'Philippine',s:'Gate',t:'PH - Steel Gate',img:U('photo-1600596542815-ffad4c1539a9')},
+  {o:'International',s:'Front Fence',t:'INT - Modern Fence',img:U('photo-1564013799919-ab600027ffc6')},
+  {o:'Philippine',s:'Perimeter Fence',t:'PH - House + Fence',img:U('photo-1570129477492-45c003edd2be')},
+  {o:'International',s:'Gate',t:'INT - Simple Gate',img:U('photo-1600047509358-9dc75507daeb')},
+  {o:'Philippine',s:'Side Fence',t:'PH - Side Fence',img:U('photo-1600607687939-ce8a6c25118c')},
+  {o:'International',s:'Front Fence',t:'INT - White Fence',img:U('photo-1600585154526-990dced4db0d')}
+ ]},
+ Elegant:{title:'Elegant Fencing - Stone + Wood + Steel',price:6500,detail:'<b>ELEGANT FENCING - SKETCHUP 3D:</b><br>• Stone cladding posts, wood accent, steel gate<br>• Elegant, may ilaw sa poste, may design',incl:'<div><b>INCLUDED</b><br>• Stone Posts, Wood Accent<br>• Steel Gate, Post Lights</div><div><b>PERFECT FOR</b><br>• Tropical Elegant Home</div>',main:U('photo-1600047509807-ba8f99d2cdde'),samples:[
+  {o:'Philippine',s:'Front Fence',t:'PH - Stone Fence + Gate',img:U('photo-1600047509807-ba8f99d2cdde')},
+  {o:'International',s:'Front Fence',t:'INT - Elegant Front Fence',img:U('photo-1512917774080-9991f1c4c750')},
+  {o:'Philippine',s:'Perimeter Fence',t:'PH - Elegant Perimeter',img:U('photo-1600566753190-17f0baa2a6c3')},
+  {o:'International',s:'Gate',t:'INT - Elegant Gate',img:U('photo-1600585154526-990dced4db0d')},
+  {o:'Philippine',s:'Gate',t:'PH - Wood + Steel Gate',img:U('photo-1600573472592-401b489a3cdc')},
+  {o:'International',s:'Side Fence',t:'INT - Stone Side Fence',img:U('photo-1600607687920-4e2a09cf159d')},
+  {o:'Philippine',s:'Front Fence',t:'PH - Fence with Lights',img:U('photo-1600210492486-724fe5c67fb0')}
+ ]},
+ Luxury:{title:'Luxury Fencing - Premium + Automatic Gate',price:9500,detail:'<b>LUXURY FENCING - SKETCHUP 3D:</b><br>• Premium stone + wood, automatic gate, full lights<br>• Villa-level fencing, may CCTV ready',incl:'<div><b>INCLUDED</b><br>• Premium Stone + Wood<br>• Automatic Gate, Full Lights</div><div><b>PERFECT FOR</b><br>• Villa, Premium Home</div>',main:U('photo-1613490493576-7fde63acd811'),samples:[
+  {o:'Philippine',s:'Front Fence',t:'PH - Villa Fence + Auto Gate',img:U('photo-1613490493576-7fde63acd811')},
+  {o:'International',s:'Front Fence',t:'INT - Luxury Villa Fence',img:U('photo-1600566753086-00f18fb6b3ea')},
+  {o:'Philippine',s:'Gate',t:'PH - Automatic Gate',img:U('photo-1600585154526-990dced4db0d')},
+  {o:'International',s:'Perimeter Fence',t:'INT - Premium Perimeter',img:U('photo-1613977257363-707ba9348227')},
+  {o:'Philippine',s:'Front Fence',t:'PH - Premium Fence',img:U('photo-1600607687644-c7171b42498f')},
+  {o:'International',s:'Gate',t:'INT - Luxury Gate',img:U('photo-1600566752355-35792bedcfea')}
+ ]}
+};
+function renderBtns(){
+ $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;renderBtns();update();};$('originBtns').appendChild(b);});
+ $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;renderBtns();update();};$('scopeBtns').appendChild(b);});
+ $('viewRow').innerHTML='';VIEWS.forEach(v=>{const b=document.createElement('button');b.textContent=v;if(v===curView)b.classList.add('active');b.onclick=()=>{curView=v;renderBtns();update();};$('viewRow').appendChild(b);});
+}
+function update(){
+ const pack=$('package').value,d=DATA[pack],perim=+$('perim').value||60;
+ $('badge').textContent=pack.toUpperCase()+' FENCING - SKETCHUP 3D';
+ $('heroImg').src=d.main;
+ $('heroTitle').textContent=d.title;
+ $('heroSub').textContent=curView+' • '+$('perim').value+' lm Perimeter • '+$('height').value+' m Height • '+$('gate').value+' • JB Design & Build • SketchUp 3D';
+ $('sPrice').textContent='₱'+(perim*d.price).toLocaleString('en-PH');
+ $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / lm • '+pack+' Fencing';
+ $('sDesc').textContent=pack+' Fencing • '+$('gate').value+' • '+curView;
+ $('detailBox').innerHTML=d.detail;
+ $('incl').innerHTML=d.incl;
+ const filtered=d.samples.filter(s=>(curOrigin==='All'||s.o===curOrigin)&&(curScope==='All'||s.s===curScope));
+ $('galleryLabel').textContent='SKETCHUP 3D FENCING - '+pack.toUpperCase()+' • '+curOrigin+' • '+curScope+' • '+curView+' ('+filtered.length+' Real Fences)';
+ $('gallery').innerHTML='';
+ filtered.forEach((s,i)=>{
+  const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
+  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.t+'<span>'+(s.o==='Philippine'?'PH':'INT')+' • '+s.s+' • '+pack+'</span></p>';
+  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.t;};
+  $('gallery').appendChild(div);
+ });
+}
+['perim','height','package','gate'].forEach(id=>$(id).addEventListener('input',update));
+renderBtns();update();
+</script>
+</body>
+</html>
