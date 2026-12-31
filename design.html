@@ -3,97 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>House Design - Real Photos - Instant</title>
+<title>JB Arriola Construction - House Design Portfolio</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
+.top{max-width:1200px;margin:auto;padding:24px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#8B5E3C}
 .wrap{max-width:1200px;margin:auto;padding:20px}
-.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
-input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
-.hero{width:100%;border-radius:16px;overflow:hidden;position:relative;min-height:480px;background:#1e293b}
-.hero img{width:100%;display:block}
-.badge{position:absolute;top:15px;left:15px;background:rgba(0,0,0,.7);padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px}
-.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
-.stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:130px;text-align:center}
-.stat b{font-size:20px;color:#f5e6d3}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:15px}
-.gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid transparent}
-.gallery img.active{border-color:#f5e6d3}
-.gallery p{font-size:11px;color:#94a3b8;margin:2px 0 0}
+.hero{border-radius:20px;overflow:hidden;position:relative;background:#E8E0D5;height:520px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.heroOverlay{position:absolute;bottom:0;left:0;right:0;padding:30px;background:linear-gradient(to top, rgba(0,0,0,.7), transparent);color:#fff}
+.heroOverlay h1{margin:0;font-size:34px;line-height:1.1}
+.heroOverlay p{margin:8px 0 0;opacity:.95}
+.badge{position:absolute;top:16px;left:16px;background:#8B5E3C;color:#fff;padding:8px 14px;border-radius:20px;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px}
+.card{background:#fff;border-radius:16px;padding:24px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid #EDE6DD}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+label{font-size:11px;letter-spacing:1.5px;color:#888;font-family:Arial,sans-serif;font-weight:bold}
+input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;border-radius:10px;font-size:16px;background:#FAF8F5;font-family:Arial,sans-serif}
+.priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #EEE;padding-top:20px;align-items:center;justify-content:space-between}
+.priceRow b{font-size:32px;color:#8B5E3C}
+.detailBox{background:#FAF8F5;border-radius:12px;padding:18px;margin-top:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
+.detailBox b{color:#8B5E3C}
+.galleryLabel{font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:28px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
+.gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.gItem.active{border-color:#8B5E3C}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block}
+.gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
+.gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
+.cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
+.cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
+.footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
+@media(max-width:600px){.hero{height:360px}.heroOverlay h1{font-size:26px}}
 </style>
 </head>
 <body>
+<div class="top">
+<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">RODRIGUEZ, RIZAL • PHILIPPINES</div></div>
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">House Design Portfolio</div>
+</div>
 <div class="wrap">
-<h1>House Design - Real Photos</h1>
-<p>Philippines | Totoong bahay, totoong picture, instant, walang bubuyog, walang AI na matagal</p>
-<div class="box">
+<div class="hero">
+<div class="badge" id="badge">STANDARD FINISH</div>
+<img id="heroImg" src="">
+<div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
+</div>
+<div class="card">
 <div class="grid">
-<div><label>LOT AREA (sqm)</label><input type="number" id="lot" value="200"></div>
-<div><label>FLOOR AREA (sqm)</label><input type="number" id="floor" value="200"></div>
+<div><label>LOT AREA (SQM)</label><input type="number" id="lot" value="200"></div>
+<div><label>FLOOR AREA (SQM)</label><input type="number" id="floor" value="200"></div>
 <div><label>FLOORS</label><input type="number" id="floors" value="2" min="1" max="3"></div>
 <div><label>BEDROOMS</label><input type="number" id="beds" value="4" min="1" max="6"></div>
-<div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
-<div><label>TIME</label><select id="time"><option>Day</option><option>Night</option></select></div>
+<div><label>FINISH</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>STYLE</label><select id="style"><option>Modern Minimalist</option><option>Contemporary</option><option>Tropical Modern</option><option>Mediterranean</option></select></div>
 </div>
-<div class="stats">
-<div class="stat"><b id="sPrice">₱6,300,000</b><br>Total</div>
-<div class="stat"><b id="sDesc">Standard 2-Storey</b><br>Auto Design</div>
-<div class="stat"><b>Instant</b><br>Real Photo</div>
+<div class="priceRow">
+<div><small>ESTIMATED INVESTMENT</small><br><b id="sPrice">₱6,300,000</b><br><small id="sPer">₱31,500 / sqm • Standard Finish</small></div>
+<div style="text-align:right"><small>DESIGN SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard • 2-Storey • 4 Bedrooms</b><br><small>Beige + Brown + White Palette</small></div>
 </div>
-<p style="margin-top:15px;font-weight:bold">PILI KA NG DESIGN - Totoong picture, instant:</p>
+<div class="detailBox" id="detailBox"></div>
+</div>
+<div class="galleryLabel" id="galleryLabel">DESIGN SAMPLES FOR THIS FINISH</div>
 <div class="gallery" id="gallery"></div>
+<div class="cta">Ready to build your home?<small>Message JB Arriola Construction for a site visit and detailed quotation • Rodriguez, Rizal</small></div>
 </div>
-<div class="hero">
-<img id="heroImg" src="">
-<div class="badge" id="badge">REAL PHOTO - MAKATOTOHANAN</div>
-</div>
-<p style="text-align:center;color:#94a3b8;font-size:13px">Walang Pollinations, walang bubuyog. Totoong picture ng bahay, instant.</p>
-</div>
+<div class="footer">© JB Arriola Construction • Design Portfolio for Client Presentation • Photos are for reference, final design will be customized to your lot</div>
 <script>
 const $=id=>document.getElementById(id);
-// REAL PHOTOS - Unsplash, totoong bahay, mabilis, walang bubuyog
 const U=(id)=>`https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
-const SAMPLES=[
- {label:'Standard - Modern Beige', pack:'Standard', img:U('photo-1600585154340-be6161a56a0c')},
- {label:'Standard - White Modern', pack:'Standard', img:U('photo-1600596542815-ffad4c1539a9')},
- {label:'Standard - Tropical', pack:'Standard', img:U('photo-1600607687939-ce8a6c25118c')},
- {label:'Elegant - Stone Modern', pack:'Elegant', img:U('photo-1600047509807-ba8f99d2cdde')},
- {label:'Elegant - Glass House', pack:'Elegant', img:U('photo-1512917774080-9991f1c4c750')},
- {label:'Luxury - Modern Villa Day', pack:'Luxury', img:U('photo-1613490493576-7fde63acd811')},
- {label:'Luxury - Modern Villa Night', pack:'Luxury', img:U('photo-1600566753086-00f18fb6b3ea')},
- {label:'Luxury - Pool House', pack:'Luxury', img:U('photo-1600585154526-990dced4db0d')},
- {label:'Interior - Living', pack:'Elegant', img:U('photo-1600210492486-724fe5c67fb0')},
- {label:'Interior - Kitchen', pack:'Luxury', img:U('photo-1600607687920-4e2a09cf159d')},
- {label:'Bare - For Reference', pack:'Bare', img:U('photo-1503387762-592deb58ef4e')},
-];
-function render(){
+const DATA={
+ Bare:{
+  title:'Bare Finish - Construction Stage',
+  price:20000,
+  detail:'<b>BARE FINISH INCLUSIONS:</b><br>• Gray concrete structure, no paint<br>• No tiles, no ceiling, no doors<br>• Exposed steel and hollow blocks<br>• Structure, roofing, and CHB walls only<br>• Client to complete finishing works<br>• Ideal for clients who prefer to finish in phases',
+  main:U('photo-1541888946425-d81bb19240f5'),
+  samples:[
+   {label:'Bare - Construction Site', img:U('photo-1541888946425-d81bb19240f5')},
+   {label:'Bare - Concrete Structure', img:U('photo-1504307651254-35680f356dfd')},
+   {label:'Bare - Structural Framework', img:U('photo-1503387762-592deb58ef4e')},
+  ]
+ },
+ Standard:{
+  title:'Standard Finish - Simple & Liveable',
+  price:31500,
+  detail:'<b>STANDARD FINISH INCLUSIONS:</b><br>• Painted walls - Beige + White<br>• Basic floor tiles, basic ceiling, standard doors<br>• Standard bathroom and kitchen<br>• Ready to move in, clean and functional<br>• No stone cladding or premium wood accents',
+  main:U('photo-1600585154340-be6161a56a0c'),
+  samples:[
+   {label:'Standard - Modern Beige House', img:U('photo-1600585154340-be6161a56a0c')},
+   {label:'Standard - White Modern House', img:U('photo-1600596542815-ffad4c1539a9')},
+   {label:'Standard - Tropical House', img:U('photo-1600607687939-ce8a6c25118c')},
+  ]
+ },
+ Elegant:{
+  title:'Elegant Finish - Stone, Wood & Glass',
+  price:40000,
+  detail:'<b>ELEGANT FINISH INCLUSIONS:</b><br>• Natural stone cladding<br>• Wood ceiling and wood accents<br>• Glass railing<br>• Cove lighting and upgraded tiles<br>• Refined design with premium character, below Luxury level',
+  main:U('photo-1600047509807-ba8f99d2cdde'),
+  samples:[
+   {label:'Elegant - Stone Residence', img:U('photo-1600047509807-ba8f99d2cdde')},
+   {label:'Elegant - Glass Residence', img:U('photo-1512917774080-9991f1c4c750')},
+   {label:'Elegant - Living Area', img:U('photo-1600210492486-724fe5c67fb0')},
+  ]
+ },
+ Luxury:{
+  title:'Luxury Finish - Premium Villa',
+  price:55000,
+  detail:'<b>LUXURY FINISH INCLUSIONS:</b><br>• Premium stone and premium wood throughout<br>• Curved balconies, glass railing, full cove LED lighting<br>• Pool, landscaped garden, high ceiling<br>• Premium kitchen and bathrooms, smart-home ready<br>• Villa-level design and materials',
+  main:U('photo-1613490493576-7fde63acd811'),
+  samples:[
+   {label:'Luxury - Modern Villa', img:U('photo-1613490493576-7fde63acd811')},
+   {label:'Luxury - Villa at Dusk', img:U('photo-1600566753086-00f18fb6b3ea')},
+   {label:'Luxury - Villa with Pool', img:U('photo-1600585154526-990dced4db0d')},
+  ]
+ }
+};
+function update(){
+ const pack=$('package').value, d=DATA[pack], area=+$('floor').value||200;
+ $('badge').textContent=pack.toUpperCase()+' FINISH';
+ $('heroImg').src=d.main;
+ $('heroTitle').textContent=d.title;
+ $('heroSub').textContent=$('lot').value+' sqm Lot • '+$('floor').value+' sqm Floor Area • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms • '+pack+' Finish';
+ $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
+ $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack+' Finish';
+ $('sDesc').textContent=pack+' • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms';
+ $('detailBox').innerHTML=d.detail;
+ $('galleryLabel').textContent='DESIGN SAMPLES - '+pack.toUpperCase()+' FINISH';
  $('gallery').innerHTML='';
- const pack=$('package').value;
- const sorted=[...SAMPLES].sort((a,b)=>(b.pack===pack)-(a.pack===pack));
- sorted.forEach((s,i)=>{
-  const div=document.createElement('div');
-  const im=document.createElement('img'); im.src=s.img; im.loading='lazy';
-  if(i===0) im.classList.add('active');
-  im.onclick=()=>{
-   document.querySelectorAll('.gallery img').forEach(e=>e.classList.remove('active'));
-   im.classList.add('active');
-   $('heroImg').src=s.img;
-   $('badge').textContent='REAL PHOTO - '+s.label.toUpperCase();
+ d.samples.forEach((s,i)=>{
+  const div=document.createElement('div'); div.className='gItem'+(i===0?' active':'');
+  const im=document.createElement('img'); im.src=s.img;
+  const p=document.createElement('p'); p.innerHTML=s.label+'<span>'+pack+' Finish</span>';
+  div.appendChild(im); div.appendChild(p);
+  div.onclick=()=>{
+   document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));
+   div.classList.add('active');
+   $('heroImg').src=s.img; $('heroTitle').textContent=s.label;
   };
-  const cap=document.createElement('p'); cap.textContent=s.label;
-  div.appendChild(im); div.appendChild(cap); $('gallery').appendChild(div);
-  if(i===0){ $('heroImg').src=s.img; $('badge').textContent='REAL PHOTO - '+s.label.toUpperCase(); }
+  $('gallery').appendChild(div);
  });
 }
-function update(){
- const rates={Bare:20000,Standard:31500,Elegant:40000,Luxury:55000};
- const area=+$('floor').value||200, pack=$('package').value;
- $('sPrice').textContent='₱'+(area*rates[pack]).toLocaleString('en-PH');
- $('sDesc').textContent=pack+' '+$('floors').value+'-Storey, '+$('beds').value+' Beds';
- render();
-}
-['lot','floor','floors','beds','package','time'].forEach(id=>$(id).addEventListener('input',update));
+['lot','floor','floors','beds','package','style'].forEach(id=>$(id).addEventListener('input',update));
 update();
 </script>
 </body>
