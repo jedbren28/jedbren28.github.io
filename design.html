@@ -3,148 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>House Design</title>
+<title>Premium House Design - Philippines</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
-h1{text-align:center}
-.wrap{max-width:1000px;margin:auto}
-.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-label{font-weight:bold;display:block;margin-top:10px}
-input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-canvas{width:100%;background:#fff;border:1px solid #ddd;border-radius:12px}
-.price{font-size:26px;font-weight:bold}
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
+input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
+#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:20px}
+.stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:140px;text-align:center}
+.stat b{font-size:22px;color:#f5e6d3}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>House Design</h1>
-<p style="text-align:center">Philippines</p>
-
+<h1>Premium House Design</h1>
+<p>Philippines | Beige + Brown + White | Drag to Rotate | Scroll to Zoom</p>
 <div class="box">
 <div class="grid">
-<div><label>House Length (m)</label><input type="number" id="length" value="10" min="4" step="0.5" oninput="draw()"></div>
-<div><label>House Width (m)</label><input type="number" id="width" value="10" min="4" step="0.5" oninput="draw()"></div>
-<div><label>Number of Floors</label><input type="number" id="floors" value="2" min="1" max="4" oninput="draw()"></div>
-<div><label>Bedrooms</label><input type="number" id="bedrooms" value="3" min="1" max="8" oninput="draw()"></div>
-<div><label>Bathrooms</label><input type="number" id="bathrooms" value="2" min="1" max="6" oninput="draw()"></div>
-<div><label>Style</label>
-<select id="style" onchange="draw()">
-<option>Modern</option><option>Minimalist</option><option>Contemporary</option><option>Classic</option>
-</select></div>
-<div><label>Package</label>
-<select id="package" onchange="draw()">
-<option value="20000">Bare</option>
-<option value="31500" selected>Standard</option>
-<option value="40000">Elegant</option>
-<option value="55000">Luxury</option>
-</select></div>
+<div><label>LOT AREA (sqm)</label><input type="number" id="lot" value="200"></div>
+<div><label>FLOOR AREA (sqm)</label><input type="number" id="floor" value="200"></div>
+<div><label>FLOORS</label><input type="number" id="floors" value="2" min="1" max="3"></div>
+<div><label>BEDROOMS</label><input type="number" id="beds" value="4" min="1" max="6"></div>
+<div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>TIME</label><select id="mode"><option>Day</option><option>Golden Hour</option><option>Night</option></select></div>
 </div>
-<p><b>Footprint Area:</b> <span id="footprint"></span> sqm</p>
-<p><b>Total Floor Area:</b> <span id="totalArea"></span> sqm</p>
-<p class="price" id="price"></p>
-<p id="summary"></p>
+<div class="stats">
+<div class="stat"><b id="sArea">200 sqm</b><br>Floor Area</div>
+<div class="stat"><b id="sPrice">₱6,300,000</b><br>Total Cost</div>
+<div class="stat"><b id="sPer">₱31,500</b><br>Per sqm</div>
+<div class="stat"><b id="sStyle">Modern</b><br>Style</div>
 </div>
-
-<div class="box"><h2>Floor Plan</h2><canvas id="plan" width="900" height="520"></canvas></div>
-<div class="box"><h2>3D View</h2><canvas id="view3d" width="900" height="520"></canvas></div>
 </div>
-
-<script>
-const saved = localStorage.getItem("selectedPackage");
-if(saved){
-  [...document.getElementById("package").options].forEach(o=>{
-    if(o.text===saved) document.getElementById("package").value=o.value;
-  });
-}
-const peso=n=>"₱"+n.toLocaleString("en-PH");
-
-function draw(){
-  const L=+lengthEl.value||0, W=+widthEl.value||0, F=+floorsEl.value||1;
-  const bed=+bedroomsEl.value||1, bath=+bathroomsEl.value||1;
-  const pack=document.getElementById("package");
-  const packName=pack.options[pack.selectedIndex].text;
-  const rate=+pack.value;
-  const footprint=L*W, total=footprint*F;
-
-  document.getElementById("footprint").textContent=footprint.toFixed(2);
-  document.getElementById("totalArea").textContent=total.toFixed(2);
-  document.getElementById("price").textContent=peso(total*rate);
-  document.getElementById("summary").textContent=
-    `${document.getElementById("style").value} | ${packName} Package | ${F} Floor(s) | ${bed} Bedroom(s) | ${bath} Bathroom(s) | ${L}m x ${W}m`;
-
-  drawPlan(L,W,bed,bath,packName);
-  draw3D(L,W,F,bed,packName);
-}
-const lengthEl=document.getElementById("length"), widthEl=document.getElementById("width"),
-floorsEl=document.getElementById("floors"), bedroomsEl=document.getElementById("bedrooms"),
-bathroomsEl=document.getElementById("bathrooms");
-
-function room(ctx,x,y,w,h,name,color){
-  ctx.fillStyle=color; ctx.fillRect(x,y,w,h);
-  ctx.strokeStyle="#222"; ctx.lineWidth=3; ctx.strokeRect(x,y,w,h);
-  ctx.fillStyle="#222"; ctx.font="bold 16px Arial"; ctx.textAlign="center";
-  ctx.fillText(name,x+w/2,y+h/2);
-}
-function drawPlan(L,W,bed,bath,pack){
-  const c=document.getElementById("plan"), x=c.getContext("2d");
-  x.clearRect(0,0,900,520);
-  const scale=Math.min(760/L,400/W), w=L*scale, h=W*scale;
-  const ox=(900-w)/2, oy=(520-h)/2;
-  const colors={Bare:"#dddddd",Standard:"#e8f0e8",Elegant:"#f3e5cf",Luxury:"#e6ddf2"};
-  const col=colors[pack];
-
-  room(x,ox,oy,w*0.55,h*0.55,"Living Area",col);
-  room(x,ox+w*0.55,oy,w*0.45,h*0.35,"Kitchen",col);
-  room(x,ox+w*0.55,oy+h*0.35,w*0.45,h*0.20,"Dining Area",col);
-
-  const bw=w/Math.max(bed,1);
-  for(let i=0;i<bed;i++) room(x,ox+i*bw,oy+h*0.55,bw,h*0.45,"Bedroom "+(i+1),col);
-
-  x.fillStyle="#222"; x.font="bold 18px Arial"; x.textAlign="center";
-  x.fillText(L+" m",ox+w/2,oy-15);
-  x.save(); x.translate(ox-20,oy+h/2); x.rotate(-Math.PI/2);
-  x.fillText(W+" m",0,0); x.restore();
-  x.font="14px Arial";
-  x.fillText(bath+" Bathroom(s) included in layout",450,500);
-}
-function draw3D(L,W,F,bed,pack){
-  const c=document.getElementById("view3d"), x=c.getContext("2d");
-  x.clearRect(0,0,900,520);
-  x.fillStyle="#dff1ff"; x.fillRect(0,0,900,360);
-  x.fillStyle="#b9d9a8"; x.fillRect(0,360,900,160);
-
-  const wall={Bare:"#9a9a9a",Standard:"#ffffff",Elegant:"#e8dcc3",Luxury:"#3a3a3a"}[pack];
-  const roof={Bare:"#777",Standard:"#555",Elegant:"#6b4a2f",Luxury:"#111"}[pack];
-  const bw=Math.min(420,L*32), bh=F*95, bx=240, by=430-bh, depth=120;
-
-  // side
-  x.fillStyle=wall; x.beginPath();
-  x.moveTo(bx+bw,by); x.lineTo(bx+bw+depth,by-55);
-  x.lineTo(bx+bw+depth,by-55+bh); x.lineTo(bx+bw,by+bh); x.closePath(); x.fill(); x.stroke();
-  // front
-  x.fillRect(bx,by,bw,bh); x.strokeRect(bx,by,bw,bh);
-  // roof
-  x.fillStyle=roof; x.beginPath();
-  x.moveTo(bx-20,by); x.lineTo(bx+bw/2,by-75); x.lineTo(bx+bw+20,by);
-  x.lineTo(bx+bw+depth+20,by-55); x.lineTo(bx+bw/2+depth,by-130);
-  x.lineTo(bx+depth-20,by-55); x.closePath(); x.fill();
-
-  // door and windows based on bedrooms
-  x.fillStyle="#5a3a22"; x.fillRect(bx+bw/2-25,by+bh-85,50,85);
-  x.fillStyle=pack==="Luxury"?"#ffe9a8":"#9fd3ff";
-  for(let f=0;f<F;f++){
-    for(let i=0;i<Math.min(bed+1,5);i++){
-      const wx=bx+25+i*((bw-70)/Math.max(bed,1));
-      if(f===0 && Math.abs(wx-(bx+bw/2))<45) continue;
-      x.fillRect(wx,by+25+f*95,42,48); x.strokeRect(wx,by+25+f*95,42,48);
-    }
-  }
-  x.fillStyle="#222"; x.font="bold 18px Arial"; x.textAlign="center";
-  x.fillText(pack+" Package - "+F+" Floor(s) - "+L+"m x "+W+"m",450,500);
-}
-draw();
+<div id="scene"></div>
+<p style="text-align:center;color:#94a3b8">Premium Render - Real Lighting, Shadows, Glass, Landscape</p>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
-<script src="system.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const container=$('scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
+const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
+camera.position.set(18,12,18);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(container.clientWidth,600);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+container.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,2,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
+const sun=new THREE.DirectionalLight(0xffffff,2.4);
+sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
+sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30;
+scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
+scene.add(new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6));
+let house=new THREE.Group(); scene.add(house);
+let landscape=new THREE.Group(); scene.add(landscape);
+function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
+function box(w,h,d,m,x,y,z,parent=house){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function build(){
+  house.clear(); landscape.clear();
+  const pack=$('package').value, floors=+$('floors').value||2, mode=$('mode').value;
+  const night=mode==='Night', golden=mode==='Golden Hour';
+  scene.background=new THREE.Color(night?0x0a1128:golden?0xf2b880:0x87ceeb);
+  sun.color.set(night?0x8899ff:golden?0xffa040:0xffffff); sun.intensity=night?0.3:golden?1.8:2.4;
+  const rates={Bare:20000,Standard:31500,Elegant:40000,Luxury:55000};
+  const area=+$('floor').value||200, price=area*rates[pack];
+  $('sArea').textContent=area+' sqm';
+  $('sPrice').textContent='₱'+price.toLocaleString('en-PH');
+  $('sPer').textContent='₱'+rates[pack].toLocaleString('en-PH');
+  $('sStyle').textContent=pack==='Luxury'?'Modern Luxury':pack==='Elegant'?'Modern Elegant':'Modern Minimalist';
+  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
+  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
+  const accentC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
+  const glassC=new THREE.MeshPhysicalMaterial({color:night?0xffe9a8:0xaadfff,roughness:0.05,metalness:0.2,transparent:true,opacity:0.85,emissive:night?0xffc966:0x000000,emissiveIntensity:night?1.5:0});
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,70),std(0x5a8a4a,1)); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; landscape.add(ground);
+  const drive=new THREE.Mesh(new THREE.PlaneGeometry(5,18),std(0x44403c,0.95)); drive.rotation.x=-Math.PI/2; drive.position.set(4,0.02,12); drive.receiveShadow=true; landscape.add(drive);
+  if(pack==='Elegant'||pack==='Luxury'){
+    const pool=new THREE.Mesh(new THREE.BoxGeometry(6,0.3,4),std(0x1e90ff,0.1)); pool.position.set(-9,0.15,6); landscape.add(pool);
+  }
+  const H=floors*3.4;
+  box(11,H,9,std(wallC,0.9),0,H/2,0);
+  box(5,H+0.8,6,std(accentC,0.7),-5.5,(H+0.8)/2,1);
+  box(4,2.8,4,std(darkBrown,0.6),5,1.4,4.5);
+  box(12,0.35,10,std(darkBrown,0.5),0,H+0.2,0);
+  const glassWall=new THREE.Mesh(new THREE.PlaneGeometry(7,H-0.8),glassC); glassWall.position.set(1.5,H/2,4.55); house.add(glassWall);
+  for(let i=0;i<10;i++){ box(0.15,H-1,0.1,std(brown,0.7),-4.5+i*0.4,H/2,4.6); }
+  box(1.6,2.6,0.2,std(darkBrown,0.6),-2,1.3,4.6);
+  if(floors>=2){ box(7,0.18,1.4,std(white),1.5,3.6,5.1); box(7,1,0.08,std(darkBrown,0.3),1.5,4.15,5.8); }
+  const pins={Bare:0,Standard:6,Elegant:10,Luxury:14}[pack];
+  for(let i=0;i<pins;i++){
+    const x=-5+i*(10/Math.max(pins-1,1));
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.14,10,10),new THREE.MeshBasicMaterial({color:0xffe9a8}));
+    bulb.position.set(x,H-0.4,4.7); house.add(bulb);
+    if(night||golden){ const p=new THREE.PointLight(0xffd977,6,9); p.position.set(x,H-0.4,5.2); house.add(p); }
+  }
+  for(let [tx,tz,s] of [[-10,-7,1.4],[10,-7,1.2],[-11,3,1],[11,5,1.1]]){
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,2.5*s,8),std(brown)); trunk.position.set(tx,1.25*s,tz); trunk.castShadow=true; landscape.add(trunk);
+    const leaf=new THREE.Mesh(new THREE.SphereGeometry(2*s,14,14),std(0x2d6a2d,1)); leaf.position.set(tx,3.8*s,tz); leaf.castShadow=true; landscape.add(leaf);
+  }
+  const car=new THREE.Group(); car.position.set(4,0.6,12);
+  const carBody=new THREE.Mesh(new THREE.BoxGeometry(2,0.7,4.2),std(white,0.2)); carBody.castShadow=true; car.add(carBody);
+  const carTop=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.6,2.2),std(beige,0.2)); carTop.position.y=0.65; carTop.castShadow=true; car.add(carTop);
+  landscape.add(car);
+}
+['package','floors','beds','mode','lot','floor'].forEach(id=>$(id).addEventListener('input',build));
+build();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+</script>
 </body>
 </html>
