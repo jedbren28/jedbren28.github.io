@@ -3,119 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium House Design - Philippines</title>
+<title>AI Generate - Realistic Render - FREE</title>
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
 .wrap{max-width:1200px;margin:auto;padding:20px}
 .box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
 label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
 input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
-#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
-.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:20px}
-.stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:140px;text-align:center}
-.stat b{font-size:22px;color:#f5e6d3}
+button{width:100%;padding:18px;border:0;border-radius:12px;background:#f5e6d3;color:#111;font-size:18px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:disabled{background:#475569;color:#94a3b8}
+.hero{width:100%;border-radius:16px;overflow:hidden;position:relative;min-height:480px;background:#000;display:flex;align-items:center;justify-content:center}
+.hero img{width:100%;display:block}
+.badge{position:absolute;top:15px;left:15px;background:rgba(0,0,0,.7);padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.loading{position:absolute;color:#fff;background:rgba(0,0,0,.7);padding:20px 30px;border-radius:12px;text-align:center;display:none}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
+.stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:130px;text-align:center}
+.stat b{font-size:20px;color:#f5e6d3}
+.promptBox{background:#0f172a;padding:15px;border-radius:12px;margin-top:15px;font-size:12px;color:#cbd5e1;white-space:pre-wrap;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Premium House Design</h1>
-<p>Philippines | Beige + Brown + White | Drag to Rotate | Scroll to Zoom</p>
+<h1>AI Generate Design - Makatotohanan</h1>
+<p>Philippines | Type mo details, AI gagawa ng bagong design - Libre, Realistic Render, Hindi Pang-Bata</p>
 <div class="box">
 <div class="grid">
 <div><label>LOT AREA (sqm)</label><input type="number" id="lot" value="200"></div>
 <div><label>FLOOR AREA (sqm)</label><input type="number" id="floor" value="200"></div>
 <div><label>FLOORS</label><input type="number" id="floors" value="2" min="1" max="3"></div>
 <div><label>BEDROOMS</label><input type="number" id="beds" value="4" min="1" max="6"></div>
+<div><label>BATHROOMS</label><input type="number" id="baths" value="3" min="1" max="5"></div>
+<div><label>STYLE</label><select id="style"><option>Modern Minimalist</option><option>Contemporary</option><option>Tropical Modern</option><option>Mediterranean</option></select></div>
 <div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
-<div><label>TIME</label><select id="mode"><option>Day</option><option>Golden Hour</option><option>Night</option></select></div>
+<div><label>TIME</label><select id="time"><option>Day</option><option>Night</option></select></div>
 </div>
+<button id="genBtn">✨ AI GENERATE - Bagong Design Based Sa Details Mo - LIBRE</button>
 <div class="stats">
-<div class="stat"><b id="sArea">200 sqm</b><br>Floor Area</div>
-<div class="stat"><b id="sPrice">₱6,300,000</b><br>Total Cost</div>
-<div class="stat"><b id="sPer">₱31,500</b><br>Per sqm</div>
-<div class="stat"><b id="sStyle">Modern</b><br>Style</div>
+<div class="stat"><b id="sPrice">₱6,300,000</b><br>Total</div>
+<div class="stat"><b id="sDesc">Standard 2-Storey</b><br>Auto Design</div>
+<div class="stat"><b id="sStatus">Ready</b><br>AI Status</div>
 </div>
+<div class="promptBox" id="promptBox">AI Prompt will appear here...</div>
 </div>
-<div id="scene"></div>
-<p style="text-align:center;color:#94a3b8">Premium Render - Real Lighting, Shadows, Glass, Landscape</p>
+<div class="hero">
+<img id="heroImg" src="house-standard.jpg">
+<div class="badge" id="badge">AI GENERATED - REALISTIC RENDER</div>
+<div class="loading" id="loading">AI Generating...<br>20-30 seconds, wait lang pre...<br>Makatotohanang render ginagawa...</div>
 </div>
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+<p style="text-align:center;color:#94a3b8;font-size:13px">Bawat input, ibang prompt, ibang bahay. Hindi pare-pareho. Hindi Roblox. Photorealistic lang.</p>
+</div>
+<script>
 const $=id=>document.getElementById(id);
-const container=$('scene');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
-const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
-camera.position.set(18,12,18);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,600);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
-container.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,2,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
-sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
-sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30;
-scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
-scene.add(new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6));
-let house=new THREE.Group(); scene.add(house);
-let landscape=new THREE.Group(); scene.add(landscape);
-function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
-function box(w,h,d,m,x,y,z,parent=house){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
-function build(){
-  house.clear(); landscape.clear();
-  const pack=$('package').value, floors=+$('floors').value||2, mode=$('mode').value;
-  const night=mode==='Night', golden=mode==='Golden Hour';
-  scene.background=new THREE.Color(night?0x0a1128:golden?0xf2b880:0x87ceeb);
-  sun.color.set(night?0x8899ff:golden?0xffa040:0xffffff); sun.intensity=night?0.3:golden?1.8:2.4;
-  const rates={Bare:20000,Standard:31500,Elegant:40000,Luxury:55000};
-  const area=+$('floor').value||200, price=area*rates[pack];
-  $('sArea').textContent=area+' sqm';
-  $('sPrice').textContent='₱'+price.toLocaleString('en-PH');
-  $('sPer').textContent='₱'+rates[pack].toLocaleString('en-PH');
-  $('sStyle').textContent=pack==='Luxury'?'Modern Luxury':pack==='Elegant'?'Modern Elegant':'Modern Minimalist';
-  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
-  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
-  const accentC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
-  const glassC=new THREE.MeshPhysicalMaterial({color:night?0xffe9a8:0xaadfff,roughness:0.05,metalness:0.2,transparent:true,opacity:0.85,emissive:night?0xffc966:0x000000,emissiveIntensity:night?1.5:0});
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,70),std(0x5a8a4a,1)); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; landscape.add(ground);
-  const drive=new THREE.Mesh(new THREE.PlaneGeometry(5,18),std(0x44403c,0.95)); drive.rotation.x=-Math.PI/2; drive.position.set(4,0.02,12); drive.receiveShadow=true; landscape.add(drive);
-  if(pack==='Elegant'||pack==='Luxury'){
-    const pool=new THREE.Mesh(new THREE.BoxGeometry(6,0.3,4),std(0x1e90ff,0.1)); pool.position.set(-9,0.15,6); landscape.add(pool);
-  }
-  const H=floors*3.4;
-  box(11,H,9,std(wallC,0.9),0,H/2,0);
-  box(5,H+0.8,6,std(accentC,0.7),-5.5,(H+0.8)/2,1);
-  box(4,2.8,4,std(darkBrown,0.6),5,1.4,4.5);
-  box(12,0.35,10,std(darkBrown,0.5),0,H+0.2,0);
-  const glassWall=new THREE.Mesh(new THREE.PlaneGeometry(7,H-0.8),glassC); glassWall.position.set(1.5,H/2,4.55); house.add(glassWall);
-  for(let i=0;i<10;i++){ box(0.15,H-1,0.1,std(brown,0.7),-4.5+i*0.4,H/2,4.6); }
-  box(1.6,2.6,0.2,std(darkBrown,0.6),-2,1.3,4.6);
-  if(floors>=2){ box(7,0.18,1.4,std(white),1.5,3.6,5.1); box(7,1,0.08,std(darkBrown,0.3),1.5,4.15,5.8); }
-  const pins={Bare:0,Standard:6,Elegant:10,Luxury:14}[pack];
-  for(let i=0;i<pins;i++){
-    const x=-5+i*(10/Math.max(pins-1,1));
-    const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.14,10,10),new THREE.MeshBasicMaterial({color:0xffe9a8}));
-    bulb.position.set(x,H-0.4,4.7); house.add(bulb);
-    if(night||golden){ const p=new THREE.PointLight(0xffd977,6,9); p.position.set(x,H-0.4,5.2); house.add(p); }
-  }
-  for(let [tx,tz,s] of [[-10,-7,1.4],[10,-7,1.2],[-11,3,1],[11,5,1.1]]){
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,2.5*s,8),std(brown)); trunk.position.set(tx,1.25*s,tz); trunk.castShadow=true; landscape.add(trunk);
-    const leaf=new THREE.Mesh(new THREE.SphereGeometry(2*s,14,14),std(0x2d6a2d,1)); leaf.position.set(tx,3.8*s,tz); leaf.castShadow=true; landscape.add(leaf);
-  }
-  const car=new THREE.Group(); car.position.set(4,0.6,12);
-  const carBody=new THREE.Mesh(new THREE.BoxGeometry(2,0.7,4.2),std(white,0.2)); carBody.castShadow=true; car.add(carBody);
-  const carTop=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.6,2.2),std(beige,0.2)); carTop.position.y=0.65; carTop.castShadow=true; car.add(carTop);
-  landscape.add(car);
+function buildPrompt(){
+ const lot=$('lot').value, floor=$('floor').value, floors=$('floors').value, beds=$('beds').value, baths=$('baths').value, style=$('style').value, pack=$('package').value, time=$('time').value;
+ const mats={
+  Bare:'unfinished gray concrete house, exposed concrete, construction stage, scaffolding, realistic construction site in Philippines',
+  Standard:'beige stucco walls, brown wood slat accent, white trim, simple rectangular balcony, black metal railing, realistic materials',
+  Elegant:'beige stone cladding, brown wood ceiling, glass railing, curved balcony, realistic stone texture',
+  Luxury:'beige stone cladding, curved balconies, warm cove LED lights, glass railing, brown wood ceiling, premium stone and wood, luxurious'
+ }[pack];
+ const timeDesc=time==='Night'?'at dusk night, warm cove lights glowing, house lights on, realistic evening photography':'in bright daylight, clear blue sky, natural sunlight, realistic daytime photography';
+ // PAMPATOTOO - dito tayo magkaiba sa Roblox
+ return `Photorealistic architectural photography, ultra realistic, V-Ray Lumion render quality, real photo, ${floors}-storey ${style} house in Philippines, Lot ${lot} sqm, Floor Area ${floor} sqm, ${beds} bedrooms, ${baths} bathrooms, ${pack} package, ${mats}, tropical plants, real trees, concrete driveway, ${timeDesc}, eye-level front view, sharp details, real glass reflection, real stone texture, real wood texture, professional architect render, NOT cartoon, NOT 3D box, NOT Roblox, NOT Lego, NOT low poly, NOT game, NOT illustration`;
 }
-['package','floors','beds','mode','lot','floor'].forEach(id=>$(id).addEventListener('input',build));
-build();
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+function updatePrice(){
+ const rates={Bare:20000,Standard:31500,Elegant:40000,Luxury:55000};
+ const area=+$('floor').value||200, pack=$('package').value;
+ $('sPrice').textContent='₱'+(area*rates[pack]).toLocaleString('en-PH');
+ $('sDesc').textContent=pack+' '+$('floors').value+'-Storey, '+$('beds').value+' Beds';
+ $('promptBox').textContent='AI PROMPT NA GAGAMITIN:\n'+buildPrompt();
+}
+$('genBtn').onclick=()=>{
+ const btn=$('genBtn');
+ btn.disabled=true; btn.textContent='AI Generating... Wait lang...';
+ $('sStatus').textContent='Generating...';
+ $('loading').style.display='block';
+ $('promptBox').textContent='AI PROMPT:\n'+buildPrompt()+'\n\nStatus: AI is generating new design based on your details...';
+ const prompt=buildPrompt();
+ const seed=Math.floor(Math.random()*999999);
+ // LIBRE AI - Pollinations, walang key, walang bayad
+ const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1200&height=800&seed='+seed+'&nologo=true&model=flux';
+ const img=$('heroImg');
+ img.onload=()=>{ $('loading').style.display='none'; btn.disabled=false; btn.textContent='✨ AI GENERATE ULIT - Ibang Design Naman'; $('sStatus').textContent='Done - Bagong Design!'; $('badge').textContent='AI GENERATED LIVE - '+$('package').value.toUpperCase()+' - '+$('floors').value+' STOREY - MAKATOTOHANAN'; };
+ img.onerror=()=>{ $('loading').style.display='none'; btn.disabled=false; $('sStatus').textContent='Try ulit - Free AI busy'; alert('Free AI busy, pindot mo ulit Generate pre.'); };
+ img.src=url;
+};
+['lot','floor','floors','beds','baths','style','package','time'].forEach(id=>$(id).addEventListener('input',updatePrice));
+updatePrice();
 </script>
 </body>
 </html>
