@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior 3D - Philippines</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
+.wrap{max-width:900px;margin:auto}
+.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
+canvas{width:100%;border:1px solid #ddd;border-radius:12px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+label{font-weight:bold;display:block;margin-top:10px}
+input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Interior 3D View</h1>
+<p>Philippines</p>
+
+<div class="box">
+<div class="grid">
+<div><label>Room</label>
+<select id="room" onchange="draw()">
+<option>Living Area</option><option>Bedroom</option><option>Kitchen</option><option>Bathroom</option>
+</select></div>
+<div><label>Room Length (m)</label><input type="number" id="length" value="4" step="0.5" oninput="draw()"></div>
+<div><label>Room Width (m)</label><input type="number" id="width" value="4" step="0.5" oninput="draw()"></div>
+<div><label>Package</label>
+<select id="package" onchange="draw()">
+<option value="20000">Bare</option>
+<option value="31500" selected>Standard</option>
+<option value="40000">Elegant</option>
+<option value="55000">Luxury</option>
+</select></div>
+</div>
+<p id="summary"></p>
+</div>
+
+<div class="box"><canvas id="view" width="900" height="540"></canvas></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const saved=localStorage.getItem("selectedPackage");
+if(saved)[...$("package").options].forEach(o=>{if(o.text===saved)$("package").value=o.value});
+
+function draw(){
+  const room=$("room").value, L=+$("length").value||4, W=+$("width").value||4;
+  const pack=$("package").options[$("package").selectedIndex].text;
+  $("summary").innerHTML=`<b>${room}</b> | ${pack} Package | ${L}m x ${W}m = ${(L*W).toFixed(2)} sqm`;
+
+  const c=$("view"),x=c.getContext("2d");
+  x.clearRect(0,0,900,540);
+
+  const wall={Bare:"#a8a8a8",Standard:"#ffffff",Elegant:"#f3e5cf",Luxury:"#4a4038"}[pack];
+  const floor={Bare:"#8a8a8a",Standard:"#d8c3a5",Elegant:"#b98a5a",Luxury:"#6b4a2f"}[pack];
+  const accent={Bare:"#888",Standard:"#7aa17a",Elegant:"#c9a86a",Luxury:"#d4af37"}[pack];
+
+  // Back wall
+  x.fillStyle=wall;x.fillRect(220,90,460,300);x.strokeRect(220,90,460,300);
+  // Left and right walls
+  x.beginPath();x.moveTo(60,30);x.lineTo(220,90);x.lineTo(220,390);x.lineTo(60,500);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(840,30);x.lineTo(680,90);x.lineTo(680,390);x.lineTo(840,500);x.closePath();x.fill();x.stroke();
+  // Ceiling
+  x.fillStyle=pack==="Bare"?"#999":"#ffffff";
+  x.beginPath();x.moveTo(60,30);x.lineTo(840,30);x.lineTo(680,90);x.lineTo(220,90);x.closePath();x.fill();x.stroke();
+  // Floor
+  x.fillStyle=floor;
+  x.beginPath();x.moveTo(60,500);x.lineTo(220,390);x.lineTo(680,390);x.lineTo(840,500);x.closePath();x.fill();x.stroke();
+
+  // Window with light
+  x.fillStyle=pack==="Bare"?"#9fb6c4":"#bfe3ff";
+  x.fillRect(520,130,110,130);x.strokeRect(520,130,110,130);
+  x.beginPath();x.moveTo(575,130);x.lineTo(575,260);x.stroke();
+
+  // Pin lights, based on package
+  if(pack!=="Bare"){
+    const pins={Standard:2,Elegant:4,Luxury:6}[pack];
+    for(let i=0;i<pins;i++){
+      const px=260+i*(380/Math.max(pins-1,1));
+      x.fillStyle="#ffe9a8";x.beginPath();x.arc(px,65,7,0,Math.PI*2);x.fill();x.stroke();
+    }
+  }
+
+  x.textAlign="center";x.fillStyle=pack==="Luxury"?"#fff":"#222";
+
+  if(pack==="Bare"){
+    x.font="bold 22px Arial";
+    x.fillText("Bare Finish",450,240);
+    x.font="16px Arial";
+    x.fillText("No paint, no tiles, no cabinets, no furniture included.",450,270);
+  }
+  else if(room==="Living Area"){
+    x.fillStyle=accent;x.fillRect(300,320,300,55);x.strokeRect(300,320,300,55); // sofa
+    x.fillRect(285,295,330,35);x.strokeRect(285,295,330,35);
+    x.fillStyle="#222";x.fillRect(360,150,180,95); // TV
+    x.fillStyle="#9fd3ff";x.fillRect(368,158,164,79);
+    x.fillStyle=pack==="Luxury"?"#fff":"#222";x.font="bold 17px Arial";
+    x.fillText(pack+" Living Area",450,455);
+  }
+  else if(room==="Bedroom"){
+    x.fillStyle="#ffffff";x.fillRect(290,315,320,70);x.strokeRect(290,315,320,70); // bed
+    x.fillStyle=accent;x.fillRect(290,315,320,28);x.strokeRect(290,315,320,28);
+    x.fillStyle="#fff";x.fillRect(310,325,70,25);x.strokeRect(310,325,70,25);
+    x.fillRect(400,325,70,25);x.strokeRect(400,325,70,25);
+    x.fillStyle=pack==="Luxury"?"#fff":"#222";x.font="bold 17px Arial";
+    x.fillText(pack+" Bedroom",450,455);
+  }
+  else if(room==="Kitchen"){
+    x.fillStyle=accent;x.fillRect(250,300,400,75);x.strokeRect(250,300,400,75); // counter
+    x.fillStyle="#ddd";x.fillRect(250,285,400,18);x.strokeRect(250,285,400,18);
+    x.fillStyle="#222";x.fillRect(520,255,70,30); // stove
+    x.fillStyle=pack==="Luxury"?"#fff":"#222";x.font="bold 17px Arial";
+    x.fillText(pack+" Kitchen",450,455);
+  }
+  else{
+    x.fillStyle="#fff";x.fillRect(330,320,90,55);x.strokeRect(330,320,90,55); // toilet area
+    x.fillRect(470,300,170,75);x.strokeRect(470,300,170,75); // tub / shower
+    x.fillStyle="#bfe3ff";x.fillRect(480,310,150,55);
+    x.fillStyle=pack==="Luxury"?"#fff":"#222";x.font="bold 17px Arial";
+    x.fillText(pack+" Bathroom",450,455);
+  }
+
+  x.fillStyle="#222";x.font="bold 18px Arial";
+  x.fillText(room+" | "+pack+" Package | "+L+"m x "+W+"m",450,520);
+}
+draw();
+</script>
+</body>
+</html>
