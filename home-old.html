@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JB Arriola - Portfolio</title>
+<style>.skill {
+    transition: 0.3s;
+    cursor: pointer;
+  }
+  .skill:hover {
+    transform: translateY(-6px) scale(1.05);
+    background: #1d4ed8 !important;
+    border-color: #60a5fa !important;
+    box-shadow: 0 15px 35px rgba(59,130,246,0.6);
+  }
+  .avatar:hover {
+    transform: scale(1.08);
+    transition: 0.3s;
+  }
+  .btn:hover, .btn2:hover {
+    transform: scale(1.05);
+  }
+    * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #050810; color: white; margin: 0; }
+  .header { text-align: center; padding: 50px 20px 40px; background: linear-gradient(rgba(5,8,16,0.55), rgba(5,8,16,0.85)), url('cover.jpg.png'); background-size: cover; background-position: center; }
+  .avatar { width: 140px; height: 140px; border-radius: 50%; border: 4px solid #60a5fa; overflow: hidden; margin: 0 auto 15px; box-shadow: 0 0 35px rgba(59,130,246,0.9); background: #0f172a; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .header h1 { font-size: 42px; margin: 0; line-height: 1.1; text-shadow: 0 2px 10px black; }
+  .header h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header p { color: #e2e8f0; text-shadow: 0 1px 5px black; }
+  .badge { background: #052e16; border: 1px solid #22c55e; color: #86efac; padding: 7px 14px; border-radius: 20px; font-size: 13px; display: inline-block; margin-top: 10px; }
+  .stats { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+  .stat { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.25); padding: 12px 20px; border-radius: 12px; }
+  .stat b { font-size: 20px; display: block; }
+  .stat small { color: #cbd5e1; }
+  .wrap { max-width: 850px; margin: 0 auto; padding: 0 15px 40px; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 25px; margin-top: 20px; }
+  .card h2 { margin: 0 0 5px; font-size: 24px; }
+  .card p { color: #94a3b8; margin: 0 0 15px; }
+  h3 { color: #60a5fa; font-size: 13px; letter-spacing: 1px; margin: 22px 0 10px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 12px; flex: 1; min-width: 150px; }
+  .skill b { display: block; }
+  .skill small { color: #cbd5e1; font-size: 12px; }
+  .bar { height: 6px; background: #334155; border-radius: 10px; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg,#3b82f6,#a855f7); border-radius: 10px; }
+  .service { background: #111c33; border-left: 4px solid #3b82f6; padding: 13px; border-radius: 10px; margin: 10px 0; font-weight: 600; }
+  .btn { background: linear-gradient(90deg,#2563eb,#7c3aed); color: white; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; }
+  .btn2 { background: white; color: black; padding: 13px 28px; border-radius: 25px; text-decoration: none; display: inline-block; font-weight: bold; margin-left: 10px; }
+  .center { text-align: center; }
+  .contact { color: #94a3b8; line-height: 1.7; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="header" style="position:relative;">
+  <img src="logo.png" style="position:absolute; top:20px; left:20px; width:130px; height:130px; object-fit:cover; border-radius:50%; border:4px solid #60a5fa; box-shadow:0 0 25px rgba(59,130,246,0.9);">
+  <img src="archventure.png" style="position:absolute; top:20px; right:20px; width:130px; height:130px; object-fit:cover; border-radius:50%; border:4px solid #60a5fa; box-shadow:0 0 25px rgba(59,130,246,0.9);">
+<div class="avatar" style="width:175px; height:175px; margin:0 auto; border-radius:50%; overflow:hidden; border:5px solid #60a5fa; box-shadow:0 0 35px rgba(59,130,246,1);"><img src="profile.jpg.jpg" alt="JB Arriola" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
+  <h1>JB ARRIOLA<br><span>App Developer & Architecture</span></h1>
+  <p>BS Architecture • From Antipolo City, Rizal • Business Talk</p>
+  <div class="badge">• AVAILABLE FOR WORK</div>
+  <div class="stats">
+    <div class="stat"><b>10+</b><small>Skills</small></div>
+    <div class="stat"><b>3</b><small>Categories</small></div>
+    <div class="stat"><b>100%</b><small>Committed</small></div>
+  </div>
+</div>
+    <!-- APP DEVELOPER JB - TOOLS MENU - PHILIPPINES -->
+<div style="max-width:1000px;margin:20px auto;padding:0 20px">
+  <h2 style="text-align:center;color:#fff">Design and Estimate Tools</h2>
+  <p style="text-align:center;color:#e2e8f0">Philippines | One input, connected to all pages</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px">
+    <a href="calculator.html" style="background:#60a5fa;color:#052e16;padding:20px;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold">House Cost Calculator<br><small>Estimate your house cost</small></a>
+    <a href="compare.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">1. Compare Packages<br><small>Bare | Standard | Elegant | Luxury</small></a>
+    <a href="design.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">2. House Design<br><small>Plan + 3D by Package</small></a>
+    <a href="site-design.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">3. Site Design<br><small>Upload Site Photo + Lot Shape</small></a>
+    <a href="building-code.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">4. Building Code Checker<br><small>Auto-correct with notes</small></a>
+    <a href="rotatable-3d.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">5. Rotatable 3D<br><small>Drag to rotate</small></a>
+    <a href="day-night.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">6. Day / Night View<br><small>See pin lights at night</small></a>
+    <a href="interior-3d.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">7. Interior 3D<br><small>Living | Bedroom | Kitchen | Bathroom</small></a>
+    <a href="fence.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">8. Perimeter Fence<br><small>Regular or Irregular Lot</small></a>
+    <a href="boq.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">Bill of Quantities<br><small>Materials and labor breakdown</small></a>
+    <a href="detailed.html" style="background:rgba(0,0,0,0.55);color:#fff;padding:20px;border-radius:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,0.25)">Detailed Estimate<br><small>Full cost breakdown</small></a>
+    <a href="revision.html" style="background:#60a5fa;color:#052e16;padding:20px;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold">Request Revision<br><small>Unlimited Revisions</small></a>
+  </div>
+</div>
+<div class="wrap">
+  <div class="card">
+    <h2>⚡ My Skills</h2>
+    <p>Coding, Design and Build, Business</p>
+    <h3>🏛️ ARCHITECTURE & DESIGN</h3>
+    <div class="grid">
+      <div class="skill"><b>📐 AutoCAD</b><small>Drawing / Floor Plan</small><div class="bar"><i style="width:90%"></i></div></div>
+      <div class="skill"><b>🏠 SketchUp</b><small>3D Modeling</small><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><b>✨ Lumion</b><small>Rendering</small><div class="bar"><i style="width:80%"></i></div></div>
+    </div>
+    <h3>🎬 VIDEO & PHOTO EDIT</h3>
+    <div class="grid">
+      <div class="skill"><b>📱 CapCut</b><small>Reels / TikTok Edit</small><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="skill"><b>🎞️ Filmora</b><small>Video Edit</small><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><b>🎨 Canva</b><small>Photo Edit / Poster</small><div class="bar"><i style="width:90%"></i></div></div>
+    </div>
+    <h3>💻 APP DEV & OFFICE</h3>
+    <div class="grid">
+      <div class="skill"><b>💻 HTML / CSS / JS</b><small>App Dev</small><div class="bar"><i style="width:70%"></i></div></div>
+      <div class="skill"><b>📊 PowerPoint</b><small>Presentation</small><div class="bar"><i style="width:90%"></i></div></div>
+      <div class="skill"><b>📝 Word</b><small>Documents</small><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="skill"><b>📈 Excel</b><small>Computation</small><div class="bar"><i style="width:88%"></i></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🔥 What I Can Do For You</h2>
+    <div class="service">👨‍💼 Business Idea & Solution</div>
+    <div class="service">🏠 House Design Drawings to Reality & Cost Estimate</div>
+    <div class="service">🌐 Building Websites</div>
+    <div class="service">📱 App Development - Learning & Building</div>
+    <div class="service">🎯 Future Goal: Build House Cost Calculator Apps</div>
+    <div class="center" style="margin-top:25px;">
+      <p class="contact">Messenger: Jed28<br>GitHub: github.com/jedbren28<br>Email: brenjed28@gmail.com</p>
+      <a class="btn" href="https://github.com/jedbren28">Visit My GitHub</a>
+      <a class="btn2" href="https://facebook.com/jed28">Message Me</a>
+    </div>
+  </div>
+</div> <div class="card center">
+    <h2>✔ My Works / Portfolio</h2>
+    <p>Check my projects and designs. AutoCAD, SketchUp, Lumion renders and more.</p>
+    <a class="btn" href="Portfolio.pdf" target="_blank">📄 View My Portfolio PDF</a>
+    <a class="btn" href="calculator.html" target="_blank"> 🏠 Try My House Cost Calculator</a>
+  </div>
+</body>
+</html>
