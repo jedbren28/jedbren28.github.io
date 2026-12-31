@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Site Design - Philippines</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
+input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
+#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
+.note{font-size:13px;color:#94a3b8;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Premium Site Design</h1>
+<p>Philippines | Your Lot + Your House | Drag to Rotate</p>
+
+<div class="box">
+<div class="grid">
+<div><label>LOT SHAPE</label>
+<select id="shape"><option>Perfect Square</option><option selected>Irregular</option></select></div>
+<div><label>FRONT (m)</label><input type="number" id="front" value="12"></div>
+<div><label>BACK (m)</label><input type="number" id="back" value="9"></div>
+<div><label>LEFT (m)</label><input type="number" id="left" value="18"></div>
+<div><label>RIGHT (m)</label><input type="number" id="right" value="15"></div>
+<div><label>PACKAGE</label>
+<select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>TIME</label>
+<select id="mode"><option>Day</option><option>Golden Hour</option><option>Night</option></select></div>
+</div>
+<p class="note">Front = road side. House is automatically placed with 2m setback on all sides. Fence follows your exact lot shape.</p>
+<p><b id="info"></b></p>
+</div>
+
+<div id="scene"></div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const container=$('scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
+const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
+camera.position.set(22,16,22);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(container.clientWidth,600);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+container.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,1,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
+const sun=new THREE.DirectionalLight(0xffffff,2.4);
+sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
+sun.shadow.camera.left=-35; sun.shadow.camera.right=35; sun.shadow.camera.top=35; sun.shadow.camera.bottom=-35;
+scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5)); scene.add(new THREE.HemisphereLight(0xbfd9ff,0x3a5a2a,0.6));
+let group=new THREE.Group(); scene.add(group);
+function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
+function box(w,h,d,m,x,y,z,parent=group){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+
+function build(){
+  group.clear();
+  const f=+$('front').value||12,b=+$('back').value||9,l=+$('left').value||18,r=+$('right').value||15;
+  const pack=$('package').value, mode=$('mode').value, night=mode==='Night', golden=mode==='Golden Hour';
+  scene.background=new THREE.Color(night?0x0a1128:golden?0xffb76b:0x87ceeb);
+  sun.color.set(night?0x8899ff:golden?0xffa040:0xffffff); sun.intensity=night?0.3:golden?1.8:2.4;
+  const per=f+b+l+r, area=((f+b)/2)*((l+r)/2);
+  $('info').textContent=`Lot: ${per.toFixed(1)}m perimeter | ~${area.toFixed(0)} sqm | Front ${f}m | Setback 2m all sides`;
+
+  // LOT SHAPE - irregular polygon
+  const pts=[new THREE.Vector2(-b/2,-l/2),new THREE.Vector2(b/2,-l/2),new THREE.Vector2(f/2,r/2),new THREE.Vector2(-f/2,r/2)];
+  const shape=new THREE.Shape(pts);
+  const lotGeo=new THREE.ExtrudeGeometry(shape,{depth:0.2,bevelEnabled:false});
+  const lot=new THREE.Mesh(lotGeo,std(0x6a9a5a,1)); lot.rotation.x=-Math.PI/2; lot.position.y=0; lot.receiveShadow=true; group.add(lot);
+  // Road in front
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(50,4),std(0x222222,0.95)); road.rotation.x=-Math.PI/2; road.position.set(0,0.05,r/2+4); road.receiveShadow=true; group.add(road);
+  // Road line
+  const line=new THREE.Mesh(new THREE.PlaneGeometry(50,0.2),std(0xffffff,0.5)); line.rotation.x=-Math.PI/2; line.position.set(0,0.07,r/2+4); group.add(line);
+
+  // FENCE follows lot
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i], c=pts[(i+1)%pts.length];
+    const len=Math.hypot(c.x-a.x,c.y-a.y);
+    const n=Math.floor(len/1.5);
+    for(let j=0;j<=n;j++){
+      const x=a.x+(c.x-a.x)*j/n, z=a.y+(c.y-a.y)*j/n;
+      box(0.12,1.3,0.12,std(0x111111),x,0.65,z);
+    }
+    const midX=(a.x+c.x)/2, midZ=(a.y+c.y)/2;
+    const fenceBar=box(len,0.12,0.12,std(0x111111),midX,1.3,midZ);
+    fenceBar.rotation.y=-Math.atan2(c.y-a.y,c.x-a.x);
+  }
+  // Gate
+  box(3,1.2,0.15,std(0xd4af37),0,0.6,r/2);
+
+  // HOUSE - placed with setback
+  const wallC={Bare:0x9a9a9a,Standard:0xf2ede3,Elegant:0xe6d5b8,Luxury:0x2e2a26}[pack];
+  const accentC={Bare:0x666666,Standard:0x8a9a8a,Elegant:0xb08d57,Luxury:0xd4af37}[pack];
+  const glassC=new THREE.MeshPhysicalMaterial({color:night?0xffe9a8:0xaadfff,roughness:0.05,metalness:0.2,transparent:true,opacity:0.85,emissive:night?0xffc966:0x000000,emissiveIntensity:night?1.5:0});
+  const hw=Math.min(f,b)-4, hd=Math.min(l,r)-6;
+  box(hw,6.8,hd,std(wallC,0.9),0,3.4,0);
+  box(hw*0.4,7.6,hd*0.6,std(accentC,0.7),-hw/2+hw*0.2,3.8,0.5);
+  box(hw+0.6,0.35,hd+0.6,std(0x222222,0.5),0,7,0);
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(hw*0.55,5),glassC); glass.position.set(hw*0.15,3.4,hd/2+0.06); group.add(glass);
+  box(1.6,2.6,0.2,std(0x3a2a1a),-hw*0.25,1.3,hd/2+0.05);
+  box(3,2.4,0.15,std(0xdddddd),hw*0.25,1.2,hd/2+0.05);
+  // Trees around lot
+  for(let [tx,tz,s] of [[-f/2-2,-l/2-2,1.3],[f/2+2,-l/2+2,1.1],[-f/2-2,r/2-1,1],[f/2+2,r/2-1,1.2]]){
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22*s,0.3*s,2.5*s,8),std(0x5a3a22)); trunk.position.set(tx,1.25*s,tz); trunk.castShadow=true; group.add(trunk);
+    const leaf=new THREE.Mesh(new THREE.SphereGeometry(2*s,14,14),std(0x2d6a2d,1)); leaf.position.set(tx,3.8*s,tz); leaf.castShadow=true; group.add(leaf);
+  }
+  // Neighbors - faint, to show context
+  box(8,5,7,std(0xcccccc,1),-18,2.5,-5);
+  box(8,5,7,std(0xbbbbbb,1),18,2.5,-5);
+}
+['shape','front','back','left','right','package','mode'].forEach(id=>$(id).addEventListener('input',build));
+$('shape').addEventListener('change',()=>{ if($('shape').value==='Perfect Square'){ $('back').value=$('front').value; $('right').value=$('left').value; } build(); });
+build();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+</script>
+</body>
+</html>
