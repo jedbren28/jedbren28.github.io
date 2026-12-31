@@ -3,161 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perimeter Fence - Philippines</title>
+<title>Premium Perimeter Fence - Philippines</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
-.wrap{max-width:900px;margin:auto}
-.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-label{font-weight:bold;display:block;margin-top:10px}
-input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-canvas{width:100%;border:1px solid #ddd;border-radius:12px;background:#fff}
-.price{font-size:26px;font-weight:bold}
-small{color:#666}
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
+input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
+#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
+.stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:140px;text-align:center}
+.stat b{font-size:20px;color:#f5e6d3}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Perimeter Fence</h1>
-<p>Philippines</p>
-
+<h1>Premium Perimeter Fence</h1>
+<p>Philippines | Beige + Brown + White | Drag to Rotate</p>
 <div class="box">
-<label>Lot Shape</label>
-<select id="shape" onchange="toggle();draw()">
-<option value="regular">Perfect Square / Rectangle</option>
-<option value="irregular" selected>Irregular Lot</option>
-</select>
-
-<div id="irregularMode">
-<label>Irregular Lot Input</label>
-<select id="mode" onchange="toggle();draw()">
-<option value="basic">Basic - Side Measurements Only</option>
-<option value="bearing">Detailed - Lot Bearing from Title (Optional)</option>
-</select>
-</div>
-
-<div id="basicBox">
 <div class="grid">
-<div><label>Front (m)</label><input type="number" id="front" value="10" step="0.01" oninput="draw()"></div>
-<div><label>Back (m)</label><input type="number" id="back" value="8" step="0.01" oninput="draw()"></div>
-<div><label>Left Side (m)</label><input type="number" id="left" value="15" step="0.01" oninput="draw()"></div>
-<div><label>Right Side (m)</label><input type="number" id="right" value="12" step="0.01" oninput="draw()"></div>
+<div><label>FRONT (m)</label><input type="number" id="front" value="12"></div>
+<div><label>BACK (m)</label><input type="number" id="back" value="9"></div>
+<div><label>LEFT (m)</label><input type="number" id="left" value="18"></div>
+<div><label>RIGHT (m)</label><input type="number" id="right" value="15"></div>
+<div><label>FENCE HEIGHT (m)</label><input type="number" id="height" value="2.4" step="0.3" min="1.8" max="3"></div>
+<div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>GATE WIDTH (m)</label><input type="number" id="gate" value="4" min="3" max="6"></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sPer">54 m</b><br>Perimeter</div>
+<div class="stat"><b id="sCost">₱0</b><br>Fence Cost</div>
+<div class="stat"><b id="sPosts">0</b><br>Posts</div>
+<div class="stat"><b id="sCHB">0</b><br>CHB Blocks</div>
 </div>
 </div>
-
-<div id="bearingBox" style="display:none">
-<p><small>Copy the bearing and distance from your Title or Lot Plan. Example: N 45° E, 20.00 m</small></p>
-<div id="lines"></div>
+<div id="scene"></div>
 </div>
-</div>
-
-<div class="box">
-<h2>Fence Details</h2>
-<div class="grid">
-<div><label>Fence Height (m)</label><input type="number" id="height" value="2.0" step="0.1" oninput="draw()"></div>
-<div><label>Gate Width (m)</label><input type="number" id="gate" value="3" step="0.1" oninput="draw()"></div>
-<div><label>Fence Rate (₱ / sqm)</label><input type="number" id="fenceRate" value="4500" step="100" oninput="draw()"></div>
-<div><label>Total Floor Area (sqm)</label><input type="number" id="floorArea" value="200" oninput="draw()"></div>
-<div><label>House Package</label>
-<select id="package" onchange="draw()">
-<option value="20000">Bare</option>
-<option value="31500" selected>Standard</option>
-<option value="40000">Elegant</option>
-<option value="55000">Luxury</option>
-</select></div>
-</div>
-
-<p><b>Lot Perimeter:</b> <span id="perimeter"></span> m</p>
-<p><b>Estimated Lot Area:</b> <span id="lotArea"></span> sqm</p>
-<p><b>Fence Length (less gate):</b> <span id="fenceLength"></span> m</p>
-<p><b>Fence Area:</b> <span id="fenceArea"></span> sqm</p>
-<p><b>House Cost:</b> <span id="houseCost"></span></p>
-<p><b>Fence Cost:</b> <span id="fenceCost"></span></p>
-<p class="price">Total Price: <span id="total"></span></p>
-</div>
-
-<div class="box"><h2>Lot Plan</h2><canvas id="plan" width="900" height="520"></canvas></div>
-</div>
-
-<script>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
-const peso=n=>"₱"+Math.round(n).toLocaleString("en-PH");
-const saved=localStorage.getItem("selectedPackage");
-if(saved)[...$("package").options].forEach(o=>{if(o.text===saved)$("package").value=o.value});
-
-// Bearing lines
-const defaults=[["N",80,"E",10],["S",10,"E",12],["S",80,"W",8],["N",10,"W",15]];
-$("lines").innerHTML=defaults.map((d,i)=>`
-<div class="grid">
-<div><label>Line ${i+1} Direction</label><select id="ns${i}" onchange="draw()"><option ${d[0]==="N"?"selected":""}>N</option><option ${d[0]==="S"?"selected":""}>S</option></select></div>
-<div><label>Angle (degrees)</label><input type="number" id="ang${i}" value="${d[1]}" step="0.01" oninput="draw()"></div>
-<div><label>Direction</label><select id="ew${i}" onchange="draw()"><option ${d[2]==="E"?"selected":""}>E</option><option ${d[2]==="W"?"selected":""}>W</option></select></div>
-<div><label>Distance (m)</label><input type="number" id="dist${i}" value="${d[3]}" step="0.01" oninput="draw()"></div>
-</div>`).join("");
-
-function toggle(){
-  const irregular=$("shape").value==="irregular";
-  $("irregularMode").style.display=irregular?"block":"none";
-  const bearing=irregular&&$("mode").value==="bearing";
-  $("bearingBox").style.display=bearing?"block":"none";
-  $("basicBox").style.display=bearing?"none":"block";
-  if(!irregular){$("back").value=$("front").value;$("right").value=$("left").value;}
-}
-function bearingPoints(){
-  let x=0,y=0;const pts=[{x,y}];let per=0;
-  for(let i=0;i<4;i++){
-    const ns=$("ns"+i).value, ew=$("ew"+i).value;
-    const ang=(+$("ang"+i).value||0)*Math.PI/180;
-    const dist=+$("dist"+i).value||0; per+=dist;
-    let dx=dist*Math.sin(ang), dy=dist*Math.cos(ang);
-    if(ew==="W")dx=-dx; if(ns==="S")dy=-dy;
-    x+=dx; y+=dy; pts.push({x,y});
+const container=$('scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
+const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
+camera.position.set(22,15,22);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(container.clientWidth,600);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+container.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,1,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
+const sun=new THREE.DirectionalLight(0xffffff,2.4);
+sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
+sun.shadow.camera.left=-35; sun.shadow.camera.right=35; sun.shadow.camera.top=35; sun.shadow.camera.bottom=-35;
+scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
+scene.add(new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6));
+let group=new THREE.Group(); scene.add(group);
+function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
+function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
+function build(){
+  group.clear();
+  const f=+$('front').value||12,b=+$('back').value||9,l=+$('left').value||18,r=+$('right').value||15;
+  const h=+$('height').value||2.4, pack=$('package').value, gateW=+$('gate').value||4;
+  const per=f+b+l+r, rates={Bare:4500,Standard:6500,Elegant:9000,Luxury:12500};
+  const cost=(per-gateW)*h*rates[pack]/2.4 + gateW*18000;
+  $('sPer').textContent=per.toFixed(1)+' m';
+  $('sCost').textContent='₱'+Math.round(cost).toLocaleString('en-PH');
+  $('sPosts').textContent=Math.ceil(per/3)+4;
+  $('sCHB').textContent=Math.ceil((per-gateW)*h*12.5).toLocaleString();
+  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
+  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
+  const postC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
+  const pts=[new THREE.Vector2(-b/2,-l/2),new THREE.Vector2(b/2,-l/2),new THREE.Vector2(f/2,r/2),new THREE.Vector2(-f/2,r/2)];
+  const lot=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:0.2,bevelEnabled:false}),std(0x6a9a5a,1));
+  lot.rotation.x=-Math.PI/2; lot.receiveShadow=true; group.add(lot);
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(50,4),std(0x44403c,0.95)); road.rotation.x=-Math.PI/2; road.position.set(0,0.05,r/2+4); road.receiveShadow=true; group.add(road);
+  const sides=[[pts[0],pts[1],false],[pts[1],pts[2],false],[pts[2],pts[3],true],[pts[3],pts[0],false]];
+  sides.forEach(([a,c,isFront])=>{
+    const len=Math.hypot(c.x-a.x,c.y-a.y), angle=-Math.atan2(c.y-a.y,c.x-a.x);
+    if(!isFront){
+      const wall=box(len,h,0.25,wallC,(a.x+c.x)/2,h/2,(a.y+c.y)/2); wall.rotation.y=angle;
+      const cap=box(len,0.18,0.4,brown,(a.x+c.x)/2,h+0.09,(a.y+c.y)/2); cap.rotation.y=angle;
+    }else{
+      const seg=(len-gateW)/2;
+      const lx=a.x+(c.x-a.x)*(seg/2)/len, lz=a.y+(c.y-a.y)*(seg/2)/len;
+      const w1=box(seg,h,0.25,wallC,lx,h/2,lz); w1.rotation.y=angle;
+      const c1=box(seg,0.18,0.4,brown,lx,h+0.09,lz); c1.rotation.y=angle;
+      const rx=a.x+(c.x-a.x)*(seg+gateW+seg/2)/len, rz=a.y+(c.y-a.y)*(seg+gateW+seg/2)/len;
+      const w2=box(seg,h,0.25,wallC,rx,h/2,rz); w2.rotation.y=angle;
+      const c2=box(seg,0.18,0.4,brown,rx,h+0.09,rz); c2.rotation.y=angle;
+      const gateGroup=new THREE.Group(); gateGroup.position.set(0,0,r/2); group.add(gateGroup);
+      for(let i=0;i<10;i++){ const slat=new THREE.Mesh(new THREE.BoxGeometry(0.28,h-0.3,0.08),std(brown,0.6)); slat.position.set(-gateW/2+0.3+i*(gateW-0.6)/9,(h-0.3)/2+0.15,0); slat.castShadow=true; gateGroup.add(slat); }
+      const ft=new THREE.Mesh(new THREE.BoxGeometry(gateW,0.15,0.12),std(darkBrown)); ft.position.set(0,h-0.1,0); gateGroup.add(ft);
+      const fb=new THREE.Mesh(new THREE.BoxGeometry(gateW,0.15,0.12),std(darkBrown)); fb.position.set(0,0.15,0); gateGroup.add(fb);
+    }
+    const n=Math.ceil(len/3);
+    for(let j=0;j<=n;j++){
+      const x=a.x+(c.x-a.x)*j/n, z=a.y+(c.y-a.y)*j/n;
+      box(0.4,h+0.3,0.4,postC,x,(h+0.3)/2,z); box(0.55,0.15,0.55,white,x,h+0.38,z);
+      const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10),new THREE.MeshBasicMaterial({color:0xffe9a8}));
+      bulb.position.set(x,h+0.6,z); group.add(bulb);
+    }
+  });
+  box(8,5.5,7,lightBeige,0,2.75,-1); box(9,0.3,8,darkBrown,0,5.65,-1);
+  box(3,3,0.15,0xaadfff,1.5,3,2.55); box(1.4,2.4,0.15,darkBrown,-1.5,1.2,2.55);
+  for(let [tx,tz] of [[-4,4],[4,4]]){
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.25,2,8),std(brown)); trunk.position.set(tx,1,tz); trunk.castShadow=true; group.add(trunk);
+    const leaf=new THREE.Mesh(new THREE.SphereGeometry(1.6,12,12),std(0x2d6a2d,1)); leaf.position.set(tx,3,tz); leaf.castShadow=true; group.add(leaf);
   }
-  let area=0;
-  for(let i=0;i<pts.length-1;i++) area+=pts[i].x*pts[i+1].y-pts[i+1].x*pts[i].y;
-  return {pts,perimeter:per,area:Math.abs(area/2)};
 }
-function draw(){
-  if($("shape").value==="regular"){$("back").value=$("front").value;$("right").value=$("left").value;}
-  const bearing=$("shape").value==="irregular"&&$("mode").value==="bearing";
-  let perimeter,lotArea,pts=null;
-
-  if(bearing){
-    const b=bearingPoints(); perimeter=b.perimeter; lotArea=b.area; pts=b.pts;
-  }else{
-    const f=+$("front").value||0,bk=+$("back").value||0,l=+$("left").value||0,r=+$("right").value||0;
-    perimeter=f+bk+l+r;
-    lotArea=((f+bk)/2)*((l+r)/2);
-    pts=[{x:-bk/2,y:(l+r)/2},{x:bk/2,y:(l+r)/2},{x:f/2,y:(l+r)/2-r},{x:-f/2,y:(l+r)/2-l},{x:-bk/2,y:(l+r)/2}];
-  }
-
-  const height=+$("height").value||2, gate=+$("gate").value||0;
-  const fenceLength=Math.max(perimeter-gate,0);
-  const fenceArea=fenceLength*height;
-  const fenceCost=fenceArea*(+$("fenceRate").value||0);
-  const houseCost=(+$("floorArea").value||0)*(+$("package").value||0);
-
-  $("perimeter").textContent=perimeter.toFixed(2);
-  $("lotArea").textContent=lotArea.toFixed(2);
-  $("fenceLength").textContent=fenceLength.toFixed(2);
-  $("fenceArea").textContent=fenceArea.toFixed(2);
-  $("houseCost").textContent=peso(houseCost);
-  $("fenceCost").textContent=peso(fenceCost);
-  $("total").textContent=peso(houseCost+fenceCost);
-
-  // Draw lot
-  const c=$("plan"),x=c.getContext("2d");x.clearRect(0,0,900,520);
-  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
-  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const s=Math.min(650/Math.max(maxX-minX,1),380/Math.max(maxY-minY,1));
-  const map=p=>({x:450+(p.x-(minX+maxX)/2)*s,y:260-(p.y-(minY+maxY)/2)*s});
-  x.beginPath();
-  pts.forEach((p,i)=>{const q=map(p);i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y)});
-  x.fillStyle="#dff0d8";x.fill();x.strokeStyle="#222";x.lineWidth=5;x.stroke();
-  x.fillStyle="#222";x.font="bold 18px Arial";x.textAlign="center";
-  x.fillText("Perimeter Fence "+height.toFixed(1)+"m High",450,495);
-}
-toggle();draw();
+['front','back','left','right','height','package','gate'].forEach(id=>$(id).addEventListener('input',build));
+build();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
 </script>
 </body>
 </html>
