@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB Arriola Construction - Premium Interior Philippines</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#FAF8F5;color:#2B2B2B}
+.top{max-width:1200px;margin:auto;padding:24px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#8B5E3C}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.hero{border-radius:20px;overflow:hidden;position:relative;background:#E8E0D5;height:520px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.heroOverlay{position:absolute;bottom:0;left:0;right:0;padding:30px;background:linear-gradient(to top, rgba(0,0,0,.7), transparent);color:#fff}
+.heroOverlay h1{margin:0;font-size:34px;line-height:1.1}
+.heroOverlay p{margin:8px 0 0;opacity:.95}
+.badge{position:absolute;top:16px;left:16px;background:#8B5E3C;color:#fff;padding:8px 14px;border-radius:20px;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px}
+.card{background:#fff;border-radius:16px;padding:24px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid #EDE6DD}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+label{font-size:11px;letter-spacing:1.5px;color:#888;font-family:Arial,sans-serif;font-weight:bold}
+input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;border-radius:10px;font-size:16px;background:#FAF8F5;font-family:Arial,sans-serif}
+.priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #EEE;padding-top:20px;align-items:center;justify-content:space-between}
+.priceRow b{font-size:32px;color:#8B5E3C}
+.detailBox{background:#FAF8F5;border-radius:12px;padding:18px;margin-top:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
+.filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.filterRow button{width:auto;padding:10px 16px;border-radius:20px;border:1px solid #DDD;background:#fff;font-family:Arial,sans-serif;font-size:13px;cursor:pointer;margin-top:0}
+.filterRow button.active{background:#2B2B2B;color:#fff;border-color:#2B2B2B}
+.filterLabel{font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:18px}
+.galleryLabel{font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#888;font-weight:bold;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
+.gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.gItem.active{border-color:#8B5E3C}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block}
+.gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
+.gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
+.loadMore{width:100%;padding:16px;margin-top:20px;background:#fff;border:1px solid #DDD;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
+.cta{margin-top:20px;background:#2B2B2B;color:#fff;padding:18px;border-radius:12px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}
+.cta small{display:block;font-weight:normal;color:#CCC;margin-top:4px}
+.footer{max-width:1200px;margin:auto;padding:20px;text-align:center;color:#999;font-size:12px;font-family:Arial,sans-serif}
+@media(max-width:600px){.hero{height:360px}.heroOverlay h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="top">
+<div><div class="logo">JB ARRIOLA <span>CONSTRUCTION</span></div><div style="font-size:12px;color:#888;letter-spacing:2px">PHILIPPINES • PREMIUM INTERIOR • 500 CHOICES</div></div>
+<div style="font-family:Arial,sans-serif;font-size:13px;color:#888">Premium Interior</div>
+</div>
+<div class="wrap">
+<div class="hero">
+<div class="badge" id="badge">PREMIUM INTERIOR</div>
+<img id="heroImg" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80&auto=format&fit=crop">
+<div class="heroOverlay"><h1 id="heroTitle">Premium Interior - Luxury Villa Interior</h1><p id="heroSub">Philippines • Premium • 100 per Scope</p></div>
+</div>
+<div class="card">
+<div class="grid">
+<div><label>FLOOR AREA (SQM)</label><input type="number" id="floor" value="80"></div>
+<div><label>BEDROOMS</label><input type="number" id="beds" value="3" min="1" max="6"></div>
+<div><label>PREMIUM LEVEL</label><select id="package"><option selected>Premium Luxury</option><option>Premium Elegant</option><option>Premium Standard</option></select></div>
+<div><label>STYLE</label><select id="style"><option>Modern Filipino Luxury</option><option>Korean Luxury</option><option>Japanese Zen Luxury</option><option>American Luxury</option></select></div>
+</div>
+<div class="priceRow">
+<div><small>ESTIMATED PREMIUM INTERIOR</small><br><b id="sPrice">₱2,800,000</b><br><small id="sPer">₱35,000 / sqm • Premium Luxury</small></div>
+<div style="text-align:right"><small>SUMMARY</small><br><b style="font-size:20px" id="sDesc">Premium Luxury • 3 Bedrooms</b><br><small>100 per Scope • 500 Total</small></div>
+</div>
+<div class="detailBox" id="detailBox"></div>
+</div>
+<div class="filterLabel">DESIGN ORIGIN</div>
+<div class="filterRow" id="originBtns"></div>
+<div class="filterLabel">PREMIUM SCOPE - 100 EACH</div>
+<div class="filterRow" id="scopeBtns"></div>
+<div class="galleryLabel" id="galleryLabel">PREMIUM SAMPLES</div>
+<div class="gallery" id="gallery"></div>
+<button class="loadMore" id="loadMore">Show More Premium</button>
+<div class="cta">Found your dream premium interior?<small>Message JB Arriola Construction - Philippines</small></div>
+</div>
+<div class="footer">© JB Arriola Construction • Premium Interior • Philippines</div>
+<script>
+const $=id=>document.getElementById(id);
+let curOrigin='All',curScope='All',showCount=24;
+const ORIGINS=['All','Philippine','International'];
+const SCOPES=['All','Living','Kitchen','Bedroom','Bathroom','Dining'];
+const LIST=['Living','Kitchen','Bedroom','Bathroom','Dining'];
+const KEY={
+ 'Premium Luxury':{Living:'luxury,living,room,villa,premium',Kitchen:'luxury,kitchen,premium,modern',Bedroom:'luxury,bedroom,suite,premium',Bathroom:'luxury,bathroom,spa,premium',Dining:'luxury,dining,room,premium'},
+ 'Premium Elegant':{Living:'elegant,living,room,wood,stone',Kitchen:'elegant,kitchen,wood,stone',Bedroom:'elegant,bedroom,wood,modern',Bathroom:'elegant,bathroom,stone,modern',Dining:'elegant,dining,room,wood'},
+ 'Premium Standard':{Living:'living,room,sofa,modern,premium',Kitchen:'kitchen,modern,home,premium',Bedroom:'bedroom,modern,premium,home',Bathroom:'bathroom,modern,premium,home',Dining:'dining,room,modern,premium'}
+};
+const PRICE={'Premium Luxury':35000,'Premium Elegant':22000,'Premium Standard':15000};
+function gen(pack){
+ const out=[];
+ LIST.forEach(scope=>{
+  for(let i=1;i<=100;i++){
+   const origin=i%2===0?'Philippine':'International';
+   const img=`https://loremflickr.com/1200/800/${KEY[pack][scope]}?random=Premium-${pack}-${scope}-${i}`;
+   out.push({origin,scope,label:pack+' '+scope+' Design '+i,img});
+  }
+ });
+ return out;
+}
+const DATA={
+ 'Premium Luxury':{title:'Premium Interior - Luxury Villa Interior',detail:'<b>PREMIUM LUXURY - 100 PER SCOPE:</b><br>• Premium stone + wood, full cove LED, high ceiling<br>• Spa bathroom, walk-in closet, premium kitchen',main:'https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80&auto=format&fit=crop'},
+ 'Premium Elegant':{title:'Premium Interior - Elegant Stone Wood Glass',detail:'<b>PREMIUM ELEGANT - 100 PER SCOPE:</b><br>• Stone accent, wood ceiling, cove lights, glass',main:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80&auto=format&fit=crop'},
+ 'Premium Standard':{title:'Premium Interior - Standard Premium',detail:'<b>PREMIUM STANDARD - 100 PER SCOPE:</b><br>• Beige premium, upgraded tiles, premium ceiling',main:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop'}
+};
+function renderBtns(){
+ $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;showCount=24;renderBtns();update();};$('originBtns').appendChild(b);});
+ $('scopeBtns').innerHTML='';SCOPES.forEach(s=>{const b=document.createElement('button');b.textContent=s+(s!=='All'?' - 100':'');if(s===curScope)b.classList.add('active');b.onclick=()=>{curScope=s;showCount=24;renderBtns();update();};$('scopeBtns').appendChild(b);});
+}
+function update(){
+ const pack=$('package').value,d=DATA[pack],area=+$('floor').value||80;
+ $('badge').textContent=pack.toUpperCase()+' • 500 CHOICES';
+ $('heroImg').src=d.main;
+ $('heroTitle').textContent=d.title;
+ $('heroSub').textContent=$('floor').value+' sqm • '+$('beds').value+' Bedrooms • '+pack+' • Philippines';
+ $('sPrice').textContent='₱'+(area*PRICE[pack]).toLocaleString('en-PH');
+ $('sPer').textContent='₱'+PRICE[pack].toLocaleString('en-PH')+' / sqm • '+pack;
+ $('sDesc').textContent=pack+' • '+$('beds').value+' Bedrooms';
+ $('detailBox').innerHTML=d.detail;
+ const all=gen(pack);
+ const filtered=all.filter(s=>(curOrigin==='All'||s.origin===curOrigin)&&(curScope==='All'||s.scope===curScope));
+ const shown=filtered.slice(0,showCount);
+ $('galleryLabel').textContent=pack.toUpperCase()+' - '+curOrigin+' - '+curScope+' (Showing '+shown.length+' of '+filtered.length+')';
+ $('gallery').innerHTML='';
+ shown.forEach((s,i)=>{
+  const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
+  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.label+'<span>'+(s.origin==='Philippine'?'PH':'INT')+' • '+s.scope+'</span></p>';
+  div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.label;};
+  $('gallery').appendChild(div);
+ });
+ $('loadMore').textContent=shown.length<filtered.length?'Show More - '+(filtered.length-shown.length)+' Left':'All Shown - '+filtered.length;
+}
+$('loadMore').onclick=()=>{showCount+=24;update();};
+['floor','beds','package','style'].forEach(id=>$(id).addEventListener('input',()=>{showCount=24;update();}));
+renderBtns();update();
+</script>
+</body>
+</html>
