@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Packages</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
+h1{text-align:center}
+.box{background:#fff;max-width:900px;margin:20px auto;padding:20px;border-radius:12px}
+label{font-weight:bold;display:block;margin-top:15px}
+input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:1000px;margin:20px auto}
+.card{background:#fff;padding:20px;border-radius:12px;border:2px solid #ddd}
+.card.popular{border-color:#111}
+.price{font-size:26px;font-weight:bold;margin:10px 0}
+small{color:#666}
+ul{padding-left:18px;line-height:1.7}
+button{width:100%;padding:12px;border:0;border-radius:8px;background:#111;color:#fff;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<h1>Compare Packages</h1>
+<p style="text-align:center">Philippines</p>
+
+<div class="box">
+  <label>Footprint Area (sqm)</label>
+  <input type="number" id="footprint" value="100" min="1" oninput="compute()">
+
+  <label>Number of Floors</label>
+  <input type="number" id="floors" value="2" min="1" oninput="compute()">
+
+  <p><b>Total Floor Area:</b> <span id="totalArea">200</span> sqm</p>
+</div>
+
+<div class="grid" id="cards"></div>
+
+<script>
+// EDIT YOUR RATES HERE
+const PACKAGES = [
+  {name:"Bare", rate:20000, items:["Structural works","Roofing","Basic walls","No paint finish","No tiles","Basic electrical rough-in"]},
+  {name:"Standard", rate:31500, items:["Painted walls","Basic floor tiles","Basic kitchen cabinets","Standard bathroom fixtures","Standard lighting","Ready to move in"]},
+  {name:"Elegant", rate:40000, items:["Upgraded tiles","Stone / wood accent","Cove lighting","Upgraded kitchen","Upgraded bathroom","Landscape allowance"]},
+  {name:"Luxury", rate:55000, items:["Premium finishes","Marble / premium tiles","Pin lights and cove lights","Premium kitchen","Hotel-type bathroom","Smart lighting allowance"]}
+];
+
+function peso(n){return "₱" + n.toLocaleString("en-PH");}
+
+function compute(){
+  const footprint = Number(document.getElementById("footprint").value) || 0;
+  const floors = Number(document.getElementById("floors").value) || 0;
+  const totalArea = footprint * floors;
+  document.getElementById("totalArea").textContent = totalArea;
+
+  document.getElementById("cards").innerHTML = PACKAGES.map(p => `
+    <div class="card ${p.name==="Standard"?"popular":""}">
+      <h2>${p.name}</h2>
+      <small>${peso(p.rate)} / sqm</small>
+      <div class="price">${peso(totalArea * p.rate)}</div>
+      <small>${totalArea} sqm x ${peso(p.rate)}</small>
+      <ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+      <button onclick="selectPackage('${p.name}',${p.rate},${totalArea})">Select ${p.name}</button>
+    </div>
+  `).join("");
+}
+
+function selectPackage(name, rate, totalArea){
+  localStorage.setItem("selectedPackage", name);
+  localStorage.setItem("selectedRate", rate);
+  localStorage.setItem("totalFloorArea", totalArea);
+  alert(name + " selected. Total: " + peso(totalArea * rate));
+  // Next: window.location.href = "design.html";
+}
+
+compute();
+</script>
+</body>
+</html>
