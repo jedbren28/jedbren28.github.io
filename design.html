@@ -24,7 +24,6 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 .priceRow{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #EEE;padding-top:20px;align-items:center;justify-content:space-between}
 .priceRow b{font-size:32px;color:#8B5E3C}
 .detailBox{background:#FAF8F5;border-radius:12px;padding:18px;margin-top:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
-.detailBox b{color:#8B5E3C}
 .filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .filterRow button{width:auto;padding:10px 16px;border-radius:20px;border:1px solid #DDD;background:#fff;font-family:Arial,sans-serif;font-size:13px;cursor:pointer;margin-top:0}
 .filterRow button.active{background:#2B2B2B;color:#fff;border-color:#2B2B2B}
@@ -33,7 +32,7 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
 .gItem{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,.05)}
 .gItem.active{border-color:#8B5E3C}
-.gItem img{width:100%;height:140px;object-fit:cover;display:block}
+.gItem img{width:100%;height:140px;object-fit:cover;display:block;background:#E8E0D5}
 .gItem p{margin:0;padding:10px 12px;font-family:Arial,sans-serif;font-size:13px;font-weight:bold}
 .gItem span{font-weight:normal;color:#888;font-size:12px;display:block}
 .loadMore{width:100%;padding:16px;margin-top:20px;background:#fff;border:1px solid #DDD;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Arial,sans-serif}
@@ -51,8 +50,8 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 <div class="wrap">
 <div class="hero">
 <div class="badge" id="badge">STANDARD FINISH</div>
-<img id="heroImg" src="">
-<div class="heroOverlay"><h1 id="heroTitle"></h1><p id="heroSub"></p></div>
+<img id="heroImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop">
+<div class="heroOverlay"><h1 id="heroTitle">Standard Finish - Simple Filipino Home</h1><p id="heroSub">Philippines • 100 per Scope</p></div>
 </div>
 <div class="card">
 <div class="grid">
@@ -65,67 +64,43 @@ input,select{width:100%;padding:14px;margin-top:6px;border:1px solid #E5DDD3;bor
 </div>
 <div class="priceRow">
 <div><small>ESTIMATED INVESTMENT</small><br><b id="sPrice">₱2,520,000</b><br><small id="sPer">₱31,500 / sqm</small></div>
-<div style="text-align:right"><small>DESIGN SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard</b><br><small>100 per Scope • 500 per Finish • 2000 Total • All Different</small></div>
+<div style="text-align:right"><small>SUMMARY</small><br><b style="font-size:20px" id="sDesc">Standard</b><br><small>100 per Scope • 500 per Finish</small></div>
 </div>
 <div class="detailBox" id="detailBox"></div>
 </div>
-<div class="filterLabel">DESIGN ORIGIN - MIXED PH + INTERNATIONAL</div>
+<div class="filterLabel">DESIGN ORIGIN</div>
 <div class="filterRow" id="originBtns"></div>
 <div class="filterLabel">SCOPE OF WORK - 100 EACH</div>
 <div class="filterRow" id="scopeBtns"></div>
 <div class="galleryLabel" id="galleryLabel">DESIGN SAMPLES</div>
 <div class="gallery" id="gallery"></div>
-<button class="loadMore" id="loadMore">Show More Choices</button>
-<div class="cta">Found your dream design?<small>Message JB Arriola Construction - 100 per Scope, 2000 Total, Anywhere in the Philippines</small></div>
+<button class="loadMore" id="loadMore">Show More</button>
+<div class="cta">Found your dream design?<small>Message JB Arriola Construction - Philippines</small></div>
 </div>
-<div class="footer">© JB Arriola Construction • 100 per Scope • 2000 Choices • Philippines • All Different Pics</div>
+<div class="footer">© JB Arriola Construction • 100 per Scope • Philippines</div>
 <script>
 const $=id=>document.getElementById(id);
 let curOrigin='All',curScope='All',showCount=24;
 const ORIGINS=['All','Philippine','International'];
 const SCOPES=['All','Exterior','Living','Kitchen','Bedroom','Bathroom'];
 const LIST=['Exterior','Living','Kitchen','Bedroom','Bathroom'];
-// KEYWORDS per finish + scope - para iba-iba talaga yung pic per scope, hindi paulit-ulit
-const KEY={
- Bare:{
-  Exterior:'construction,building,concrete',
-  Living:'unfinished,concrete,construction',
-  Kitchen:'unfinished,kitchen,construction',
-  Bedroom:'unfinished,room,concrete',
-  Bathroom:'unfinished,bathroom,concrete'
- },
- Standard:{
-  Exterior:'modern,house,suburban',
-  Living:'living,room,modern,sofa',
-  Kitchen:'kitchen,modern,home',
-  Bedroom:'bedroom,modern,simple',
-  Bathroom:'bathroom,modern,simple'
- },
- Elegant:{
-  Exterior:'luxury,house,stone,modern',
-  Living:'elegant,living,room,wood',
-  Kitchen:'elegant,kitchen,wood,stone',
-  Bedroom:'elegant,bedroom,wood',
-  Bathroom:'elegant,bathroom,stone'
- },
- Luxury:{
-  Exterior:'luxury,villa,pool,modern',
-  Living:'luxury,living,room,villa',
-  Kitchen:'luxury,kitchen,premium',
-  Bedroom:'luxury,bedroom,suite',
-  Bathroom:'luxury,bathroom,spa'
- }
+// FIX: Picsum instead of LoremFlickr - mabilis, hindi blocked, iba-iba per seed
+// At may Unsplash backup - pag hindi nag-load yung picsum, Unsplash yung lalabas
+const UNSPLASH={
+ Bare:['photo-1541888946425-d81bb19240f5','photo-1504307651254-35680f356dfd','photo-1429497419816-9ca5cfb4571a','photo-1517646287270-a5a9ca602e5c','photo-1581094794329-c8112a89af12'],
+ Standard:['photo-1600585154340-be6161a56a0c','photo-1600596542815-ffad4c1539a9','photo-1600607687939-ce8a6c25118c','photo-1568605114967-8130f3a36994','photo-1570129477492-45c003edd2be'],
+ Elegant:['photo-1600047509807-ba8f99d2cdde','photo-1512917774080-9991f1c4c750','photo-1600566753190-17f0baa2a6c3','photo-1600210492486-724fe5c67fb0','photo-1600607687920-4e2a09cf159d'],
+ Luxury:['photo-1613490493576-7fde63acd811','photo-1600566753086-00f18fb6b3ea','photo-1600585154526-990dced4db0d','photo-1613977257363-707ba9348227','photo-1600607687644-c7171b42498f']
 };
-// 100 per scope, iba-ibang pic gamit ang seed - bawat seed, ibang picture
 function gen(pack){
  const out=[];
  LIST.forEach(scope=>{
   for(let i=1;i<=100;i++){
    const origin=i%2===0?'Philippine':'International';
-   // LoremFlickr + seed = iba-ibang pic talaga per number, hindi crop
-   const kw=KEY[pack][scope];
-   const img=`https://loremflickr.com/1200/800/${kw}?random=${pack}-${scope}-${i}`;
-   out.push({origin,scope,label:pack+' '+scope+' Design '+i,img});
+   // Picsum - iba-iba talaga, mabilis mag-load
+   const img=`https://picsum.photos/seed/${pack}-${scope}-${i}/600/400`;
+   const fallback=`https://images.unsplash.com/${UNSPLASH[pack][i%UNSPLASH[pack].length]}?w=600&q=80&auto=format&fit=crop`;
+   out.push({origin,scope,label:pack+' '+scope+' Design '+i,img,fallback});
   }
  });
  return out;
@@ -137,10 +112,10 @@ const HERO={
  Luxury:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format&fit=crop'
 };
 const DATA={
- Bare:{title:'Bare Finish - Construction',price:20000,detail:'<b>BARE - 100 PER SCOPE - 500 TOTAL:</b> Gray, no paint, no tiles, construction only. Accurate bare. Each scope 100 different pics.',main:HERO.Bare,samples:gen('Bare')},
- Standard:{title:'Standard Finish - Simple Filipino Home',price:31500,detail:'<b>STANDARD - 100 PER SCOPE - 500 TOTAL:</b> Beige, basic tiles, ready to live. Accurate standard. Each scope 100 different pics.',main:HERO.Standard,samples:gen('Standard')},
- Elegant:{title:'Elegant Finish - Stone Wood Glass',price:40000,detail:'<b>ELEGANT - 100 PER SCOPE - 500 TOTAL:</b> Stone, wood, glass, cove lights. Accurate elegant. Each scope 100 different pics.',main:HERO.Elegant,samples:gen('Elegant')},
- Luxury:{title:'Luxury Finish - Premium Villa',price:55000,detail:'<b>LUXURY - 100 PER SCOPE - 500 TOTAL:</b> Villa, pool, premium. Accurate luxury. Each scope 100 different pics.',main:HERO.Luxury,samples:gen('Luxury')}
+ Bare:{title:'Bare Finish - Construction',price:20000,detail:'<b>BARE - 100 PER SCOPE:</b> Gray, no paint, no tiles, construction only. Accurate bare.',main:HERO.Bare,samples:gen('Bare')},
+ Standard:{title:'Standard Finish - Simple Filipino Home',price:31500,detail:'<b>STANDARD - 100 PER SCOPE:</b> Beige, basic tiles, ready to live. Accurate standard.',main:HERO.Standard,samples:gen('Standard')},
+ Elegant:{title:'Elegant Finish - Stone Wood Glass',price:40000,detail:'<b>ELEGANT - 100 PER SCOPE:</b> Stone, wood, glass, cove lights. Accurate elegant.',main:HERO.Elegant,samples:gen('Elegant')},
+ Luxury:{title:'Luxury Finish - Premium Villa',price:55000,detail:'<b>LUXURY - 100 PER SCOPE:</b> Villa, pool, premium. Accurate luxury.',main:HERO.Luxury,samples:gen('Luxury')}
 };
 function renderBtns(){
  $('originBtns').innerHTML='';ORIGINS.forEach(o=>{const b=document.createElement('button');b.textContent=o==='All'?'All - Mixed PH + INT':o;if(o===curOrigin)b.classList.add('active');b.onclick=()=>{curOrigin=o;showCount=24;renderBtns();update();};$('originBtns').appendChild(b);});
@@ -151,22 +126,26 @@ function update(){
  $('badge').textContent=pack.toUpperCase()+' FINISH • 500 CHOICES';
  $('heroImg').src=d.main;
  $('heroTitle').textContent=d.title;
- $('heroSub').textContent=$('lot').value+' sqm Lot • '+$('floor').value+' sqm Floor • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms • '+pack+' • Philippines • 100 per Scope';
+ $('heroSub').textContent=$('lot').value+' sqm Lot • '+$('floor').value+' sqm Floor • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms • '+pack+' • Philippines';
  $('sPrice').textContent='₱'+(area*d.price).toLocaleString('en-PH');
  $('sPer').textContent='₱'+d.price.toLocaleString('en-PH')+' / sqm • '+pack;
  $('sDesc').textContent=pack+' • '+$('floors').value+'-Storey • '+$('beds').value+' Bedrooms';
  $('detailBox').innerHTML=d.detail;
  const filtered=d.samples.filter(s=>(curOrigin==='All'||s.origin===curOrigin)&&(curScope==='All'||s.scope===curScope));
  const shown=filtered.slice(0,showCount);
- $('galleryLabel').textContent=pack.toUpperCase()+' - '+curOrigin+' - '+curScope+' (Showing '+shown.length+' of '+filtered.length+' • 100 per Scope • All Different Pics)';
+ $('galleryLabel').textContent=pack.toUpperCase()+' - '+curOrigin+' - '+curScope+' (Showing '+shown.length+' of '+filtered.length+')';
  $('gallery').innerHTML='';
  shown.forEach((s,i)=>{
   const div=document.createElement('div');div.className='gItem'+(i===0?' active':'');
-  div.innerHTML='<img loading="lazy" src="'+s.img+'"><p>'+s.label+'<span>'+(s.origin==='Philippine'?'PH':'INT')+' • '+s.scope+' • '+pack+'</span></p>';
+  const im=document.createElement('img');im.loading='lazy';im.src=s.img;
+  // Pag nag-fail yung picsum, Unsplash backup yung lalabas, hindi broken
+  im.onerror=()=>{if(im.src!==s.fallback) im.src=s.fallback;};
+  const p=document.createElement('p');p.innerHTML=s.label+'<span>'+(s.origin==='Philippine'?'PH':'INT')+' • '+s.scope+' • '+pack+'</span>';
+  div.appendChild(im);div.appendChild(p);
   div.onclick=()=>{document.querySelectorAll('.gItem').forEach(e=>e.classList.remove('active'));div.classList.add('active');$('heroImg').src=s.img;$('heroTitle').textContent=s.label;};
   $('gallery').appendChild(div);
  });
- $('loadMore').textContent=shown.length<filtered.length?'Show More - '+(filtered.length-shown.length)+' Left • 100 per Scope':'All Shown - '+filtered.length;
+ $('loadMore').textContent=shown.length<filtered.length?'Show More - '+(filtered.length-shown.length)+' Left':'All Shown - '+filtered.length;
 }
 $('loadMore').onclick=()=>{showCount+=24;update();};
 ['lot','floor','floors','beds','package','style'].forEach(id=>$(id).addEventListener('input',()=>{showCount=24;update();}));
