@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Code Checker - Philippines</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;color:#222}
+.wrap{max-width:800px;margin:auto}
+.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+label{font-weight:bold;display:block;margin-top:10px}
+input{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{padding:12px 20px;border:0;border-radius:8px;background:#111;color:#fff;font-size:16px;cursor:pointer;margin:10px 10px 0 0}
+button.light{background:#fff;color:#111;border:1px solid #111}
+.ok{color:green;font-weight:bold}.bad{color:red;font-weight:bold}
+.notes{font-size:12px;font-weight:300;color:#555;line-height:1.8;margin-top:20px;border-top:1px solid #ddd;padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Building Code Checker</h1>
+<p>Philippines</p>
+
+<div class="box">
+<div class="grid">
+<div><label>Lot Area (sqm)</label><input type="number" id="lot" value="150" oninput="check()"></div>
+<div><label>Footprint Area (sqm)</label><input type="number" id="footprint" value="100" oninput="check()"></div>
+<div><label>Front Setback (m)</label><input type="number" id="front" value="2" step="0.1" oninput="check()"></div>
+<div><label>Side Setback (m)</label><input type="number" id="side" value="2" step="0.1" oninput="check()"></div>
+<div><label>Rear Setback (m)</label><input type="number" id="rear" value="2" step="0.1" oninput="check()"></div>
+<div><label>Smallest Bedroom (sqm)</label><input type="number" id="bedroom" value="9" step="0.1" oninput="check()"></div>
+<div><label>Ceiling Height (m)</label><input type="number" id="ceiling" value="2.7" step="0.1" oninput="check()"></div>
+<div><label>Window Area (% of Floor)</label><input type="number" id="window" value="10" step="0.1" oninput="check()"></div>
+</div>
+</div>
+
+<div class="box">
+<h2>Result</h2>
+<div id="result"></div>
+<button onclick="autoFix()">Apply Recommended Correction</button>
+<button class="light" onclick="useAnyway()">Use My Design Anyway</button>
+<div class="notes" id="notes"></div>
+</div>
+</div>
+
+<script>
+let violations=[];
+const $=id=>document.getElementById(id);
+const nums=["①","②","③","④","⑤","⑥"];
+
+function check(){
+  violations=[];
+  const lot=+$("lot").value||0, foot=+$("footprint").value||0;
+  const coverage=lot?foot/lot*100:0;
+
+  if(coverage>70) violations.push({field:"footprint",fix:Math.floor(lot*0.70),
+    msg:`Lot coverage is ${coverage.toFixed(0)}%. Maximum recommended is 70%.`,
+    note:"Lot coverage exceeds the recommended maximum. Open space may be insufficient for light, ventilation, and setbacks."});
+  if(+$("front").value<2) violations.push({field:"front",fix:2,
+    msg:"Front setback is less than 2.00 m.",
+    note:"Front setback is below the recommended minimum. This may affect approval, parking, and road widening allowance."});
+  if(+$("side").value<2) violations.push({field:"side",fix:2,
+    msg:"Side setback is less than 2.00 m.",
+    note:"Side setback is below the recommended minimum. Fire separation and ventilation may be affected."});
+  if(+$("rear").value<2) violations.push({field:"rear",fix:2,
+    msg:"Rear setback is less than 2.00 m.",
+    note:"Rear setback is below the recommended minimum. Light, ventilation, and utility access may be affected."});
+  if(+$("bedroom").value<6) violations.push({field:"bedroom",fix:6,
+    msg:"Smallest bedroom is less than 6.00 sqm.",
+    note:"Bedroom area is below the recommended minimum habitable room size."});
+  if(+$("ceiling").value<2.4) violations.push({field:"ceiling",fix:2.4,
+    msg:"Ceiling height is less than 2.40 m.",
+    note:"Ceiling height is below the recommended minimum for habitable rooms."});
+  if(+$("window").value<10) violations.push({field:"window",fix:10,
+    msg:"Window area is less than 10% of floor area.",
+    note:"Window opening is below the recommended minimum for natural light and ventilation."});
+
+  if(!violations.length){
+    $("result").innerHTML=`<p class="ok">All checks passed. Lot coverage: ${coverage.toFixed(0)}%</p>`;
+    $("notes").innerHTML="";
+  }else{
+    $("result").innerHTML=
+      `<p class="bad">${violations.length} item(s) need correction:</p>`+
+      violations.map((v,i)=>`<p>${nums[i]} ${v.msg} <b>Recommended: ${v.fix}</b></p>`).join("");
+    $("notes").innerHTML=violations.map((v,i)=>`${nums[i]} ${v.note}`).join("<br>");
+  }
+}
+function autoFix(){
+  violations.forEach(v=>$(v.field).value=v.fix);
+  check();
+  alert("Recommended corrections applied.");
+}
+function useAnyway(){
+  if(!violations.length){alert("No violations. Your design is okay.");return;}
+  localStorage.setItem("jb_codeOverride",JSON.stringify(violations.map(v=>v.msg)));
+  alert("Your design will be used as requested. Please read the numbered notes below.");
+  check();
+}
+check();
+</script>
+</body>
+</html>
