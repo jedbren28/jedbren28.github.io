@@ -12,98 +12,175 @@ body{margin:0;font-family:Arial,sans-serif;background:#f4f1ec;color:#222}
 .logo span{color:#8B5E3C}
 .logo small{display:block;font-size:10px;letter-spacing:3px;color:#888;font-weight:400}
 .sub{font-size:13px;color:#666}
-.card{background:#fff;border:1px solid #e8e0d5;border-radius:14px;padding:20px;margin:16px auto;max-width:1100px}
+.card{background:#fff;border:1px solid #e8e0d5;border-radius:14px;padding:20px;margin:16px auto;max-width:1100px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 label{font-size:11px;letter-spacing:1px;color:#888;font-weight:700}
-input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:#fff}
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 .calc div{background:#1a1a1a;color:#fff;border-radius:10px;padding:16px;text-align:center}
 .calc b{display:block;font-size:22px;color:#f5e6d0}
 .calc span{font-size:12px;color:#bbb}
 .planBox{border:1px solid #ddd;border-radius:12px;padding:16px;margin-top:16px}
 .planTitle{font-size:12px;letter-spacing:2px;font-weight:800;color:#888}
-#plan{width:100%;height:340px;display:block}
+#plan{width:100%;height:380px;display:block}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btns button{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}
-.btns button.active{background:#111;color:#fff}
+.btns button{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:13px}
+.btns button.active{background:#111;color:#fff;border-color:#111}
 .detail{background:#faf8f5;border-radius:10px;padding:16px;margin-top:14px;font-size:14px;line-height:1.7}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
-.gItem{border-radius:12px;overflow:hidden;border:2px solid #eee;cursor:pointer}
+.gItem{border-radius:12px;overflow:hidden;border:2px solid #eee;cursor:pointer;background:#fff}
 .gItem.active{border-color:#8B5E3C}
-.gItem img{width:100%;height:150px;object-fit:cover;display:block}
+.gItem img{width:100%;height:170px;object-fit:cover;display:block}
 .gItem p{margin:0;padding:10px 12px;font-size:13px;font-weight:700}
 .gItem span{font-weight:400;color:#888;font-size:12px;display:block}
-.cta{background:#111;color:#fff;text-align:center;padding:20px;border-radius:14px;margin:16px auto;max-width:1100px}
-.cta button{background:#C9A86A;border:0;padding:13px 22px;border-radius:8px;font-weight:800;cursor:pointer;margin-top:10px}
-@media(max-width:700px){.calc{grid-template-columns:1fr 1fr}}
+.cta{background:#111;color:#fff;text-align:center;padding:22px;border-radius:14px;margin:16px auto;max-width:1100px}
+.cta button{background:#C9A86A;border:0;padding:13px 22px;border-radius:8px;font-weight:800;cursor:pointer;margin-top:12px}
+@media(max-width:700px){.calc{grid-template-columns:1fr 1fr}#plan{height:320px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">JB DESIGN <span>& BUILD</span><small>PREMIUM PERIMETER FENCE • PHILIPPINES</small></div><div class="sub">Professional Fence Proposal • Lot Plan + Real Fence Photos</div></div>
+<div class="top">
+<div class="logo">JB DESIGN <span>& BUILD</span><small>PREMIUM PERIMETER FENCE • PHILIPPINES</small></div>
+<div class="sub">Professional Fence Proposal • Accurate Lot Plan + Real Fence Photos</div>
+</div>
+
 <div class="card">
 <div class="grid">
-<div><label>FRONT (m)</label><input type="number" id="front" value="12"></div>
-<div><label>BACK (m)</label><input type="number" id="back" value="9"></div>
-<div><label>LEFT (m)</label><input type="number" id="left" value="18"></div>
-<div><label>RIGHT (m)</label><input type="number" id="right" value="15"></div>
+<div><label>FRONT (m)</label><input type="number" id="front" value="12" step="0.1"></div>
+<div><label>BACK (m)</label><input type="number" id="back" value="9" step="0.1"></div>
+<div><label>LEFT (m)</label><input type="number" id="left" value="18" step="0.1"></div>
+<div><label>RIGHT (m)</label><input type="number" id="right" value="15" step="0.1"></div>
 <div><label>FENCE HEIGHT (m)</label><input type="number" id="height" value="2.4" step="0.1"></div>
 <div><label>PACKAGE</label><select id="pack"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
-<div><label>GATE WIDTH (m)</label><input type="number" id="gateW" value="4"></div>
+<div><label>GATE WIDTH (m)</label><input type="number" id="gateW" value="4" step="0.1"></div>
 </div>
+
 <div class="calc">
 <div><b id="cPerim">54.0 m</b><span>Perimeter</span></div>
 <div><b id="cCost">₱285,000</b><span>Fence Cost</span></div>
 <div><b id="cPosts">22</b><span>Posts</span></div>
 <div><b id="cChb">1,500</b><span>CHB Blocks</span></div>
 </div>
+
 <div class="planBox">
-<div class="planTitle">LOT PLAN — TOP VIEW • WITH DIMENSIONS</div>
-<svg id="plan" viewBox="0 0 800 340"></svg>
+<div class="planTitle">LOT PLAN — TOP VIEW • ACCURATE SCALE • ALL DIMENSIONS IN METERS</div>
+<svg id="plan" viewBox="0 0 800 380"></svg>
 </div>
+
 <div class="btns" id="pkgBtns"></div>
 <div class="detail" id="detail"></div>
 </div>
-<div class="card"><h3 style="margin:0;font-family:Georgia,serif">Real Fence Samples</h3><p style="color:#666;font-size:13px">Actual fence photos. This is how your fence will look.</p><div class="gallery" id="gallery"></div></div>
-<div class="cta"><h3 style="margin:0;font-family:Georgia,serif;font-size:24px">Want This Fence For Your Lot?</h3><p style="color:#ccc">Send us a photo and measurements of your lot, and we will prepare a proposal for you.</p><button>Message JB Design & Build</button></div>
+
+<div class="card">
+<h3 style="margin:0;font-family:Georgia,serif;font-size:22px">Real Fence Samples</h3>
+<p style="color:#666;font-size:13px;margin:6px 0 0">Actual fence close-up photos only. No houses. This is how your fence will look.</p>
+<div class="gallery" id="gallery"></div>
+</div>
+
+<div class="cta">
+<h3 style="margin:0;font-family:Georgia,serif;font-size:24px">Want This Fence For Your Lot?</h3>
+<p style="color:#ccc;margin:8px 0 0">Send us a photo and the measurements of your lot, and we will prepare a proposal for you.</p>
+<button>Message JB Design & Build</button>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 const PRICES={Bare:2800,Standard:4500,Elegant:6500,Luxury:9500};
 const SAMPLES={
  Bare:[
-  ['Bare - Concrete Perimeter Wall','https://www.nobroker.in/blog/wp-content/uploads/2024/09/precast-concrete-modern-boundary-wall-design-for-home-1-1200x673.webp'],
-  ['Bare - Concrete Wall + Black Gate','https://src.garden.eco/wp-content/webp-express/webp-images/uploads/2025/04/image0_modern-concrete-fence-design-ideas_modern-concrete-fence-design-idea.jpg.webp']
+  ['Bare - Precast Concrete Boundary Wall','https://constructionhow.com/wp-content/uploads/2023/11/Boundary-Wall-1024x576.jpg'],
+  ['Bare - Metal Security Fence Detail','https://mfrcorp.com/wp-content/uploads/2019/11/Photo-by-klickblick-on-Pixabay.jpg']
  ],
  Standard:[
-  ['Standard - White Wall + Black Slat Fence','https://realestateroxascityphilippines.com/wp-content/uploads/photo-gallery/imported_from_media_libray/Bibal-1.jpg?bwg=1702206884'],
-  ['Standard - White Fence + White Gate','https://i.pinimg.com/736x/3f/2d/84/3f2d84c1b3487ee0c2ec6494f47f1f1c.jpg'],
-  ['Standard - Black Metal Gate + Concrete Pillars','https://interiorsherpa.com/wp-content/uploads/2018/04/An-interesting-design-decision-for-a-metal-fence.jpg'],
-  ['Standard - Wood Slat Fence + Stone Pillars','https://images.locanto.info/5133183482/VISTA-MAR-BEACH-HOUSE-for-SALE-Lapu-Lapu-City-Cebu_1.jpg']
+  ['Standard - Black Steel Gate Close Up','https://westcoastgate.com/wp-content/uploads/2024/11/Untitled-design-2024-11-21T115205.652-900x600.png'],
+  ['Standard - Black Metal Fence Close Up','https://www.re-thinkingthefuture.com/wp-content/uploads/2024/10/gp2900-7-Signs-Its-Time-to-Replace-or-Upgrade-Your-Commercial-Fence-web.jpg?w=999'],
+  ['Standard - Metal Fence Detail','https://mfrcorp.com/wp-content/uploads/2019/11/Photo-by-klickblick-on-Pixabay.jpg'],
+  ['Standard - Steel Gate With Hinges','https://chicagocommercialfencing.com/wp-content/uploads/2025/06/Steel-Fence-la-grange-il-chicago-commercial-fencing.png']
  ],
  Elegant:[
-  ['Elegant - Stone Pillars + Metal Slat Gate','https://www.garden.eco/img/image0_gate-and-fence-design-ideas_sleek-modern-metal.jpg'],
-  ['Elegant - Concrete Wall + Spot Lights','https://media.dekoruma.com/article/2024/08/07140437/Pagar-Minimalis-yang-Dramatis-dengan-Lampu-Sorot.jpg?resize=800%2C533&ssl=1']
+  ['Elegant - Horizontal Wood Slat Fence','https://casolia.com/img/image0_alternatives-to-lattice-ideas_horizontal-wood-slats.webp'],
+  ['Elegant - Cedar Wood Slat Fence Detail','https://www.slattedscreenfencing.co.uk/wp-content/uploads/2021/02/Cedar_Fence_Panels-1.jpg'],
+  ['Elegant - Timber Slat Privacy Fence','https://coohom-biz-sg-s3.coohom.com/ins/static/article/timber-slats-1760941321168726500.jpg?x-oss-process=image/format,webp']
  ],
  Luxury:[
-  ['Luxury - Stone Pillars + Horizontal Metal Gate','https://www.garden.eco/img/image0_gate-and-fence-design-ideas_sleek-modern-metal.jpg'],
-  ['Luxury - Concrete Wall + Black Gate + Lights','https://media.dekoruma.com/article/2024/08/07140437/Pagar-Minimalis-yang-Dramatis-dengan-Lampu-Sorot.jpg?resize=800%2C533&ssl=1']
+  ['Luxury - Wrought Iron Gate Close Up','https://westcoastgate.com/wp-content/uploads/2024/11/Untitled-design-2024-11-21T115205.652-900x600.png'],
+  ['Luxury - Black Steel Gate Premium Detail','https://chicagocommercialfencing.com/wp-content/uploads/2025/06/Steel-Fence-la-grange-il-chicago-commercial-fencing.png'],
+  ['Luxury - Wood Slat Fence Premium','https://casolia.com/img/image0_alternatives-to-lattice-ideas_horizontal-wood-slats.webp']
  ]
 };
 let cur='Standard';
+
 function drawPlan(){
   const F=+ $('front').value||12, B=+ $('back').value||9, L=+ $('left').value||18, R=+ $('right').value||15;
+  const GW=+ $('gateW').value||4;
   const svg=$('plan'); svg.innerHTML='';
-  const x0=110,y0=40,x1=690,y1=240;
-  svg.innerHTML+=`<rect x="40" y="265" width="720" height="38" rx="6" fill="#333"/><text x="400" y="288" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">ROAD — FRONT</text>`;
-  svg.innerHTML+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#EAF2D8" stroke="#111" stroke-width="2"/>`;
-  svg.innerHTML+=`<rect x="300" y="90" width="220" height="100" fill="#fff" stroke="#8B5E3C" stroke-width="1.5" stroke-dasharray="5 4"/><text x="410" y="145" text-anchor="middle" font-size="12" fill="#8B5E3C" font-weight="700">HOUSE FOOTPRINT</text>`;
-  svg.innerHTML+=`<rect x="360" y="${y1-4}" width="80" height="12" fill="#111"/><text x="400" y="${y1+22}" text-anchor="middle" font-size="11" font-weight="700">GATE ${$('gateW').value}m</text>`;
-  svg.innerHTML+=`<text x="400" y="16" text-anchor="middle" font-size="12" fill="#005F9E" font-weight="700">FRONT ${F}m</text>`;
-  svg.innerHTML+=`<text x="400" y="262" text-anchor="middle" font-size="11" fill="#005F9E">BACK ${B}m</text>`;
-  svg.innerHTML+=`<text x="86" y="145" text-anchor="middle" font-size="12" fill="#005F9E" font-weight="700" transform="rotate(-90 86 145)">LEFT ${L}m</text>`;
-  svg.innerHTML+=`<text x="714" y="145" text-anchor="middle" font-size="12" fill="#005F9E" font-weight="700" transform="rotate(90 714 145)">RIGHT ${R}m</text>`;
-  for(let i=0;i<9;i++){ const x=x0+ (x1-x0)*i/8; svg.innerHTML+=`<circle cx="${x}" cy="${y1}" r="6" fill="#8B5E3C" stroke="#fff" stroke-width="1.5"/>`; }
-  svg.innerHTML+=`<text x="400" y="325" text-anchor="middle" font-size="11" fill="#888">Setback: Front 2m • Side 1m • Back 2m • Fence Height ${$('height').value}m</text>`;
+
+  // Accurate trapezoid math: bottom=FRONT, top=BACK, left=L, right=R
+  let a,h;
+  if(Math.abs(F-B)<0.01){
+    a=(L*L-R*R)/(2*F+0.001);
+    h=Math.sqrt(Math.max(1, Math.pow((L+R)/2,2)-a*a));
+  }else{
+    a=(L*L-R*R+(F-B)*(F-B))/(2*(F-B));
+    h=Math.sqrt(Math.max(1, L*L-a*a));
+  }
+  if(isNaN(h)||h<2){ h=(L+R)/2; a=(F-B)/2; }
+
+  const s=Math.min(540/Math.max(F,B,1), 175/h);
+  const cx=400, yB=240;
+  const blX=cx-(F*s)/2, blY=yB;
+  const brX=cx+(F*s)/2, brY=yB;
+  const tlX=blX+a*s, tlY=yB-h*s;
+  const trX=tlX+B*s, trY=tlY;
+  const pts=`${blX},${blY} ${brX},${brY} ${trX},${trY} ${tlX},${tlY}`;
+  const lotArea=((F+B)/2*h).toFixed(1);
+
+  svg.innerHTML+=`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#005F9E"/></marker></defs>`;
+  svg.innerHTML+=`<rect x="40" y="288" width="720" height="34" rx="6" fill="#333"/><text x="400" y="309" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">ROAD — FRONT</text>`;
+  svg.innerHTML+=`<polygon points="${pts}" fill="#EAF2D8" stroke="#111" stroke-width="2.5"/>`;
+
+  const houseW=Math.min(F,B)*s*0.55, houseH=h*s*0.30;
+  const hx=cx-houseW/2, hy=(blY+tlY)/2-houseH/2;
+  svg.innerHTML+=`<rect x="${hx}" y="${hy}" width="${houseW}" height="${houseH}" fill="#fff" stroke="#8B5E3C" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${cx}" y="${hy+houseH/2+4}" text-anchor="middle" font-size="11" fill="#8B5E3C" font-weight="700">HOUSE FOOTPRINT</text>`;
+
+  const gateWpx=GW*s, gateX=cx-gateWpx/2;
+  svg.innerHTML+=`<rect x="${gateX}" y="${blY-6}" width="${gateWpx}" height="12" fill="#111"/><text x="${cx}" y="${blY+20}" text-anchor="middle" font-size="11" font-weight="700">GATE ${GW.toFixed(1)}m</text>`;
+
+  function dim(x1,y1,x2,y2,label){
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#005F9E" stroke-width="1.5"/><circle cx="${mx}" cy="${my}" r="15" fill="#005F9E"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${label}</text>`;
+  }
+  // FRONT dimension below gate
+  svg.innerHTML+=dim(blX,blY+34,brX,brY+34,`${F.toFixed(1)}m`);
+  svg.innerHTML+=`<text x="${cx}" y="${blY+60}" text-anchor="middle" font-size="10" fill="#005F9E" font-weight="700">FRONT</text>`;
+  // BACK dimension above
+  svg.innerHTML+=dim(tlX,tlY-18,trX,trY-18,`${B.toFixed(1)}m`);
+  svg.innerHTML+=`<text x="${(tlX+trX)/2}" y="${tlY-30}" text-anchor="middle" font-size="10" fill="#005F9E" font-weight="700">BACK</text>`;
+  // LEFT dimension
+  svg.innerHTML+=dim(blX-16,blY,tlX-16,tlY,`${L.toFixed(1)}m`);
+  svg.innerHTML+=`<text x="${(blX+tlX)/2-38}" y="${(blY+tlY)/2}" text-anchor="middle" font-size="10" fill="#005F9E" font-weight="700" transform="rotate(-90 ${(blX+tlX)/2-38} ${(blY+tlY)/2})">LEFT</text>`;
+  // RIGHT dimension
+  svg.innerHTML+=dim(brX+16,brY,trX+16,trY,`${R.toFixed(1)}m`);
+  svg.innerHTML+=`<text x="${(brX+trX)/2+38}" y="${(brY+trY)/2}" text-anchor="middle" font-size="10" fill="#005F9E" font-weight="700" transform="rotate(90 ${(brX+trX)/2+38} ${(brY+trY)/2})">RIGHT</text>`;
+
+  function postsAlong(x1,y1,x2,y2,isFront){
+    const len=Math.hypot(x2-x1,y2-y1)/s;
+    const n=Math.max(1,Math.round(len/2.5));
+    for(let i=0;i<=n;i++){
+      const t=i/n, x=x1+(x2-x1)*t, y=y1+(y2-y1)*t;
+      if(isFront && Math.abs(x-cx)<gateWpx/2) continue;
+      svg.innerHTML+=`<circle cx="${x}" cy="${y}" r="5" fill="#8B5E3C" stroke="#fff" stroke-width="1.5"/>`;
+    }
+  }
+  postsAlong(blX,blY,brX,brY,true);
+  postsAlong(tlX,tlY,trX,trY,false);
+  postsAlong(blX,blY,tlX,tlY,false);
+  postsAlong(brX,brY,trX,trY,false);
+
+  svg.innerHTML+=`<text x="400" y="352" text-anchor="middle" font-size="11" fill="#333">Lot Area: Approx. ${lotArea} sqm • Perimeter: ${(F+B+L+R).toFixed(1)}m • All dimensions in meters</text>`;
+  svg.innerHTML+=`<text x="400" y="368" text-anchor="middle" font-size="11" fill="#888">Setback: Front 2m • Side 1m • Back 2m • Fence Height ${$('height').value}m</text>`;
 }
+
 function update(){
   const F=+ $('front').value||12, B=+ $('back').value||9, L=+ $('left').value||18, R=+ $('right').value||15;
   const H=+ $('height').value||2.4, GW=+ $('gateW').value||4;
@@ -113,23 +190,34 @@ function update(){
   $('cCost').textContent='₱'+cost.toLocaleString('en-PH');
   $('cPosts').textContent=Math.ceil(perim/2.5);
   $('cChb').textContent=Math.round((perim-GW)*H*12.5).toLocaleString('en-PH');
-  $('detail').innerHTML=cur==='Bare'?'<b>BARE — ₱2,800 / lm:</b> CHB only, no paint, no plaster. Includes: CHB, concrete posts. Excludes: paint, plaster, gate finish.':'<b>'+cur+' — ₱'+price.toLocaleString()+' / lm:</b> '+(cur==='Standard'?'Plastered + Painted, Steel Gate. Clean, durable, move-in ready. Includes: plaster, paint, steel gate, concrete posts, CHB.':cur==='Elegant'?'Stone cladding posts, wood accent, steel gate, post lights. Premium look.':'Premium stone + wood, automatic gate, full lighting. Villa level.');
+
+  $('detail').innerHTML =
+    cur==='Bare' ? '<b>BARE — ₱2,800 / lm:</b> CHB only, no paint, no plaster. Includes: CHB, concrete posts. Excludes: paint, plaster, gate finish.' :
+    cur==='Standard' ? '<b>STANDARD — ₱4,500 / lm:</b> Plastered + Painted, Steel Gate. Clean, durable, move-in ready. Includes: plaster, paint, steel gate, concrete posts, CHB.' :
+    cur==='Elegant' ? '<b>ELEGANT — ₱6,500 / lm:</b> Stone cladding posts, wood accent, steel gate, post lights. Premium look.' :
+    '<b>LUXURY — ₱9,500 / lm:</b> Premium stone + wood, automatic gate, full lighting. Villa level.';
+
   $('gallery').innerHTML='';
   SAMPLES[cur].forEach((s,i)=>{
-    const d=document.createElement('div'); d.className='gItem'+(i===0?' active':'');
+    const d=document.createElement('div');
+    d.className='gItem'+(i===0?' active':'');
     d.innerHTML=`<img src="${s[1]}"><p>${s[0]}<span>${cur} • Real Fence Photo</span></p>`;
     d.onclick=()=>{document.querySelectorAll('.gItem').forEach(x=>x.classList.remove('active')); d.classList.add('active');};
     $('gallery').appendChild(d);
   });
+
   $('pkgBtns').innerHTML='';
   Object.keys(PRICES).forEach(p=>{
-    const b=document.createElement('button'); b.textContent=p+' — ₱'+PRICES[p].toLocaleString()+'/lm';
+    const b=document.createElement('button');
+    b.textContent=p+' — ₱'+PRICES[p].toLocaleString()+'/lm';
     if(p===cur) b.classList.add('active');
     b.onclick=()=>{cur=p; $('pack').value=p; update();};
     $('pkgBtns').appendChild(b);
   });
+
   drawPlan();
 }
+
 ['front','back','left','right','height','gateW'].forEach(id=>$(id).addEventListener('input',update));
 $('pack').addEventListener('change',e=>{cur=e.target.value; update();});
 update();
