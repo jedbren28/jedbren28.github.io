@@ -3,123 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Perimeter Fence - Philippines</title>
+<title>JB Design & Build - Premium Perimeter Fence</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff}
-.wrap{max-width:1200px;margin:auto;padding:20px}
-.box{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-label{font-weight:bold;display:block;font-size:13px;color:#cbd5e1}
-input,select{width:100%;padding:12px;margin-top:5px;border:0;border-radius:8px;font-size:16px;background:#fff;color:#111}
-#scene{width:100%;height:600px;border-radius:16px;overflow:hidden}
-.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
-.stat{background:#0f172a;padding:15px;border-radius:12px;flex:1;min-width:140px;text-align:center}
-.stat b{font-size:20px;color:#f5e6d3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f1ec;color:#222}
+.top{max-width:1100px;margin:auto;padding:22px 20px 0}
+.logo{font-size:24px;font-weight:800}
+.logo span{color:#8B5E3C}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:#888;font-weight:400}
+.sub{font-size:13px;color:#666}
+.card{background:#fff;border:1px solid #e8e0d5;border-radius:14px;padding:20px;margin:16px auto;max-width:1100px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{font-size:11px;letter-spacing:1px;color:#888;font-weight:700}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:#fff}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.calc div{background:#1a1a1a;color:#fff;border-radius:10px;padding:16px;text-align:center}
+.calc b{display:block;font-size:22px;color:#f5e6d0}
+.calc span{font-size:12px;color:#bbb}
+.planBox{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin-top:16px}
+.planTitle{font-size:12px;letter-spacing:2px;font-weight:800;color:#888}
+#plan{width:100%;height:340px;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#555;margin-top:10px}
+.dot{width:10px;height:10px;display:inline-block;border-radius:50%;vertical-align:middle;margin-right:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btns button{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.btns button.active{background:#111;color:#fff}
+.detail{background:#faf8f5;border-radius:10px;padding:16px;margin-top:14px;font-size:14px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.gItem{border-radius:12px;overflow:hidden;border:2px solid #eee;cursor:pointer;background:#fff}
+.gItem.active{border-color:#8B5E3C}
+.gItem img{width:100%;height:150px;object-fit:cover;display:block}
+.gItem p{margin:0;padding:10px 12px;font-size:13px;font-weight:700}
+.gItem span{font-weight:400;color:#888;font-size:12px;display:block}
+.cta{background:#111;color:#fff;text-align:center;padding:20px;border-radius:14px;margin:16px auto;max-width:1100px}
+.cta button{background:#C9A86A;border:0;padding:13px 22px;border-radius:8px;font-weight:800;cursor:pointer;margin-top:10px}
+@media(max-width:700px){.calc{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Premium Perimeter Fence</h1>
-<p>Philippines | Beige + Brown + White | Drag to Rotate</p>
-<div class="box">
+<div class="top"><div class="logo">JB DESIGN <span>& BUILD</span><small>PREMIUM PERIMETER FENCE • PHILIPPINES</small></div><div class="sub">Professional Fence Proposal • Top View Plan + Real Fence Photos • No Cartoons</div></div>
+<div class="card">
 <div class="grid">
 <div><label>FRONT (m)</label><input type="number" id="front" value="12"></div>
 <div><label>BACK (m)</label><input type="number" id="back" value="9"></div>
 <div><label>LEFT (m)</label><input type="number" id="left" value="18"></div>
 <div><label>RIGHT (m)</label><input type="number" id="right" value="15"></div>
-<div><label>FENCE HEIGHT (m)</label><input type="number" id="height" value="2.4" step="0.3" min="1.8" max="3"></div>
-<div><label>PACKAGE</label><select id="package"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
-<div><label>GATE WIDTH (m)</label><input type="number" id="gate" value="4" min="3" max="6"></div>
+<div><label>FENCE HEIGHT (m)</label><input type="number" id="height" value="2.4" step="0.1"></div>
+<div><label>PACKAGE</label><select id="pack"><option>Bare</option><option selected>Standard</option><option>Elegant</option><option>Luxury</option></select></div>
+<div><label>GATE WIDTH (m)</label><input type="number" id="gateW" value="4"></div>
 </div>
-<div class="stats">
-<div class="stat"><b id="sPer">54 m</b><br>Perimeter</div>
-<div class="stat"><b id="sCost">₱0</b><br>Fence Cost</div>
-<div class="stat"><b id="sPosts">0</b><br>Posts</div>
-<div class="stat"><b id="sCHB">0</b><br>CHB Blocks</div>
+<div class="calc">
+<div><b id="cPerim">54.0 m</b><span>Perimeter</span></div>
+<div><b id="cCost">₱397,000</b><span>Fence Cost</span></div>
+<div><b id="cPosts">22</b><span>Posts</span></div>
+<div><b id="cChb">1,500</b><span>CHB Blocks</span></div>
 </div>
+<div class="planBox">
+<div class="planTitle">LOT PLAN — TOP VIEW • MAY SUKAT • PARANG ARCHITECT NA GUMAWA</div>
+<svg id="plan" viewBox="0 0 800 340"></svg>
+<div class="legend"><span><i class="dot" style="background:#8B5E3C"></i> Fence Post</span><span><i class="dot" style="background:#111"></i> Gate - 4m</span><span><i class="dot" style="background:#2E7D32"></i> House Footprint</span><span>Road sa baba • Front = 12m</span></div>
 </div>
-<div id="scene"></div>
+<div class="btns" id="pkgBtns"></div>
+<div class="detail" id="detail"></div>
 </div>
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+<div class="card">
+<h3 style="margin:0;font-family:Georgia,serif">Real Fence Samples — Click to Preview</h3>
+<p style="color:#666;font-size:13px;margin:6px 0 0">Totoong bakod, hindi drawing. Ito yung magiging itsura ng bakod mo.</p>
+<div class="gallery" id="gallery"></div>
+</div>
+<div class="cta"><h3 style="margin:0;font-family:Georgia,serif;font-size:24px">Gusto mo ng ganitong bakod sa lote mo?</h3><p style="color:#ccc">Send mo picture at sukat ng lote mo, gagawa kami ng proposal.</p><button>Message JB Design & Build</button></div>
+<script>
 const $=id=>document.getElementById(id);
-const container=$('scene');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
-const camera=new THREE.PerspectiveCamera(45,container.clientWidth/600,0.1,300);
-camera.position.set(22,15,22);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(container.clientWidth,600);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
-container.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,1,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.1;
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
-sun.position.set(20,25,15); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
-sun.shadow.camera.left=-35; sun.shadow.camera.right=35; sun.shadow.camera.top=35; sun.shadow.camera.bottom=-35;
-scene.add(sun); scene.add(new THREE.AmbientLight(0xffffff,0.5));
-scene.add(new THREE.HemisphereLight(0xbfd9ff,0x8a7a5a,0.6));
-let group=new THREE.Group(); scene.add(group);
-function std(c,r=0.85){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0.02});}
-function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
-function build(){
-  group.clear();
-  const f=+$('front').value||12,b=+$('back').value||9,l=+$('left').value||18,r=+$('right').value||15;
-  const h=+$('height').value||2.4, pack=$('package').value, gateW=+$('gate').value||4;
-  const per=f+b+l+r, rates={Bare:4500,Standard:6500,Elegant:9000,Luxury:12500};
-  const cost=(per-gateW)*h*rates[pack]/2.4 + gateW*18000;
-  $('sPer').textContent=per.toFixed(1)+' m';
-  $('sCost').textContent='₱'+Math.round(cost).toLocaleString('en-PH');
-  $('sPosts').textContent=Math.ceil(per/3)+4;
-  $('sCHB').textContent=Math.ceil((per-gateW)*h*12.5).toLocaleString();
-  const beige=0xe6d5b8, lightBeige=0xf2e8d5, white=0xffffff, brown=0x6b4a2f, darkBrown=0x3a2a1a;
-  const wallC={Bare:0xd8cfc0,Standard:lightBeige,Elegant:beige,Luxury:white}[pack];
-  const postC={Bare:0xa89888,Standard:brown,Elegant:darkBrown,Luxury:brown}[pack];
-  const pts=[new THREE.Vector2(-b/2,-l/2),new THREE.Vector2(b/2,-l/2),new THREE.Vector2(f/2,r/2),new THREE.Vector2(-f/2,r/2)];
-  const lot=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:0.2,bevelEnabled:false}),std(0x6a9a5a,1));
-  lot.rotation.x=-Math.PI/2; lot.receiveShadow=true; group.add(lot);
-  const road=new THREE.Mesh(new THREE.PlaneGeometry(50,4),std(0x44403c,0.95)); road.rotation.x=-Math.PI/2; road.position.set(0,0.05,r/2+4); road.receiveShadow=true; group.add(road);
-  const sides=[[pts[0],pts[1],false],[pts[1],pts[2],false],[pts[2],pts[3],true],[pts[3],pts[0],false]];
-  sides.forEach(([a,c,isFront])=>{
-    const len=Math.hypot(c.x-a.x,c.y-a.y), angle=-Math.atan2(c.y-a.y,c.x-a.x);
-    if(!isFront){
-      const wall=box(len,h,0.25,wallC,(a.x+c.x)/2,h/2,(a.y+c.y)/2); wall.rotation.y=angle;
-      const cap=box(len,0.18,0.4,brown,(a.x+c.x)/2,h+0.09,(a.y+c.y)/2); cap.rotation.y=angle;
-    }else{
-      const seg=(len-gateW)/2;
-      const lx=a.x+(c.x-a.x)*(seg/2)/len, lz=a.y+(c.y-a.y)*(seg/2)/len;
-      const w1=box(seg,h,0.25,wallC,lx,h/2,lz); w1.rotation.y=angle;
-      const c1=box(seg,0.18,0.4,brown,lx,h+0.09,lz); c1.rotation.y=angle;
-      const rx=a.x+(c.x-a.x)*(seg+gateW+seg/2)/len, rz=a.y+(c.y-a.y)*(seg+gateW+seg/2)/len;
-      const w2=box(seg,h,0.25,wallC,rx,h/2,rz); w2.rotation.y=angle;
-      const c2=box(seg,0.18,0.4,brown,rx,h+0.09,rz); c2.rotation.y=angle;
-      const gateGroup=new THREE.Group(); gateGroup.position.set(0,0,r/2); group.add(gateGroup);
-      for(let i=0;i<10;i++){ const slat=new THREE.Mesh(new THREE.BoxGeometry(0.28,h-0.3,0.08),std(brown,0.6)); slat.position.set(-gateW/2+0.3+i*(gateW-0.6)/9,(h-0.3)/2+0.15,0); slat.castShadow=true; gateGroup.add(slat); }
-      const ft=new THREE.Mesh(new THREE.BoxGeometry(gateW,0.15,0.12),std(darkBrown)); ft.position.set(0,h-0.1,0); gateGroup.add(ft);
-      const fb=new THREE.Mesh(new THREE.BoxGeometry(gateW,0.15,0.12),std(darkBrown)); fb.position.set(0,0.15,0); gateGroup.add(fb);
-    }
-    const n=Math.ceil(len/3);
-    for(let j=0;j<=n;j++){
-      const x=a.x+(c.x-a.x)*j/n, z=a.y+(c.y-a.y)*j/n;
-      box(0.4,h+0.3,0.4,postC,x,(h+0.3)/2,z); box(0.55,0.15,0.55,white,x,h+0.38,z);
-      const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10),new THREE.MeshBasicMaterial({color:0xffe9a8}));
-      bulb.position.set(x,h+0.6,z); group.add(bulb);
-    }
-  });
-  box(8,5.5,7,lightBeige,0,2.75,-1); box(9,0.3,8,darkBrown,0,5.65,-1);
-  box(3,3,0.15,0xaadfff,1.5,3,2.55); box(1.4,2.4,0.15,darkBrown,-1.5,1.2,2.55);
-  for(let [tx,tz] of [[-4,4],[4,4]]){
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.25,2,8),std(brown)); trunk.position.set(tx,1,tz); trunk.castShadow=true; group.add(trunk);
-    const leaf=new THREE.Mesh(new THREE.SphereGeometry(1.6,12,12),std(0x2d6a2d,1)); leaf.position.set(tx,3,tz); leaf.castShadow=true; group.add(leaf);
-  }
+const U=id=>`https://images.unsplash.com/${id}?w=900&q=80&auto=format&fit=crop`;
+const PRICES={Bare:2800,Standard:4500,Elegant:6500,Luxury:9500};
+const SAMPLES={
+ Bare:[['Bare - CHB Perimeter','photo-1541888946425-d81bb19240f5'],['Bare - Concrete Posts','photo-1517646287270-a5a9ca602e5c'],['Bare - Front CHB','photo-1504307651254-35680f356dfd']],
+ Standard:[['PH - Front Fence + Gate','photo-1600585154340-be6161a56a0c'],['PH - Perimeter Painted','photo-1568605114967-8130f3a36994'],['PH - Steel Gate','photo-1600596542815-ffad4c1539a9'],['INT - Modern Fence','photo-1564013799919-ab600027ffc6']],
+ Elegant:[['PH - Stone Fence + Gate','photo-1600047509807-ba8f99d2cdde'],['INT - Elegant Front','photo-1512917774080-9991f1c4c750'],['PH - Wood + Steel Gate','photo-1600573472592-401b489a3cdc']],
+ Luxury:[['PH - Villa Fence + Auto Gate','photo-1613490493576-7fde63acd811'],['INT - Luxury Villa Fence','photo-1600566753086-00f18fb6b3ea'],['PH - Premium Fence','photo-1600607687644-c7171b42498f']]
+};
+let cur='Standard';
+function drawPlan(){
+  const F=+ $('front').value||12, B=+ $('back').value||9, L=+ $('left').value||18, R=+ $('right').value||15;
+  const svg=$('plan'); svg.innerHTML='';
+  const x0=110,y0=40,x1=690,y1=240;
+  svg.innerHTML+=`<rect x="40" y="265" width="720" height="38" rx="6" fill="#333"/><text x="400" y="288" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">ROAD — FRONT</text>`;
+  svg.innerHTML+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#EAF2D8" stroke="#111" stroke-width="2"/>`;
+  svg.innerHTML+=`<rect x="300" y="90" width="220" height="100" fill="#fff" stroke="#8B5E3C" stroke-width="1.5" stroke-dasharray="5 4"/><text x="410" y="145" text-anchor="middle" font-size="12" fill="#8B5E3C" font-weight="700">HOUSE FOOTPRINT</text>`;
+  const gw=80;
+  svg.innerHTML+=`<rect x="${400-gw/2}" y="${y1-4}" width="${gw}" height="12" fill="#111"/><text x="400" y="${y1+22}" text-anchor="middle" font-size="11" font-weight="700">GATE ${$('gateW').value}m</text>`;
+  svg.innerHTML+=`<line x1="${x0}" y1="22" x2="${x1}" y2="22" stroke="#005F9E"/><text x="400" y="16" text-anchor="middle" font-size="12" fill="#005F9E" font-weight="700">FRONT ${F}m</text>`;
+  svg.innerHTML+=`<line x1="${x0}" y1="252" x2="${x1}" y2="252" stroke="#005F9E"/><text x="400" y="262" text-anchor="middle" font-size="11" fill="#005F9E">BACK ${B}m</text>`;
+  svg.innerHTML+=`<line x1="92" y1="${y0}" x2="92" y2="${y1}" stroke="#005F9E"/><text x="86" y="145" text-anchor="middle" font-size="12" fill="#005F9E" font-weight="700" transform="rotate(-90 86 145)">LEFT ${L}m</text>`;
+  svg.innerHTML+=`<line x1="708" y1="${y0}" x2="708" y2="${y1}" stroke="#005F9E"/><text x="714" y="145" text-anchor="middle" font-size="12" fill="#005F9E" font-weight="700" transform="rotate(90 714 145)">RIGHT ${R}m</text>`;
+  for(let i=0;i<9;i++){ const x=x0+ (x1-x0)*i/8; svg.innerHTML+=`<circle cx="${x}" cy="${y1}" r="6" fill="#8B5E3C" stroke="#fff" stroke-width="1.5"/>`; }
+  for(let i=0;i<9;i++){ const x=x0+ (x1-x0)*i/8; svg.innerHTML+=`<circle cx="${x}" cy="${y0}" r="6" fill="#8B5E3C" stroke="#fff" stroke-width="1.5"/>`; }
+  svg.innerHTML+=`<text x="400" y="325" text-anchor="middle" font-size="11" fill="#888">Setback: Front 2m • Side 1m • Back 2m • Fence Height ${$('height').value}m</text>`;
 }
-['front','back','left','right','height','package','gate'].forEach(id=>$(id).addEventListener('input',build));
-build();
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+function update(){
+  const F=+ $('front').value||12, B=+ $('back').value||9, L=+ $('left').value||18, R=+ $('right').value||15;
+  const H=+ $('height').value||2.4, GW=+ $('gateW').value||4;
+  const perim=F+B+L+R;
+  const price=PRICES[cur];
+  const cost=Math.round((perim-GW)*price + GW*15000 + (cur==='Luxury'?30000:cur==='Elegant'?15000:0));
+  const posts=Math.ceil(perim/2.5);
+  const chb=Math.round((perim-GW)*H*12.5);
+  $('cPerim').textContent=perim.toFixed(1)+' m';
+  $('cCost').textContent='₱'+cost.toLocaleString('en-PH');
+  $('cPosts').textContent=posts;
+  $('cChb').textContent=chb.toLocaleString('en-PH');
+  const det={
+    Bare:'<b>BARE — ₱2,800 / lm:</b> CHB lang, walang pintura, walang plaster. Kasama: CHB, concrete posts. Hindi kasama: paint, plaster, gate finish.',
+    Standard:'<b>STANDARD — ₱4,500 / lm:</b> Plastered + Painted, Steel Gate. Malinis, matibay, pwede na. Kasama: plaster, paint, steel gate, concrete posts, CHB.',
+    Elegant:'<b>ELEGANT — ₱6,500 / lm:</b> Stone cladding posts, wood accent, steel gate, post lights.',
+    Luxury:'<b>LUXURY — ₱9,500 / lm:</b> Premium stone + wood, automatic gate, full lights. Villa-level.'
+  };
+  $('detail').innerHTML=det[cur];
+  $('gallery').innerHTML='';
+  SAMPLES[cur].forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='gItem'+(i===0?' active':'');
+    d.innerHTML=`<img src="${U(s[1])}"><p>${s[0]}<span>${cur} • Real Fence Photo</span></p>`;
+    d.onclick=()=>{document.querySelectorAll('.gItem').forEach(x=>x.classList.remove('active')); d.classList.add('active');};
+    $('gallery').appendChild(d);
+  });
+  $('pkgBtns').innerHTML='';
+  Object.keys(PRICES).forEach(p=>{
+    const b=document.createElement('button'); b.textContent=p+' — ₱'+PRICES[p].toLocaleString()+'/lm';
+    if(p===cur) b.classList.add('active');
+    b.onclick=()=>{cur=p; $('pack').value=p; update();};
+    $('pkgBtns').appendChild(b);
+  });
+  drawPlan();
+}
+['front','back','left','right','height','gateW'].forEach(id=>$(id).addEventListener('input',update));
+$('pack').addEventListener('change',e=>{cur=e.target.value; update();});
+update();
 </script>
 </body>
 </html>
